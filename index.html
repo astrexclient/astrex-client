@@ -1,1 +1,157 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b10">
+<title>ASTREX CLIENT | Official Website</title>
+<style>
+:root{--bg:#080b10;--panel:#111720;--line:#26313d;--cyan:#36d9d0;--white:#f4f7fa;--muted:#9ba8b5}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080b10ed;backdrop-filter:blur(15px);z-index:5}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--cyan)}
+nav{display:flex;gap:23px;align-items:center}
+nav a{font-size:13px;color:#c1cbd4}
+nav a:hover{color:var(--cyan)}
+.actions{display:flex;gap:10px}
+.btn{border:1px solid var(--line);border-radius:9px;padding:11px 17px;background:var(--panel);color:white}
+.btn.primary{background:var(--cyan);color:#061014;border-color:var(--cyan);font-weight:bold}
+.btn:hover{transform:translateY(-2px)}
+.hero{min-height:570px;display:grid;place-items:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at 50% 35%,#123b414d,transparent 60%)}
+.tag{display:inline-block;border:1px solid #286c70;border-radius:30px;padding:8px 16px;color:var(--cyan);font-size:12px}
+h1{font-size:clamp(42px,8vw,82px);margin:25px 0 15px;letter-spacing:3px}
+h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);max-width:620px;line-height:2;font-size:15px;margin:0 auto 28px}
+.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+section{padding:85px 8%;scroll-margin-top:75px}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:30px;margin:0 0 12px}
+.section-title p{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:25px;transition:.2s}
+.card:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.card .symbol{font-size:25px;color:var(--cyan)}
+.card h3{font-size:17px}
+.card p{font-size:13px;line-height:2;color:var(--muted)}
+.status{font-size:11px;color:var(--cyan);border:1px solid #286c70;padding:5px 9px;border-radius:20px}
+.about{max-width:850px;margin:auto;text-align:center;line-height:2.2;color:var(--muted)}
+.community{max-width:700px;margin:auto}
+.faq{max-width:800px;margin:auto}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px;margin:10px 0}
+summary{cursor:pointer;font-size:14px}
+details p{color:var(--muted);font-size:13px;line-height:2}
+input{width:100%;padding:13px;background:#080b10;color:white;border:1px solid var(--line);border-radius:9px;margin:10px 0}
+footer{padding:35px 8%;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px;line-height:2}
+footer strong{color:var(--cyan)}
+#supportMessage{color:var(--muted);font-size:13px;line-height:2}
+@media(max-width:800px){nav{display:none}header{padding:0 5%}section{padding:65px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#home">ASTREX<span style="color:white">.</span></a>
+  <nav>
+    <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
+    <a href="#features" data-fa="امکانات" data-en="Features">امکانات</a>
+    <a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a>
+    <a href="#community" data-fa="جامعه" data-en="Community">جامعه</a>
+    <a href="#faq" data-fa="سؤالات" data-en="FAQ">سؤالات</a>
+  </nav>
+  <div class="actions">
+    <button class="btn" onclick="toggleLanguage()" id="language">EN</button>
+    <a class="btn primary" href="#download" data-fa="دریافت کلاینت" data-en="Get Astrex">دریافت کلاینت</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <span class="tag" data-fa="نسل جدید تجربه ماینکرفت" data-en="A new Minecraft experience">نسل جدید تجربه ماینکرفت</span>
+    <h1>ASTREX <span>CLIENT</span></h1>
+    <p data-fa="به دنیای ASTREX خوش آمدی؛ پروژه‌ای با هدف ساخت تجربه‌ای متفاوت برای بازیکنان ماینکرفت." data-en="Welcome to ASTREX, a project focused on creating a different Minecraft experience.">به دنیای ASTREX خوش آمدی؛ پروژه‌ای با هدف ساخت تجربه‌ای متفاوت برای بازیکنان ماینکرفت.</p>
+    <div class="hero-buttons">
+      <a href="#download" class="btn primary" data-fa="شروع کن" data-en="Get Started">شروع کن</a>
+      <a href="#features" class="btn" data-fa="مشاهده امکانات" data-en="Explore Features">مشاهده امکانات</a>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-title">
+    <h2 data-fa="امکانات ASTREX" data-en="ASTREX Features">امکانات ASTREX</h2>
+    <p data-fa="قابلیت‌های فعلی و برنامه‌های آینده پروژه" data-en="Current features and future plans">قابلیت‌های فعلی و برنامه‌های آینده پروژه</p>
+  </div>
+  <div class="grid">
+    <article class="card"><div class="symbol">⚡</div><h3 data-fa="بهینه‌سازی عملکرد" data-en="Performance Optimization">بهینه‌سازی عملکرد</h3><p data-fa="برنامه‌ریزی برای بهبود تجربه اجرای بازی." data-en="Planned improvements for the gameplay experience.">برنامه‌ریزی برای بهبود تجربه اجرای بازی.</p><span class="status" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span></article>
+    <article class="card"><div class="symbol">◈</div><h3 data-fa="رابط کاربری اختصاصی" data-en="Custom GUI">رابط کاربری اختصاصی</h3><p data-fa="طراحی رابط کاربری با هویت بصری ASTREX." data-en="A custom interface with ASTREX identity.">طراحی رابط کاربری با هویت بصری ASTREX.</p><span class="status" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span></article>
+    <article class="card"><div class="symbol">▧</div><h3 data-fa="پشتیبانی مادها" data-en="Mod Support">پشتیبانی مادها</h3><p data-fa="برنامه‌ریزی برای سازگاری با مادهای ماینکرفت." data-en="Planned compatibility with Minecraft mods.">برنامه‌ریزی برای سازگاری با مادهای ماینکرفت.</p><span class="status" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span></article>
+    <article class="card"><div class="symbol">✦</div><h3 data-fa="تنظیمات اختصاصی" data-en="Custom Settings">تنظیمات اختصاصی</h3><p data-fa="امکان شخصی‌سازی تجربه کاربری در برنامه آینده." data-en="Personalization options planned for the future.">امکان شخصی‌سازی تجربه کاربری در برنامه آینده.</p><span class="status" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span></article>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title"><h2 data-fa="درباره ASTREX" data-en="About ASTREX">درباره ASTREX</h2></div>
+  <div class="about">
+    <p data-fa="ASTREX CLIENT یک پروژه مستقل در دنیای ماینکرفت است که با همکاری سازندگان آن توسعه پیدا می‌کند. هدف ما ایجاد تجربه‌ای ساده، جذاب و قابل شخصی‌سازی برای بازیکنان است. این وب‌سایت مرجع رسمی معرفی پروژه و اطلاع‌رسانی درباره راه‌های دریافت آن است." data-en="ASTREX CLIENT is an independent Minecraft project developed by its creators. Our goal is to create a simple, enjoyable and customizable experience for players. This website is the official place to learn about the project and find its download channels.">ASTREX CLIENT یک پروژه مستقل در دنیای ماینکرفت است که با همکاری سازندگان آن توسعه پیدا می‌کند. هدف ما ایجاد تجربه‌ای ساده، جذاب و قابل شخصی‌سازی برای بازیکنان است. این وب‌سایت مرجع رسمی معرفی پروژه و اطلاع‌رسانی درباره راه‌های دریافت آن است.</p>
+  </div>
+</section>
+
+<section id="community">
+  <div class="section-title"><h2 data-fa="به جامعه ASTREX بپیوند" data-en="Join the ASTREX Community">به جامعه ASTREX بپیوند</h2><p data-fa="ما را در کانال‌های رسمی دنبال کن." data-en="Follow our official channels.">ما را در کانال‌های رسمی دنبال کن.</p></div>
+  <div class="grid community">
+    <article class="card"><div class="symbol">✉</div><h3>Bale</h3><p>@astrexclient_minecraft</p><a class="btn" href="#" data-fa="لینک کانال به‌زودی" data-en="Channel link coming soon">لینک کانال به‌زودی</a></article>
+    <article class="card"><div class="symbol">◉</div><h3>Rubika</h3><p>@astrexclient_minecraft</p><a class="btn" href="https://rubika.ir/astrexclient_minecraft" target="_blank" rel="noopener">Open Rubika</a></article>
+  </div>
+</section>
+
+<section id="download">
+  <div class="section-title"><h2 data-fa="دریافت ASTREX CLIENT" data-en="Get ASTREX CLIENT">دریافت ASTREX CLIENT</h2>
+  <p data-fa="برای دریافت لانچر، وارد یکی از کانال‌های رسمی شوید و پیام سنجاق‌شده را مشاهده کنید. دانلود مستقیم از این وب‌سایت ارائه نمی‌شود." data-en="To get the launcher, visit one of our official channels and check the pinned message. Direct downloads are not provided on this website.">برای دریافت لانچر، وارد یکی از کانال‌های رسمی شوید و پیام سنجاق‌شده را مشاهده کنید. دانلود مستقیم از این وب‌سایت ارائه نمی‌شود.</p></div>
+  <div style="text-align:center"><a class="btn primary" href="#community" data-fa="مشاهده کانال‌ها" data-en="View Channels">مشاهده کانال‌ها</a></div>
+</section>
+
+<section id="support">
+  <div class="section-title"><h2 data-fa="پشتیبانی هوشمند" data-en="AI Support">پشتیبانی هوشمند</h2>
+  <p data-fa="پشتیبانی هوش مصنوعی پس از اتصال سرویس فعال خواهد شد." data-en="AI support will be available after the service is connected.">پشتیبانی هوش مصنوعی پس از اتصال سرویس فعال خواهد شد.</p></div>
+  <div class="card" style="max-width:650px;margin:auto;text-align:center">
+    <div class="symbol">✧</div>
+    <p id="supportMessage" data-fa="سرویس پشتیبانی هنوز راه‌اندازی نشده است. لطفاً بعداً مراجعه کنید." data-en="The AI support service is not configured yet. Please check back later.">سرویس پشتیبانی هنوز راه‌اندازی نشده است. لطفاً بعداً مراجعه کنید.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-title"><h2 data-fa="سؤالات متداول" data-en="Frequently Asked Questions">سؤالات متداول</h2></div>
+  <div class="faq">
+    <details><summary data-fa="ASTREX CLIENT چیست؟" data-en="What is ASTREX CLIENT?">ASTREX CLIENT چیست؟</summary><p data-fa="یک پروژه کلاینت ماینکرفت است که توسط سازندگان آن توسعه داده می‌شود." data-en="It is a Minecraft client project developed by its creators.">یک پروژه کلاینت ماینکرفت است که توسط سازندگان آن توسعه داده می‌شود.</p></details>
+    <details><summary data-fa="از کجا لانچر را دریافت کنم؟" data-en="Where can I get the launcher?">از کجا لانچر را دریافت کنم؟</summary><p data-fa="به کانال رسمی بله یا روبیکا بروید و پیام سنجاق‌شده را ببینید." data-en="Visit our official Bale or Rubika channel and check the pinned message.">به کانال رسمی بله یا روبیکا بروید و پیام سنجاق‌شده را ببینید.</p></details>
+    <details><summary data-fa="چطور با تیم ASTREX ارتباط بگیرم؟" data-en="How can I contact ASTREX?">چطور با تیم ASTREX ارتباط بگیرم؟</summary><p data-fa="از طریق کانال‌های رسمی پروژه با ما در ارتباط باشید." data-en="Contact us through the project's official channels.">از طریق کانال‌های رسمی پروژه با ما در ارتباط باشید.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>ASTREX CLIENT</strong><br>
+  <span data-fa="ساخته‌شده برای جامعه ماینکرفت" data-en="Made for the Minecraft community">ساخته‌شده برای جامعه ماینکرفت</span><br>
+  © 2026 ASTREX. All rights reserved.
+</footer>
+
+<script>
+let currentLanguage="fa";
+function toggleLanguage(){
+  currentLanguage=currentLanguage==="fa"?"en":"fa";
+  document.documentElement.lang=currentLanguage;
+  document.documentElement.dir=currentLanguage==="fa"?"rtl":"ltr";
+  document.getElementById("language").textContent=currentLanguage==="fa"?"EN":"FA";
+  document.querySelectorAll("[data-fa][data-en]").forEach(el=>{
+    el.textContent=el.getAttribute("data-"+currentLanguage);
+  });
+}
+</script>
+</body>
+</html>
+
