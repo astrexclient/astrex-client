@@ -4,154 +4,963 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#080d12">
+<meta name="description" content="ASTREX CLIENT - تجربه‌ای متفاوت از Minecraft با رابط کاربری مدرن و امکانات حرفه‌ای.">
 <title>ASTREX CLIENT | Official Website</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#080b10;--panel:#111720;--line:#26313d;--cyan:#36d9d0;--white:#f4f7fa;--muted:#9ba8b5}
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080b10ed;backdrop-filter:blur(15px);z-index:5}
-.logo{font-size:24px;font-weight:900;letter-spacing:2px;color:var(--cyan)}
-nav{display:flex;gap:23px;align-items:center}
-nav a{font-size:13px;color:#c1cbd4}
-nav a:hover{color:var(--cyan)}
-.actions{display:flex;gap:10px}
-.btn{border:1px solid var(--line);border-radius:9px;padding:11px 17px;background:var(--panel);color:white}
-.btn.primary{background:var(--cyan);color:#061014;border-color:var(--cyan);font-weight:bold}
-.btn:hover{transform:translateY(-2px)}
-.hero{min-height:570px;display:grid;place-items:center;text-align:center;padding:80px 20px;background:radial-gradient(ellipse at 50% 35%,#123b414d,transparent 60%)}
-.tag{display:inline-block;border:1px solid #286c70;border-radius:30px;padding:8px 16px;color:var(--cyan);font-size:12px}
-h1{font-size:clamp(42px,8vw,82px);margin:25px 0 15px;letter-spacing:3px}
-h1 span{color:var(--cyan)}
-.hero p{color:var(--muted);max-width:620px;line-height:2;font-size:15px;margin:0 auto 28px}
-.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-section{padding:85px 8%;scroll-margin-top:75px}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title h2{font-size:30px;margin:0 0 12px}
-.section-title p{color:var(--muted);font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:25px;transition:.2s}
-.card:hover{border-color:var(--cyan);transform:translateY(-4px)}
-.card .symbol{font-size:25px;color:var(--cyan)}
-.card h3{font-size:17px}
-.card p{font-size:13px;line-height:2;color:var(--muted)}
-.status{font-size:11px;color:var(--cyan);border:1px solid #286c70;padding:5px 9px;border-radius:20px}
-.about{max-width:850px;margin:auto;text-align:center;line-height:2.2;color:var(--muted)}
-.community{max-width:700px;margin:auto}
-.faq{max-width:800px;margin:auto}
-details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:17px;margin:10px 0}
-summary{cursor:pointer;font-size:14px}
-details p{color:var(--muted);font-size:13px;line-height:2}
-input{width:100%;padding:13px;background:#080b10;color:white;border:1px solid var(--line);border-radius:9px;margin:10px 0}
-footer{padding:35px 8%;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px;line-height:2}
-footer strong{color:var(--cyan)}
-#supportMessage{color:var(--muted);font-size:13px;line-height:2}
-@media(max-width:800px){nav{display:none}header{padding:0 5%}section{padding:65px 6%}}
+:root{
+ --bg:#080d12;
+ --bg2:#0d151c;
+ --panel:#111d26;
+ --line:#243541;
+ --cyan:#36d9d0;
+ --cyan2:#16aaa7;
+ --white:#f2f8fa;
+ --muted:#91a5b0;
+ --font:'Vazirmatn',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:var(--font);overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+::selection{background:var(--cyan);color:#061014}
+
+/* BACKGROUND */
+#particles{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:-2;opacity:.5
+}
+.bg-grid{
+ position:fixed;inset:0;z-index:-3;pointer-events:none;
+ background-image:
+ linear-gradient(#36d9d008 1px,transparent 1px),
+ linear-gradient(90deg,#36d9d008 1px,transparent 1px);
+ background-size:55px 55px;
+ mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+.ambient{
+ position:fixed;width:500px;height:500px;border-radius:50%;
+ background:#13cfcf12;filter:blur(100px);
+ pointer-events:none;z-index:-1;
+ animation:ambient 12s ease-in-out infinite alternate;
+}
+.ambient.one{top:5%;right:-200px}
+.ambient.two{bottom:0;left:-200px;background:#087d9a13}
+@keyframes ambient{
+ to{transform:translate(100px,80px) scale(1.3)}
+}
+
+/* LOADER */
+.loader{
+ position:fixed;inset:0;background:#080d12;z-index:9999;
+ display:grid;place-items:center;transition:.8s;
+}
+.loader.hide{opacity:0;visibility:hidden}
+.loader-content{text-align:center}
+.loader-logo{
+ font-size:42px;font-weight:900;letter-spacing:7px;
+ color:var(--cyan);animation:pulse 1s infinite alternate;
+}
+.loader-line{
+ width:180px;height:3px;background:#263a42;
+ margin:22px auto;overflow:hidden;border-radius:5px
+}
+.loader-line:after{
+ content:"";display:block;width:40%;height:100%;
+ background:var(--cyan);animation:load 1s infinite
+}
+@keyframes load{from{transform:translateX(-200%)}to{transform:translateX(300%)}}
+@keyframes pulse{to{text-shadow:0 0 25px #36d9d080}}
+
+/* PROGRESS */
+.progress{
+ position:fixed;top:0;right:0;height:3px;width:0;
+ background:var(--cyan);z-index:1001;
+ box-shadow:0 0 15px var(--cyan)
+}
+
+/* NAVBAR */
+header{
+ position:fixed;top:0;left:0;right:0;z-index:1000;
+ height:78px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #ffffff0c;
+ background:#080d12b8;backdrop-filter:blur(18px);
+ transition:.3s;
+}
+header.scrolled{height:65px;background:#080d12ed}
+.logo{
+ font-size:24px;font-weight:900;letter-spacing:2px;
+ color:var(--cyan);display:flex;align-items:center;gap:10px
+}
+.logo-icon{
+ width:34px;height:34px;border:2px solid var(--cyan);
+ display:grid;place-items:center;border-radius:9px;
+ font-size:17px;box-shadow:0 0 18px #36d9d022
+}
+nav{display:flex;align-items:center;gap:27px}
+nav a{font-size:13px;color:#b8c7ce;transition:.3s}
+nav a:hover,nav a.active{color:var(--cyan)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ padding:12px 21px;border-radius:10px;
+ border:1px solid var(--line);font-size:13px;font-weight:700;
+ transition:.3s;position:relative;overflow:hidden
+}
+.btn-primary{background:var(--cyan);color:#061014;border-color:var(--cyan)}
+.btn-primary:hover{background:#75eee7;transform:translateY(-3px);box-shadow:0 10px 30px #36d9d02b}
+.btn-outline{background:#ffffff05;color:var(--white)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:26px}
+
+/* HERO */
+.hero{
+ min-height:100vh;padding:140px 8% 90px;
+ display:grid;grid-template-columns:1.05fr .95fr;
+ align-items:center;gap:50px;position:relative;
+}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:9px;
+ padding:8px 14px;border:1px solid #36d9d038;
+ border-radius:30px;color:var(--cyan);
+ background:#36d9d00c;font-size:12px;
+}
+.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 12px var(--cyan)}
+.hero h1{
+ font-size:clamp(43px,6vw,78px);line-height:1.25;
+ font-weight:900;margin:25px 0 20px;letter-spacing:-2px
+}
+.hero h1 span{
+ color:var(--cyan);
+ text-shadow:0 0 40px #36d9d025;
+}
+.hero-desc{
+ max-width:570px;color:var(--muted);
+ font-size:15px;line-height:2.2
+}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-note{margin-top:24px;font-size:11px;color:#71838d}
+.hero-visual{
+ height:470px;display:grid;place-items:center;
+ position:relative;perspective:900px;
+}
+.portal{
+ position:absolute;width:340px;height:340px;border-radius:50%;
+ border:1px solid #36d9d02a;
+ box-shadow:0 0 80px #36d9d015,inset 0 0 80px #36d9d010;
+ animation:rotate 25s linear infinite;
+}
+.portal:before,.portal:after{
+ content:"";position:absolute;inset:25px;border:1px dashed #36d9d044;border-radius:50%
+}
+.portal:after{inset:-25px;border-color:#36d9d01c}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.minecraft-scene{
+ position:relative;width:270px;height:260px;
+ transform-style:preserve-3d;
+ animation:float 5s ease-in-out infinite;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotateX(-8deg) rotateY(-15deg)}
+ 50%{transform:translateY(-22px) rotateX(5deg) rotateY(15deg)}
+}
+.cube{
+ position:absolute;width:100px;height:100px;
+ transform-style:preserve-3d;
+}
+.cube-face{position:absolute;width:100px;height:100px;border:1px solid #ffffff20}
+.cube .front{transform:translateZ(50px);background:#258b83}
+.cube .back{transform:rotateY(180deg) translateZ(50px);background:#17615f}
+.cube .right{transform:rotateY(90deg) translateZ(50px);background:#1d7772}
+.cube .left{transform:rotateY(-90deg) translateZ(50px);background:#124d4c}
+.cube .top{transform:rotateX(90deg) translateZ(50px);background:#49c7b5}
+.cube .bottom{transform:rotateX(-90deg) translateZ(50px);background:#103c3d}
+.cube.main{top:65px;left:85px;transform:rotateX(-25deg) rotateY(35deg)}
+.cube.small{width:60px;height:60px;top:10px;left:10px;transform:scale(.6) rotateX(-25deg) rotateY(35deg)}
+.cube.small .cube-face{width:100px;height:100px}
+.cube.small2{top:170px;left:180px;transform:scale(.45) rotateX(-25deg) rotateY(35deg)}
+.float-label{
+ position:absolute;padding:10px 15px;
+ background:#101e27e8;border:1px solid #36d9d033;
+ border-radius:10px;font-size:11px;color:var(--cyan);
+ backdrop-filter:blur(10px);animation:float 4s infinite;
+}
+.label-one{top:55px;right:0}
+.label-two{bottom:65px;left:0;animation-delay:1s}
+.label-three{bottom:15px;right:35px;animation-delay:2s}
+.scroll-hint{
+ position:absolute;bottom:25px;left:50%;transform:translateX(-50%);
+ color:#71838d;font-size:11px;display:flex;align-items:center;gap:10px
+}
+.scroll-hint span{width:20px;height:30px;border:1px solid #36d9d066;border-radius:15px;position:relative}
+.scroll-hint span:after{
+ content:"";position:absolute;top:5px;left:8px;width:3px;height:6px;
+ background:var(--cyan);border-radius:5px;animation:scrollDot 1.5s infinite
+}
+@keyframes scrollDot{to{transform:translateY(12px);opacity:0}}
+
+/* GENERAL */
+section{padding:110px 8%;position:relative}
+.section-head{text-align:center;max-width:720px;margin:0 auto 55px}
+.kicker{font-size:12px;color:var(--cyan);letter-spacing:2px;font-weight:800}
+.section-head h2{font-size:clamp(28px,4vw,43px);margin:14px 0}
+.section-head p{color:var(--muted);font-size:14px;line-height:2.1}
+.reveal{
+ opacity:0;transform:translateY(55px) scale(.98);
+ transition:opacity .85s cubic-bezier(.2,.7,.2,1),
+ transform .85s cubic-bezier(.2,.7,.2,1);
+}
+.reveal.show{opacity:1;transform:translateY(0) scale(1)}
+.reveal-left{transform:translateX(70px);opacity:0;transition:1s}
+.reveal-left.show{transform:translateX(0);opacity:1}
+.reveal-right{transform:translateX(-70px);opacity:0;transition:1s}
+.reveal-right.show{transform:translateX(0);opacity:1}
+
+/* STATS */
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
+ max-width:950px;margin:-15px auto 0;padding:0 8%;
+}
+.stat{
+ padding:25px;text-align:center;background:#101b23;
+ border:1px solid var(--line);border-radius:15px;
+}
+.stat strong{display:block;color:var(--cyan);font-size:27px}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* FEATURES */
+.features-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.feature{
+ background:linear-gradient(145deg,#13232c,#0c151c);
+ border:1px solid var(--line);padding:28px;border-radius:17px;
+ position:relative;overflow:hidden;transition:.4s;
+}
+.feature:before{
+ content:"";position:absolute;width:160px;height:160px;
+ background:#36d9d010;filter:blur(45px);
+ top:-100px;left:-80px;transition:.4s
+}
+.feature:hover{
+ transform:translateY(-9px);border-color:#36d9d077;
+ box-shadow:0 20px 50px #0005
+}
+.feature:hover:before{transform:scale(2)}
+.feature-icon{
+ width:48px;height:48px;border-radius:13px;
+ background:#36d9d015;border:1px solid #36d9d033;
+ display:grid;place-items:center;font-size:22px;color:var(--cyan);
+ margin-bottom:22px
+}
+.feature h3{font-size:16px;margin-bottom:12px}
+.feature p{font-size:12px;color:var(--muted);line-height:2.1}
+
+/* SCROLL STORY */
+.story{
+ background:linear-gradient(180deg,#0b141b,#101e26,#0b141b);
+ border-top:1px solid #ffffff08;border-bottom:1px solid #ffffff08;
+}
+.story-layout{
+ display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center
+}
+.story-sticky{position:sticky;top:130px}
+.story-screen{
+ min-height:370px;border:1px solid #36d9d044;border-radius:20px;
+ background:linear-gradient(145deg,#122630,#091218);
+ display:grid;place-items:center;overflow:hidden;position:relative;
+ box-shadow:0 30px 90px #0005;
+}
+.screen-glow{
+ position:absolute;width:280px;height:280px;background:#36d9d01b;
+ filter:blur(70px);border-radius:50%
+}
+.screen-content{position:relative;text-align:center}
+.screen-logo{font-size:42px;font-weight:900;color:var(--cyan);letter-spacing:5px}
+.screen-sub{font-size:11px;color:var(--muted);margin-top:12px}
+.story-steps{display:flex;flex-direction:column;gap:95px}
+.story-step{min-height:180px}
+.step-number{color:var(--cyan);font-size:12px;font-weight:800}
+.story-step h3{font-size:23px;margin:12px 0}
+.story-step p{color:var(--muted);font-size:13px;line-height:2.2}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.about-text h2{font-size:35px;margin:15px 0 22px}
+.about-text p{font-size:14px;color:var(--muted);line-height:2.4;margin-bottom:15px}
+.about-card{
+ background:linear-gradient(145deg,#14252e,#0b151b);
+ border:1px solid var(--line);border-radius:20px;padding:35px;
+ position:relative;overflow:hidden
+}
+.about-card:after{
+ content:"ASTREX";position:absolute;bottom:-20px;left:-10px;
+ font-size:75px;font-weight:900;color:#ffffff05
+}
+.about-card h3{color:var(--cyan);font-size:22px;margin-bottom:20px}
+.about-card p{color:var(--muted);font-size:13px;line-height:2.4}
+
+/* DOWNLOAD */
+.download{
+ background:radial-gradient(ellipse at center,#15383c55,transparent 65%);
+}
+.download-box{
+ max-width:900px;margin:auto;text-align:center;padding:65px 30px;
+ border:1px solid #36d9d044;border-radius:24px;
+ background:linear-gradient(145deg,#12232c,#0b141b);
+ position:relative;overflow:hidden;
+}
+.download-box h2{font-size:34px;margin:15px 0}
+.download-box p{color:var(--muted);font-size:13px;line-height:2.2;max-width:600px;margin:0 auto 25px}
+.download-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.download-small{font-size:11px;color:#738791;margin-top:22px}
+
+/* COMMUNITY */
+.community-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;max-width:850px;margin:auto}
+.community-card{
+ display:flex;align-items:center;gap:20px;padding:28px;
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:17px;transition:.3s
+}
+.community-card:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.community-icon{
+ width:55px;height:55px;border-radius:15px;
+ background:#36d9d015;color:var(--cyan);
+ display:grid;place-items:center;font-size:24px
+}
+.community-card h3{font-size:16px}
+.community-card p{font-size:11px;color:var(--muted);margin-top:5px}
+.community-card .btn{margin-right:auto;white-space:nowrap}
+
+/* FAQ */
+.faq-search{
+ max-width:650px;margin:0 auto 30px;display:flex;gap:10px
+}
+.faq-search input{
+ width:100%;padding:15px 18px;background:#101b23;
+ border:1px solid var(--line);border-radius:10px;
+ color:white;font:inherit;outline:none
+}
+.faq-search input:focus{border-color:var(--cyan)}
+.faq-list{max-width:850px;margin:auto;display:grid;gap:12px}
+.faq-item{
+ background:#101b23;border:1px solid var(--line);
+ border-radius:13px;overflow:hidden;transition:.3s
+}
+.faq-question{
+ width:100%;padding:19px 22px;background:none;border:0;
+ color:var(--white);display:flex;justify-content:space-between;
+ align-items:center;text-align:right;font:600 13px var(--font)
+}
+.faq-question span:last-child{color:var(--cyan);font-size:20px;transition:.3s}
+.faq-answer{
+ max-height:0;overflow:hidden;padding:0 22px;
+ color:var(--muted);font-size:12px;line-height:2.2;
+ transition:max-height .4s,padding .4s
+}
+.faq-item.open .faq-answer{max-height:200px;padding:0 22px 20px}
+.faq-item.open .faq-question span:last-child{transform:rotate(45deg)}
+
+/* SUPPORT */
+.support-box{
+ max-width:800px;margin:auto;padding:35px;
+ background:#101b23;border:1px solid var(--line);border-radius:20px
+}
+.support-head{display:flex;align-items:center;gap:15px;margin-bottom:25px}
+.support-avatar{
+ width:48px;height:48px;background:#36d9d01a;
+ border:1px solid #36d9d044;border-radius:14px;
+ display:grid;place-items:center;color:var(--cyan);font-size:22px
+}
+.support-head p{font-size:11px;color:var(--muted);margin-top:4px}
+.support-message{
+ background:#0a1319;padding:18px;border-radius:12px;
+ font-size:13px;color:#b8cbd1;line-height:2.1
+}
+.support-status{font-size:11px;color:#e3b86c;margin-top:15px}
+
+/* FOOTER */
+footer{
+ padding:50px 8% 25px;border-top:1px solid var(--line);
+ background:#070b0f
+}
+.footer-main{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.footer-brand p{color:var(--muted);font-size:12px;line-height:2;margin-top:12px;max-width:330px}
+.footer-links{display:flex;gap:50px;flex-wrap:wrap}
+.footer-links div{display:grid;gap:13px}
+.footer-links strong{font-size:13px;color:var(--cyan)}
+.footer-links a{font-size:12px;color:var(--muted);transition:.3s}
+.footer-links a:hover{color:var(--cyan)}
+.footer-bottom{
+ margin-top:35px;padding-top:20px;border-top:1px solid var(--line);
+ display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;
+ color:#70838d;font-size:11px
+}
+
+/* BACK TO TOP */
+.top-btn{
+ position:fixed;bottom:25px;left:25px;width:45px;height:45px;
+ border-radius:12px;border:1px solid #36d9d066;
+ background:#10212a;color:var(--cyan);font-size:20px;
+ opacity:0;visibility:hidden;transform:translateY(15px);
+ transition:.3s;z-index:900
+}
+.top-btn.show{opacity:1;visibility:visible;transform:translateY(0)}
+.top-btn:hover{background:var(--cyan);color:#061014}
+
+/* RESPONSIVE */
+@media(max-width:950px){
+ header{padding:0 5%}
+ nav{gap:14px}
+ .hero{grid-template-columns:1fr;text-align:center;padding-top:140px}
+ .hero-desc{margin:auto}
+ .hero-buttons{justify-content:center}
+ .hero-visual{height:390px}
+ .features-grid{grid-template-columns:repeat(2,1fr)}
+ .story-layout,.about-grid{grid-template-columns:1fr}
+ .story-sticky{position:relative;top:0}
+ .story-steps{gap:45px}
+}
+@media(max-width:700px){
+ header{height:68px}
+ .menu-btn{display:block}
+ nav{
+  display:none;position:absolute;top:68px;right:0;left:0;
+  background:#0b141bf5;padding:25px;
+  flex-direction:column;align-items:stretch;border-bottom:1px solid var(--line)
+ }
+ nav.open{display:flex}
+ nav a{padding:8px}
+ .nav-actions .btn{display:none}
+ .hero{padding-left:6%;padding-right:6%}
+ .hero h1{font-size:45px}
+ .hero-visual{transform:scale(.85);margin:-15px 0}
+ section{padding:80px 6%}
+ .features-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:1fr;padding:0 6%}
+ .community-grid{grid-template-columns:1fr}
+ .community-card{padding:20px}
+ .download-box{padding:45px 20px}
+ .download-box h2{font-size:27px}
+ .footer-links{gap:30px}
+ .support-box{padding:22px}
+ .scroll-hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;
+ animation-iteration-count:1!important;scroll-behavior:auto!important;
+ transition-duration:.01ms!important}
+ .reveal,.reveal-left,.reveal-right{opacity:1;transform:none}
+}
 </style>
 </head>
-<body>
 
-<header>
-  <a class="logo" href="#home">ASTREX<span style="color:white">.</span></a>
-  <nav>
-    <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
-    <a href="#features" data-fa="امکانات" data-en="Features">امکانات</a>
-    <a href="#about" data-fa="درباره ما" data-en="About">درباره ما</a>
-    <a href="#community" data-fa="جامعه" data-en="Community">جامعه</a>
-    <a href="#faq" data-fa="سؤالات" data-en="FAQ">سؤالات</a>
-  </nav>
-  <div class="actions">
-    <button class="btn" onclick="toggleLanguage()" id="language">EN</button>
-    <a class="btn primary" href="#download" data-fa="دریافت کلاینت" data-en="Get Astrex">دریافت کلاینت</a>
-  </div>
+<body>
+<div class="loader" id="loader">
+ <div class="loader-content">
+  <div class="loader-logo">ASTREX</div>
+  <div class="loader-line"></div>
+  <small style="color:#91a5b0">LOADING EXPERIENCE...</small>
+ </div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="bg-grid"></div>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<canvas id="particles"></canvas>
+
+<header id="header">
+ <a href="#home" class="logo"><span class="logo-icon">A</span> ASTREX</a>
+ <nav id="nav">
+  <a href="#home">خانه</a>
+  <a href="#features">امکانات</a>
+  <a href="#about">درباره ما</a>
+  <a href="#download">شروع کار</a>
+  <a href="#community">جامعه</a>
+  <a href="#faq">سؤالات متداول</a>
+  <a href="#support">پشتیبانی</a>
+ </nav>
+ <div class="nav-actions">
+  <a href="#download" class="btn btn-primary">شروع کن ↗</a>
+  <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+ </div>
 </header>
 
 <main>
 <section class="hero" id="home">
-  <div>
-    <span class="tag" data-fa="نسل جدید تجربه ماینکرفت" data-en="A new Minecraft experience">نسل جدید تجربه ماینکرفت</span>
-    <h1>ASTREX <span>CLIENT</span></h1>
-    <p data-fa="به دنیای ASTREX خوش آمدی؛ پروژه‌ای با هدف ساخت تجربه‌ای متفاوت برای بازیکنان ماینکرفت." data-en="Welcome to ASTREX, a project focused on creating a different Minecraft experience.">به دنیای ASTREX خوش آمدی؛ پروژه‌ای با هدف ساخت تجربه‌ای متفاوت برای بازیکنان ماینکرفت.</p>
-    <div class="hero-buttons">
-      <a href="#download" class="btn primary" data-fa="شروع کن" data-en="Get Started">شروع کن</a>
-      <a href="#features" class="btn" data-fa="مشاهده امکانات" data-en="Explore Features">مشاهده امکانات</a>
-    </div>
+ <div class="hero-content reveal">
+  <div class="eyebrow"><span class="dot"></span> نسل جدید تجربه Minecraft</div>
+  <h1>ASTREXCLIENT<br><span></span></h1>
+  <p class="hero-desc">
+   به دنیای ASTREX خوش آمدی؛ جایی که تجربه Minecraft با طراحی مدرن،
+   رابط کاربری جذاب و تمرکز بر عملکرد بهتر، شکل تازه‌ای پیدا می‌کند.
+   آماده‌ای تجربه متفاوتی داشته باشی؟
+  </p>
+  <div class="hero-buttons">
+   <a href="#download" class="btn btn-primary">شروع تجربه ASTREX <span>↗</span></a>
+   <a href="#features" class="btn btn-outline">کشف امکانات</a>
   </div>
+  <div class="hero-note">طراحی‌شده برای علاقه‌مندان Minecraft</div>
+ </div>
+
+ <div class="hero-visual reveal-right">
+  <div class="portal"></div>
+  <div class="minecraft-scene">
+   <div class="cube main">
+    <div class="cube-face front"></div><div class="cube-face back"></div>
+    <div class="cube-face right"></div><div class="cube-face left"></div>
+    <div class="cube-face top"></div><div class="cube-face bottom"></div>
+   </div>
+   <div class="cube small">
+    <div class="cube-face front"></div><div class="cube-face back"></div>
+    <div class="cube-face right"></div><div class="cube-face left"></div>
+    <div class="cube-face top"></div><div class="cube-face bottom"></div>
+   </div>
+   <div class="cube small2">
+    <div class="cube-face front"></div><div class="cube-face back"></div>
+    <div class="cube-face right"></div><div class="cube-face left"></div>
+    <div class="cube-face top"></div><div class="cube-face bottom"></div>
+   </div>
+  </div>
+  <div class="float-label label-one">⬡ ASTREX CLIENT</div>
+  <div class="float-label label-two">▣ MINECRAFT WORLD</div>
+  <div class="float-label label-three">✦ NEW EXPERIENCE</div>
+ </div>
+ <div class="scroll-hint">برای کشف بیشتر اسکرول کن <span></span></div>
 </section>
 
+<div class="stats">
+ <div class="stat reveal"><strong>01</strong><span>تجربه‌ای تازه</span></div>
+ <div class="stat reveal"><strong>∞</strong><span>امکانات قابل توسعه</span></div>
+ <div class="stat reveal"><strong>65</strong><span>امضای ASTREX</span></div>
+</div>
+
 <section id="features">
-  <div class="section-title">
-    <h2 data-fa="امکانات ASTREX" data-en="ASTREX Features">امکانات ASTREX</h2>
-    <p data-fa="قابلیت‌های فعلی و برنامه‌های آینده پروژه" data-en="Current features and future plans">قابلیت‌های فعلی و برنامه‌های آینده پروژه</p>
+ <div class="section-head reveal">
+  <div class="kicker">WHAT MAKES US DIFFERENT</div>
+  <h2>امکانات ASTREX CLIENT</h2>
+  <p>ترکیبی از طراحی مدرن، امکانات کاربردی و تجربه‌ای که برای بازیکنان Minecraft ساخته شده است.</p>
+ </div>
+ <div class="features-grid">
+  <article class="feature reveal">
+   <div class="feature-icon">⚡</div>
+   <h3>تمرکز بر عملکرد</h3>
+   <p>هدف ASTREX ارائه تجربه‌ای روان‌تر و بهینه‌تر است. عملکرد نهایی به سخت‌افزار، نسخه بازی و تنظیمات بستگی دارد.</p>
+  </article>
+  <article class="feature reveal">
+   <div class="feature-icon">◈</div>
+   <h3>رابط کاربری مدرن</h3>
+   <p>طراحی مدرن و منظم با توجه به راحتی استفاده، ظاهر زیبا و دسترسی ساده به بخش‌های مختلف.</p>
+  </article>
+  <article class="feature reveal">
+   <div class="feature-icon">▦</div>
+   <h3>تنظیمات شخصی‌سازی</h3>
+   <p>تجربه‌ای که بتواند با سلیقه بازیکن هماهنگ شود؛ تنظیمات و جزئیات قابل توسعه در مسیر پروژه.</p>
+  </article>
+  <article class="feature reveal">
+   <div class="feature-icon">◇</div>
+   <h3>پشتیبانی از نسخه‌ها</h3>
+   <p>سازگاری نسخه‌ها بر اساس نسخه‌های واقعاً پشتیبانی‌شده کلاینت اعلام خواهد شد.</p>
+  </article>
+  <article class="feature reveal">
+   <div class="feature-icon">⬡</div>
+   <h3>فضای Minecraft</h3>
+   <p>الهام‌گرفته از دنیای بلوکی Minecraft با هویت بصری اختصاصی ASTREX.</p>
+  </article>
+  <article class="feature reveal">
+   <div class="feature-icon">✧</div>
+   <h3>به‌روزرسانی و توسعه</h3>
+   <p>پروژه با هدف اضافه‌شدن قابلیت‌های کاربردی و بهبود تجربه کاربری توسعه پیدا می‌کند.</p>
+  </article>
+ </div>
+</section>
+
+<section class="story">
+ <div class="section-head reveal">
+  <div class="kicker">THE ASTREX EXPERIENCE</div>
+  <h2>یک تجربه، چندین مرحله</h2>
+  <p>ASTREX فقط یک اسم نیست؛ هدف، ساخت تجربه‌ای ساده‌تر و جذاب‌تر برای بازیکنان است.</p>
+ </div>
+ <div class="story-layout">
+  <div class="story-sticky reveal">
+   <div class="story-screen">
+    <div class="screen-glow"></div>
+    <div class="screen-content">
+     <div class="screen-logo">ASTREX</div>
+     <div class="screen-sub">YOUR MINECRAFT EXPERIENCE</div>
+     <div style="margin-top:35px;color:#36d9d0;font-size:35px">▰ ▰ ▰</div>
+     <div class="screen-sub">EXPLORE • PLAY • CREATE</div>
+    </div>
+   </div>
   </div>
-  <div class="grid">
-    <article class="card"><div class="symbol">⚡</div><h3 data-fa="بهینه‌سازی عملکرد" data-en="Performance Optimization">بهینه‌سازی عملکرد</h3><p data-fa="برنامه‌ریزی برای بهبود تجربه اجرای بازی." data-en="Planned improvements for the gameplay experience.">برنامه‌ریزی برای بهبود تجربه اجرای بازی.</p><span class="status" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span></article>
-    <article class="card"><div class="symbol">◈</div><h3 data-fa="رابط کاربری اختصاصی" data-en="Custom GUI">رابط کاربری اختصاصی</h3><p data-fa="طراحی رابط کاربری با هویت بصری ASTREX." data-en="A custom interface with ASTREX identity.">طراحی رابط کاربری با هویت بصری ASTREX.</p><span class="status" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span></article>
-    <article class="card"><div class="symbol">▧</div><h3 data-fa="پشتیبانی مادها" data-en="Mod Support">پشتیبانی مادها</h3><p data-fa="برنامه‌ریزی برای سازگاری با مادهای ماینکرفت." data-en="Planned compatibility with Minecraft mods.">برنامه‌ریزی برای سازگاری با مادهای ماینکرفت.</p><span class="status" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span></article>
-    <article class="card"><div class="symbol">✦</div><h3 data-fa="تنظیمات اختصاصی" data-en="Custom Settings">تنظیمات اختصاصی</h3><p data-fa="امکان شخصی‌سازی تجربه کاربری در برنامه آینده." data-en="Personalization options planned for the future.">امکان شخصی‌سازی تجربه کاربری در برنامه آینده.</p><span class="status" data-fa="به‌زودی" data-en="Coming Soon">به‌زودی</span></article>
+  <div class="story-steps">
+   <div class="story-step reveal">
+    <span class="step-number">01 / DISCOVER</span>
+    <h3>ورود به دنیای ASTREX</h3>
+    <p>با یک طراحی متفاوت و فضایی الهام‌گرفته از Minecraft روبه‌رو می‌شوی؛ همه‌چیز برای یک شروع جذاب آماده است.</p>
+   </div>
+   <div class="story-step reveal">
+    <span class="step-number">02 / CUSTOMIZE</span>
+    <h3>تجربه مطابق سلیقه تو</h3>
+    <p>هدف ما فراهم‌کردن محیطی کاربردی است که بازیکنان بتوانند تجربه خود را با نیازهایشان هماهنگ کنند.</p>
+   </div>
+   <div class="story-step reveal">
+    <span class="step-number">03 / PLAY</span>
+    <h3>آماده ورود به بازی</h3>
+    <p>با توجه به نسخه و قابلیت‌های پشتیبانی‌شده، برای ورود به دنیای Minecraft آماده شو.</p>
+   </div>
   </div>
+ </div>
 </section>
 
 <section id="about">
-  <div class="section-title"><h2 data-fa="درباره ASTREX" data-en="About ASTREX">درباره ASTREX</h2></div>
-  <div class="about">
-    <p data-fa="ASTREX CLIENT یک پروژه مستقل در دنیای ماینکرفت است که با همکاری سازندگان آن توسعه پیدا می‌کند. هدف ما ایجاد تجربه‌ای ساده، جذاب و قابل شخصی‌سازی برای بازیکنان است. این وب‌سایت مرجع رسمی معرفی پروژه و اطلاع‌رسانی درباره راه‌های دریافت آن است." data-en="ASTREX CLIENT is an independent Minecraft project developed by its creators. Our goal is to create a simple, enjoyable and customizable experience for players. This website is the official place to learn about the project and find its download channels.">ASTREX CLIENT یک پروژه مستقل در دنیای ماینکرفت است که با همکاری سازندگان آن توسعه پیدا می‌کند. هدف ما ایجاد تجربه‌ای ساده، جذاب و قابل شخصی‌سازی برای بازیکنان است. این وب‌سایت مرجع رسمی معرفی پروژه و اطلاع‌رسانی درباره راه‌های دریافت آن است.</p>
+ <div class="about-grid">
+  <div class="about-text reveal">
+   <div class="kicker">ABOUT ASTREX</div>
+   <h2>داستان ASTREX از کجا شروع شد؟</h2>
+   <p>
+    ASTREX CLIENT یک پروژه مستقل در دنیای Minecraft است که با هدف ساخت
+    یک کلاینت متفاوت، مدرن و کاربردی شکل گرفته است.
+    ما می‌خواهیم محیطی بسازیم که بازیکنان در آن احساس راحتی کنند،
+    سریع‌تر به امکانات موردنیازشان دسترسی داشته باشند و از ظاهر برنامه لذت ببرند.
+   </p>
+   <p>
+    یکی از اهداف مهم پروژه، توجه به عملکرد و اجرای مناسب روی سیستم‌های مختلف است.
+    تلاش می‌کنیم طراحی و قابلیت‌ها تا حد امکان سبک و کاربردی باشند؛
+    البته سرعت و FPS نهایی به مشخصات سیستم، تنظیمات و نسخه Minecraft بستگی دارد
+    و هیچ عدد ثابتی برای همه دستگاه‌ها قابل تضمین نیست.
+   </p>
+   <p>
+    ASTREX با نگاه به آینده توسعه پیدا می‌کند؛ با ایده‌های تازه،
+    طراحی اختصاصی و توجه به بازخورد جامعه بازیکنان.
+   </p>
   </div>
+  <div class="about-card reveal-right">
+   <h3>OUR VISION</h3>
+   <p>
+    ساخت یک تجربه متفاوت برای بازیکنان Minecraft؛
+    تجربه‌ای با رابط کاربری جذاب، محیطی قابل فهم،
+    طراحی اختصاصی و توجه به عملکرد.
+    <br><br>
+    ما باور داریم جزئیات کوچک می‌توانند تجربه استفاده از یک برنامه را
+    بهتر کنند. به همین دلیل، ASTREX با تمرکز بر طراحی،
+    سادگی و توسعه مداوم ساخته می‌شود.
+    <br><br>
+    هدف ما این است که ASTREX به یک نام قابل‌شناسایی
+    در میان علاقه‌مندان Minecraft تبدیل شود.
+   </p>
+  </div>
+ </div>
+</section>
+
+<section class="download" id="download">
+ <div class="download-box reveal">
+  <div class="kicker">READY TO EXPLORE?</div>
+  <h2>ماجراجویی ASTREX شروع می‌شود</h2>
+  <p>
+   برای دریافت لانچر ASTREX، وارد کانال رسمی ما شو
+   و پیام سنجاق‌شده را مشاهده کن.
+   فایل دریافت از طریق کانال رسمی معرفی می‌شود.
+  </p>
+  <div class="download-actions">
+   <a href="#community" class="btn btn-primary">رفتن به کانال رسمی ↗</a>
+   <a href="#features" class="btn btn-outline">مشاهده امکانات</a>
+  </div>
+  <div class="download-small">دانلود مستقیم از این وب‌سایت ارائه نمی‌شود.</div>
+ </div>
 </section>
 
 <section id="community">
-  <div class="section-title"><h2 data-fa="به جامعه ASTREX بپیوند" data-en="Join the ASTREX Community">به جامعه ASTREX بپیوند</h2><p data-fa="ما را در کانال‌های رسمی دنبال کن." data-en="Follow our official channels.">ما را در کانال‌های رسمی دنبال کن.</p></div>
-  <div class="grid community">
-    <article class="card"><div class="symbol">✉</div><h3>Bale</h3><p>@astrexclient_minecraft</p><a class="btn" href="#" data-fa="لینک کانال به‌زودی" data-en="Channel link coming soon">لینک کانال به‌زودی</a></article>
-    <article class="card"><div class="symbol">◉</div><h3>Rubika</h3><p>@astrexclient_minecraft</p><a class="btn" href="https://rubika.ir/astrexclient_minecraft" target="_blank" rel="noopener">Open Rubika</a></article>
+ <div class="section-head reveal">
+  <div class="kicker">JOIN THE COMMUNITY</div>
+  <h2>به جامعه ASTREX بپیوند</h2>
+  <p>برای دنبال‌کردن پروژه و اطلاع از نحوه دریافت لانچر، به کانال رسمی مراجعه کن.</p>
+ </div>
+ <div class="community-grid">
+  <div class="community-card reveal">
+   <div class="community-icon">✈</div>
+   <div><h3>کانال بله</h3><p>@astrexclient_minecraft</p></div>
+   <a class="btn btn-outline community-link" href="#download">ورود ↗</a>
   </div>
-</section>
-
-<section id="download">
-  <div class="section-title"><h2 data-fa="دریافت ASTREX CLIENT" data-en="Get ASTREX CLIENT">دریافت ASTREX CLIENT</h2>
-  <p data-fa="برای دریافت لانچر، وارد یکی از کانال‌های رسمی شوید و پیام سنجاق‌شده را مشاهده کنید. دانلود مستقیم از این وب‌سایت ارائه نمی‌شود." data-en="To get the launcher, visit one of our official channels and check the pinned message. Direct downloads are not provided on this website.">برای دریافت لانچر، وارد یکی از کانال‌های رسمی شوید و پیام سنجاق‌شده را مشاهده کنید. دانلود مستقیم از این وب‌سایت ارائه نمی‌شود.</p></div>
-  <div style="text-align:center"><a class="btn primary" href="#community" data-fa="مشاهده کانال‌ها" data-en="View Channels">مشاهده کانال‌ها</a></div>
-</section>
-
-<section id="support">
-  <div class="section-title"><h2 data-fa="پشتیبانی هوشمند" data-en="AI Support">پشتیبانی هوشمند</h2>
-  <p data-fa="پشتیبانی هوش مصنوعی پس از اتصال سرویس فعال خواهد شد." data-en="AI support will be available after the service is connected.">پشتیبانی هوش مصنوعی پس از اتصال سرویس فعال خواهد شد.</p></div>
-  <div class="card" style="max-width:650px;margin:auto;text-align:center">
-    <div class="symbol">✧</div>
-    <p id="supportMessage" data-fa="سرویس پشتیبانی هنوز راه‌اندازی نشده است. لطفاً بعداً مراجعه کنید." data-en="The AI support service is not configured yet. Please check back later.">سرویس پشتیبانی هنوز راه‌اندازی نشده است. لطفاً بعداً مراجعه کنید.</p>
+  <div class="community-card reveal">
+   <div class="community-icon">◉</div>
+   <div><h3>کانال روبیکا</h3><p>@astrexclient_minecraft</p></div>
+   <a class="btn btn-outline community-link" href="#download">ورود ↗</a>
   </div>
+ </div>
 </section>
 
 <section id="faq">
-  <div class="section-title"><h2 data-fa="سؤالات متداول" data-en="Frequently Asked Questions">سؤالات متداول</h2></div>
-  <div class="faq">
-    <details><summary data-fa="ASTREX CLIENT چیست؟" data-en="What is ASTREX CLIENT?">ASTREX CLIENT چیست؟</summary><p data-fa="یک پروژه کلاینت ماینکرفت است که توسط سازندگان آن توسعه داده می‌شود." data-en="It is a Minecraft client project developed by its creators.">یک پروژه کلاینت ماینکرفت است که توسط سازندگان آن توسعه داده می‌شود.</p></details>
-    <details><summary data-fa="از کجا لانچر را دریافت کنم؟" data-en="Where can I get the launcher?">از کجا لانچر را دریافت کنم؟</summary><p data-fa="به کانال رسمی بله یا روبیکا بروید و پیام سنجاق‌شده را ببینید." data-en="Visit our official Bale or Rubika channel and check the pinned message.">به کانال رسمی بله یا روبیکا بروید و پیام سنجاق‌شده را ببینید.</p></details>
-    <details><summary data-fa="چطور با تیم ASTREX ارتباط بگیرم؟" data-en="How can I contact ASTREX?">چطور با تیم ASTREX ارتباط بگیرم؟</summary><p data-fa="از طریق کانال‌های رسمی پروژه با ما در ارتباط باشید." data-en="Contact us through the project's official channels.">از طریق کانال‌های رسمی پروژه با ما در ارتباط باشید.</p></details>
+ <div class="section-head reveal">
+  <div class="kicker">HELP CENTER</div>
+  <h2>سؤالات متداول</h2>
+  <p>پاسخ پرسش‌های رایج درباره ASTREX CLIENT و نحوه استفاده از آن.</p>
+ </div>
+ <div class="faq-search reveal">
+  <input id="faqSearch" type="search" placeholder="سؤال خود را جست‌وجو کن...">
+ </div>
+ <div class="faq-list" id="faqList">
+  <div class="faq-item"><button class="faq-question"><span>ASTREX CLIENT چیست؟</span><span>+</span></button><div class="faq-answer">ASTREX یک پروژه کلاینت Minecraft است که با هدف ارائه رابط کاربری مدرن و تجربه‌ای متفاوت توسعه داده می‌شود.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>چطور ASTREX را دریافت کنم؟</span><span>+</span></button><div class="faq-answer">برای دریافت لانچر به کانال رسمی بله یا روبیکا مراجعه کن و پیام سنجاق‌شده را ببین.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا ASTREX رایگان است؟</span><span>+</span></button><div class="faq-answer">شرایط دریافت و استفاده از نسخه منتشرشده در کانال رسمی اعلام خواهد شد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا روی ویندوز اجرا می‌شود؟</span><span>+</span></button><div class="faq-answer">سازگاری نهایی به نسخه منتشرشده و پیش‌نیازهای آن بستگی دارد. اطلاعات دقیق سیستم‌عامل در راهنمای نسخه رسمی اعلام می‌شود.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا روی همه سیستم‌ها اجرا می‌شود؟</span><span>+</span></button><div class="faq-answer">هدف پروژه سازگاری مناسب با سیستم‌های مختلف است، اما اجرای برنامه روی هر سیستم به سخت‌افزار، سیستم‌عامل و پیش‌نیازها بستگی دارد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا FPS بازی افزایش پیدا می‌کند؟</span><span>+</span></button><div class="faq-answer">بهینه‌سازی عملکرد یکی از اهداف پروژه است؛ اما میزان FPS به سخت‌افزار، تنظیمات، نسخه بازی و محیط اجرا بستگی دارد و افزایش مشخصی تضمین نمی‌شود.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا برای استفاده به اینترنت نیاز دارم؟</span><span>+</span></button><div class="faq-answer">نیاز به اینترنت به مراحل نصب، ورود، دریافت فایل‌ها و نحوه اجرای نسخه منتشرشده بستگی دارد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا می‌توانم ظاهر کلاینت را تغییر دهم؟</span><span>+</span></button><div class="faq-answer">شخصی‌سازی از قابلیت‌های مورد توجه در طراحی پروژه است. امکانات واقعی هر نسخه در راهنمای آن مشخص می‌شود.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا از نسخه‌های مختلف Minecraft پشتیبانی می‌کند؟</span><span>+</span></button><div class="faq-answer">نسخه‌های سازگار پس از آماده‌شدن و آزمایش، در کانال رسمی اعلام خواهند شد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا از مودها پشتیبانی می‌کند؟</span><span>+</span></button><div class="faq-answer">سازگاری با مودها به نسخه کلاینت و نوع مود بستگی دارد. فقط موارد آزمایش‌شده را معتبر در نظر بگیر.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا می‌توانم از Resource Pack استفاده کنم؟</span><span>+</span></button><div class="faq-answer">این موضوع به نسخه Minecraft و امکانات نسخه منتشرشده بستگی دارد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا برای بازی آنلاین مناسب است؟</span><span>+</span></button><div class="faq-answer">ورود به سرورها تابع نسخه بازی، تنظیمات سرور و قوانین همان سرور است.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>اگر لانچر اجرا نشد چه کار کنم؟</span><span>+</span></button><div class="faq-answer">ابتدا پیش‌نیازهای اعلام‌شده، نسخه Java در صورت نیاز و سازگاری سیستم‌عامل را بررسی کن. سپس از راهنمای رسمی کمک بگیر.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>اگر هنگام ورود خطا دیدم چه کنم؟</span><span>+</span></button><div class="faq-answer">متن خطا را یادداشت کن و نسخه برنامه و شرایط رخ‌دادن خطا را بررسی کن. اطلاعات راهنمای رسمی را دنبال کن.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>چطور از نسخه جدید مطلع شوم؟</span><span>+</span></button><div class="faq-answer">اطلاعیه‌های مربوط به انتشار نسخه‌ها از طریق کانال رسمی پروژه اعلام می‌شوند.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا ASTREX حساب کاربری دارد؟</span><span>+</span></button><div class="faq-answer">وجود حساب کاربری به امکانات نسخه منتشرشده بستگی دارد. جزئیات آن در زمان انتشار اعلام خواهد شد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا ASTREX برای مبتدی‌ها مناسب است؟</span><span>+</span></button><div class="faq-answer">هدف طراحی رابط کاربری ساده و قابل فهم است تا استفاده از بخش‌های مختلف راحت‌تر باشد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>چطور با پروژه همکاری کنم؟</span><span>+</span></button><div class="faq-answer">برای اطلاع از راه‌های همکاری و مشارکت، کانال رسمی پروژه را دنبال کن.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا پشتیبانی هوشمند وجود دارد؟</span><span>+</span></button><div class="faq-answer">بخش پشتیبانی هوشمند در نظر گرفته شده است. فعال‌بودن پاسخ‌گویی به اتصال سرویس هوش مصنوعی بستگی دارد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>آیا ASTREX یک محصول رسمی Mojang است؟</span><span>+</span></button><div class="faq-answer">خیر. ASTREX یک پروژه مستقل و غیررسمی است و وابستگی یا تأیید رسمی از طرف Mojang یا Microsoft ندارد.</div></div>
+  <div class="faq-item"><button class="faq-question"><span>از کجا اطلاعات معتبر دریافت کنم؟</span><span>+</span></button><div class="faq-answer">اطلاعات مربوط به نسخه‌ها، دریافت و راهنمای استفاده را فقط از کانال رسمی پروژه دنبال کن.</div></div>
+ </div>
+ <p id="noFaq" style="display:none;text-align:center;color:var(--muted);margin-top:25px;font-size:13px">سؤالی پیدا نشد.</p>
+</section>
+
+<section id="support">
+ <div class="section-head reveal">
+  <div class="kicker">SMART SUPPORT</div>
+  <h2>پشتیبانی هوشمند ASTREX</h2>
+  <p>بخش پشتیبانی هوشمند برای پاسخ به پرسش‌های مربوط به پروژه در نظر گرفته شده است.</p>
+ </div>
+ <div class="support-box reveal">
+  <div class="support-head">
+   <div class="support-avatar">✧</div>
+   <div><h3>ASTREX AI</h3><p>دستیار هوشمند پروژه</p></div>
   </div>
+  <div class="support-message">
+   سلام! به بخش پشتیبانی هوشمند ASTREX خوش آمدی.
+   <br>
+   برای فعال‌شدن پاسخ‌گویی واقعی، باید سرویس هوش مصنوعی به بک‌اند امن سایت متصل شود.
+  </div>
+  <div class="support-status">● سرویس پاسخ‌گویی هنوز به سرور هوش مصنوعی متصل نشده است.</div>
+ </div>
 </section>
 </main>
 
 <footer>
-  <strong>ASTREX CLIENT</strong><br>
-  <span data-fa="ساخته‌شده برای جامعه ماینکرفت" data-en="Made for the Minecraft community">ساخته‌شده برای جامعه ماینکرفت</span><br>
-  © 2026 ASTREX. All rights reserved.
+ <div class="footer-main">
+  <div class="footer-brand">
+   <a href="#home" class="logo">ASTREX CLIENT</a>
+   <p>یک پروژه مستقل در دنیای Minecraft؛ با تمرکز بر طراحی مدرن، تجربه کاربری و توسعه مداوم.</p>
+  </div>
+  <div class="footer-links">
+   <div><strong>دسترسی سریع</strong><a href="#home">خانه</a><a href="#features">امکانات</a><a href="#about">درباره ما</a></div>
+   <div><strong>راهنما</strong><a href="#download">دریافت لانچر</a><a href="#faq">سؤالات متداول</a><a href="#support">پشتیبانی هوشمند</a></div>
+   <div><strong>جامعه</strong><a href="#community">بله</a><a href="#community">روبیکا</a></div>
+  </div>
+ </div>
+ <div class="footer-bottom">
+  <span>© 2026 ASTREX CLIENT. All rights reserved.</span>
+  <span>Independent Minecraft Project</span>
+ </div>
 </footer>
 
+<button class="top-btn" id="topBtn" aria-label="بازگشت به بالا">↑</button>
+
 <script>
-let currentLanguage="fa";
-function toggleLanguage(){
-  currentLanguage=currentLanguage==="fa"?"en":"fa";
-  document.documentElement.lang=currentLanguage;
-  document.documentElement.dir=currentLanguage==="fa"?"rtl":"ltr";
-  document.getElementById("language").textContent=currentLanguage==="fa"?"EN":"FA";
-  document.querySelectorAll("[data-fa][data-en]").forEach(el=>{
-    el.textContent=el.getAttribute("data-"+currentLanguage);
-  });
+// -----------------------------------------
+// ASTREX CONFIGURATION
+// -----------------------------------------
+
+// هر دو دکمه فعلاً به یک آدرس مشترک متصل هستند.
+// آدرس نهایی کانال را اینجا قرار بده.
+const COMMUNITY_URL = "PASTE_YOUR_REAL_CHANNEL_URL_HERE";
+
+// -----------------------------------------
+// LOADER
+// -----------------------------------------
+window.addEventListener("load",()=>{
+ setTimeout(()=>document.getElementById("loader").classList.add("hide"),700);
+});
+
+// -----------------------------------------
+// SCROLL ANIMATIONS
+// -----------------------------------------
+const observer = new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.13});
+
+document.querySelectorAll(".reveal,.reveal-left,.reveal-right")
+ .forEach(el=>observer.observe(el));
+
+// -----------------------------------------
+// SCROLL PROGRESS + HEADER
+// -----------------------------------------
+const progress=document.getElementById("progress");
+const header=document.getElementById("header");
+const topBtn=document.getElementById("topBtn");
+
+function onScroll(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const current=window.scrollY;
+ progress.style.width=(max>0?current/max*100:0)+"%";
+ header.classList.toggle("scrolled",current>30);
+ topBtn.classList.toggle("show",current>500);
 }
+window.addEventListener("scroll",onScroll,{passive:true});
+onScroll();
+
+topBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+// -----------------------------------------
+// MOBILE MENU
+// -----------------------------------------
+const menuBtn=document.getElementById("menuBtn");
+const nav=document.getElementById("nav");
+
+menuBtn.addEventListener("click",()=>{
+ nav.classList.toggle("open");
+ menuBtn.textContent=nav.classList.contains("open")?"✕":"☰";
+});
+nav.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  nav.classList.remove("open");
+  menuBtn.textContent="☰";
+ });
+});
+
+// -----------------------------------------
+// FAQ ACCORDION
+// -----------------------------------------
+document.querySelectorAll(".faq-question").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const item=button.parentElement;
+  item.classList.toggle("open");
+ });
+});
+
+// -----------------------------------------
+// FAQ SEARCH
+// -----------------------------------------
+const faqSearch=document.getElementById("faqSearch");
+const faqItems=[...document.querySelectorAll(".faq-item")];
+const noFaq=document.getElementById("noFaq");
+
+faqSearch.addEventListener("input",()=>{
+ const value=faqSearch.value.trim().toLowerCase();
+ let visible=0;
+
+ faqItems.forEach(item=>{
+  const match=item.innerText.toLowerCase().includes(value);
+  item.style.display=match?"block":"none";
+  if(match)visible++;
+ });
+ noFaq.style.display=visible?"none":"block";
+});
+
+// -----------------------------------------
+// COMMUNITY LINKS
+// -----------------------------------------
+document.querySelectorAll(".community-link").forEach(link=>{
+ link.addEventListener("click",event=>{
+  if(COMMUNITY_URL==="PASTE_YOUR_REAL_CHANNEL_URL_HERE"){
+   event.preventDefault();
+   alert("ابتدا آدرس واقعی کانال رسمی را در بخش COMMUNITY CONFIGURATION کد وارد کنید.");
+  }else{
+   link.href=COMMUNITY_URL;
+   link.target="_blank";
+   link.rel="noopener noreferrer";
+  }
+ });
+});
+
+// -----------------------------------------
+// MOUSE PARALLAX
+// -----------------------------------------
+const scene=document.querySelector(".minecraft-scene");
+const heroVisual=document.querySelector(".hero-visual");
+
+if(window.matchMedia("(pointer:fine)").matches){
+ heroVisual.addEventListener("mousemove",event=>{
+  const rect=heroVisual.getBoundingClientRect();
+  const x=(event.clientX-rect.left)/rect.width-.5;
+  const y=(event.clientY-rect.top)/rect.height-.5;
+  scene.style.transform=`translateY(-8px) rotateX(${-y*18}deg) rotateY(${x*22}deg)`;
+ });
+ heroVisual.addEventListener("mouseleave",()=>{
+  scene.style.transform="";
+ });
+}
+
+// -----------------------------------------
+// PARTICLE BACKGROUND
+// -----------------------------------------
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+let width,height;
+
+function resizeCanvas(){
+ width=canvas.width=window.innerWidth;
+ height=canvas.height=window.innerHeight;
+ particles=Array.from({length:Math.min(65,Math.floor(width/18))},()=>({
+  x:Math.random()*width,
+  y:Math.random()*height,
+  size:Math.random()*2+0.5,
+  speed:Math.random()*.35+.1,
+  alpha:Math.random()*.5+.15
+ }));
+}
+function drawParticles(){
+ ctx.clearRect(0,0,width,height);
+ particles.forEach(p=>{
+  p.y-=p.speed;
+  if(p.y<0){p.y=height;p.x=Math.random()*width}
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+  ctx.fillStyle=`rgba(54,217,208,${p.alpha})`;
+  ctx.fill();
+ });
+ requestAnimationFrame(drawParticles);
+}
+resizeCanvas();
+drawParticles();
+window.addEventListener("resize",resizeCanvas);
+
+// -----------------------------------------
+// ACTIVE NAV LINK
+// -----------------------------------------
+const sections=[...document.querySelectorAll("main section[id]")];
+const navLinks=[...document.querySelectorAll("nav a")];
+
+const sectionObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   navLinks.forEach(link=>{
+    link.classList.toggle(
+     "active",
+     link.getAttribute("href")==="#"+entry.target.id
+    );
+   });
+  }
+ });
+},{rootMargin:"-35% 0px -55% 0px"});
+
+sections.forEach(section=>sectionObserver.observe(section));
 </script>
 </body>
 </html>
-
