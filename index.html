@@ -1082,6 +1082,543 @@ languageBtn.addEventListener("click",()=>{
 });
 
 </script>
+<style>
+/* ASTREX X OUTLINE */
+.x-outline{
+  color:transparent!important;
+  -webkit-text-stroke:1.8px #35e5ef!important;
+  text-shadow:0 0 12px rgba(53,229,239,.35);
+}
 
+/* FIXED HEADER */
+header,
+header.nav-bottom,
+header.nav-top-return{
+  top:0!important;
+  bottom:auto!important;
+  left:0!important;
+  right:0!important;
+  width:100%!important;
+  height:76px;
+  border-radius:0!important;
+  transform:none!important;
+  animation:headerIn .9s both!important;
+}
+@media(max-width:700px){
+  header,
+  header.nav-bottom,
+  header.nav-top-return{
+    height:66px!important;
+  }
+}
+
+/* LOADER CARDS */
+.loader-card{
+  min-height:190px;
+  cursor:pointer;
+}
+.loader-card p{
+  transition:opacity .3s,transform .3s;
+}
+.loader-card small{
+  color:#35e5ef;
+}
+.loader-card.active{
+  border-color:#35e5ef;
+  box-shadow:0 0 25px rgba(53,229,239,.15);
+}
+.loader-card.active p{
+  color:#e4fbff;
+}
+
+/* REQUIREMENTS TABLE */
+.requirements-table-wrap{
+  width:100%;
+  overflow-x:auto;
+  border:1px solid rgba(53,229,239,.2);
+  border-radius:15px;
+  background:rgba(8,25,40,.85);
+}
+.requirements-table{
+  width:100%;
+  min-width:540px;
+  border-collapse:collapse;
+  text-align:center;
+}
+.requirements-table th,
+.requirements-table td{
+  padding:17px 12px;
+  border-bottom:1px solid rgba(105,206,235,.13);
+  font-size:12px;
+}
+.requirements-table th{
+  color:#35e5ef;
+  background:rgba(53,229,239,.07);
+}
+.requirements-table td:first-child{
+  color:#dffaff;
+  font-weight:700;
+}
+.requirements-table td{
+  color:#a9bdcc;
+}
+.requirements-table tr:last-child td{
+  border-bottom:0;
+}
+@media(max-width:700px){
+  .requirements-table th,
+  .requirements-table td{
+    padding:13px 9px;
+    font-size:10px;
+  }
+}
+
+/* GALLERY LIGHTBOX */
+#imageLightbox{
+  padding:0!important;
+  overflow:hidden;
+  background:rgba(2,7,15,.96)!important;
+  perspective:1200px;
+}
+.lightbox-stage{
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.lightbox-slide{
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:min(72vw,1000px);
+  height:min(72vh,650px);
+  transform:translate(-50%,-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s;
+  cursor:pointer;
+}
+.lightbox-slide img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:15px;
+  border:1px solid rgba(53,229,239,.3);
+  box-shadow:0 20px 90px rgba(0,0,0,.65),0 0 35px rgba(53,229,239,.1);
+}
+.lightbox-slide.current{
+  z-index:5;
+  opacity:1;
+  filter:blur(0);
+  transform:translate(-50%,-50%) scale(1);
+  cursor:default;
+}
+.lightbox-slide.previous{
+  z-index:3;
+  opacity:.48;
+  filter:blur(2px) brightness(.55);
+  transform:translate(calc(-50% - 47vw),-50%) scale(.67);
+}
+.lightbox-slide.next{
+  z-index:3;
+  opacity:.48;
+  filter:blur(2px) brightness(.55);
+  transform:translate(calc(-50% + 47vw),-50%) scale(.67);
+}
+.lightbox-arrow{
+  position:absolute;
+  z-index:20;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  border:1px solid rgba(53,229,239,.4);
+  background:rgba(8,27,43,.9);
+  color:#35e5ef;
+  font-size:26px;
+  cursor:pointer;
+  transition:.25s;
+}
+.lightbox-arrow:hover{
+  background:#35e5ef;
+  color:#06101d;
+  box-shadow:0 0 25px rgba(53,229,239,.35);
+}
+#lightboxPrev{right:25px}
+#lightboxNext{left:25px}
+#lightboxClose{
+  position:absolute;
+  z-index:30;
+  top:25px;
+  left:25px;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  border:1px solid rgba(53,229,239,.4);
+  background:rgba(8,27,43,.95);
+  color:#35e5ef;
+  font-size:25px;
+  cursor:pointer;
+  transition:transform .3s,background .3s;
+}
+#lightboxClose:hover{
+  transform:rotate(90deg);
+  background:#12344a;
+}
+#lightboxCaption{
+  position:absolute;
+  z-index:20;
+  bottom:25px;
+  left:0;
+  right:0;
+  text-align:center;
+  color:#eaffff;
+  font-size:13px;
+}
+@media(max-width:700px){
+  .lightbox-slide{
+    width:82vw;
+    height:58vh;
+  }
+  .lightbox-slide.previous{
+    transform:translate(calc(-50% - 65vw),-50%) scale(.65);
+  }
+  .lightbox-slide.next{
+    transform:translate(calc(-50% + 65vw),-50%) scale(.65);
+  }
+  #lightboxPrev{right:8px}
+  #lightboxNext{left:8px}
+  .lightbox-arrow{
+    width:38px;
+    height:38px;
+  }
+}
+</style>
+
+<script>
+/* REMOVE SMART NAVIGATION */
+const oldHeader = document.querySelector("header");
+if(oldHeader){
+  oldHeader.classList.remove("nav-bottom","nav-top-return");
+}
+window.addEventListener("scroll",()=>{
+  if(oldHeader){
+    oldHeader.classList.remove("nav-bottom","nav-top-return");
+  }
+},{passive:true});
+
+/* ASTREX X STYLING */
+function outlineASTREX(){
+  const walker=document.createTreeWalker(
+    document.body,
+    NodeFilter.SHOW_TEXT
+  );
+  const nodes=[];
+  while(walker.nextNode()){
+    if(/ASTREX/i.test(walker.currentNode.nodeValue)){
+      nodes.push(walker.currentNode);
+    }
+  }
+  nodes.forEach(node=>{
+    const fragment=document.createDocumentFragment();
+    const parts=node.nodeValue.split(/(ASTREX)/gi);
+    parts.forEach(part=>{
+      if(/^ASTREX$/i.test(part)){
+        const word=document.createElement("span");
+        word.innerHTML='ASTRE<span class="x-outline">X</span>';
+        fragment.appendChild(word);
+      }else{
+        fragment.appendChild(document.createTextNode(part));
+      }
+    });
+    node.parentNode.replaceChild(fragment,node);
+  });
+}
+outlineASTREX();
+
+/* LOADER EXPLANATIONS */
+const loaderDetails={
+  "Vanilla":"نسخه اصلی و بدون مود ماینکرفت. مناسب برای تجربه استاندارد بازی و اجرای بدون لودرهای مود.",
+  "Fabric":"لودری سبک و سریع برای اجرای مودهای سازگار با Fabric؛ انتخابی مناسب برای بسیاری از مودهای بهینه‌سازی.",
+  "Forge":"لودری شناخته‌شده برای اجرای مجموعه بزرگی از مودهای ماینکرفت که مخصوص Forge ساخته شده‌اند.",
+  "NeoForge":"لودری جدیدتر در اکوسیستم Forge برای اجرای مودهای سازگار با NeoForge."
+};
+
+document.querySelectorAll(".loader-card").forEach(card=>{
+  const name=card.querySelector("h3")?.textContent.trim();
+  const paragraph=card.querySelector("p");
+  const small=card.querySelector("small");
+  if(!loaderDetails[name]||!paragraph)return;
+
+  const original=paragraph.textContent.trim();
+  const show=()=>{
+    document.querySelectorAll(".loader-card").forEach(other=>{
+      if(other!==card){
+        other.classList.remove("active");
+        const p=other.querySelector("p");
+        if(p)p.textContent=p.dataset.original||p.textContent;
+        const s=other.querySelector("small");
+        if(s)s.textContent="مشاهده توضیحات";
+      }
+    });
+    card.classList.add("active");
+    paragraph.textContent=loaderDetails[name];
+    if(small)small.textContent="برای بازگشت کلیک کن";
+  };
+  const hide=()=>{
+    card.classList.remove("active");
+    paragraph.textContent=original;
+    if(small)small.textContent="مشاهده توضیحات";
+  };
+  paragraph.dataset.original=original;
+  card.addEventListener("mouseenter",show);
+  card.addEventListener("mouseleave",hide);
+  card.addEventListener("click",()=>{
+    if(card.classList.contains("active"))hide();
+    else show();
+  });
+});
+
+/* MOD SOURCES */
+const sourceHeading=[...document.querySelectorAll(".section-heading h2")]
+  .find(el=>el.textContent.includes("منابع دریافت"));
+
+if(sourceHeading){
+  sourceHeading.innerHTML='مود رو توی لانچر <span>دانلود کن!</span>';
+  const description=sourceHeading.parentElement.querySelector("p");
+  if(description){
+    description.textContent=
+      "لانچر ASTREX از منابع Modrinth و CurseForge پشتیبانی می‌کند. می‌توانید مودهای موردنظر خود را مستقیماً از داخل لانچر جست‌وجو و نصب کنید.";
+  }
+}
+document.querySelectorAll(".source-grid a").forEach(link=>link.remove());
+
+document.querySelectorAll(".source-grid .card").forEach(card=>{
+  const title=card.querySelector("h3")?.textContent.trim();
+  if(title==="Modrinth"||title==="CurseForge"){
+    const p=card.querySelector("p");
+    if(p){
+      p.textContent=
+        title+" یکی از سایت‌هایی است که لانچر ASTREX از آن پشتیبانی می‌کند. می‌توانید مودهای موردنظر خود را مستقیماً از داخل لانچر دریافت و نصب کنید.";
+    }
+  }
+});
+const sourceCards=document.querySelectorAll(".source-grid .card");
+if(sourceCards[2])sourceCards[2].remove();
+
+/* REQUIREMENTS TABLE */
+const requirements=document.querySelector("#requirements .requirements");
+if(requirements){
+  const table=document.createElement("div");
+  table.className="requirements-table-wrap";
+  table.innerHTML=`
+    <table class="requirements-table">
+      <thead>
+        <tr>
+          <th>مورد</th>
+          <th>حداقل (تخمین)</th>
+          <th>راحت (تخمین)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>سیستم‌عامل</td><td>ویندوز ۱۰ یا ۱۱ ۶۴بیتی</td><td>ویندوز ۱۱</td></tr>
+        <tr><td>رم</td><td>۴ گیگ</td><td>۸ تا ۱۶ گیگ</td></tr>
+        <tr><td>پردازنده</td><td>۲ هسته</td><td>۴ هسته یا بیشتر</td></tr>
+        <tr><td>گرافیک</td><td>کارت یا آی‌جی‌پی‌یوی معمولی</td><td>هر GPU مستقل</td></tr>
+        <tr><td>فضای خالی</td><td>۳ گیگ</td><td>۱۵ گیگ یا بیشتر</td></tr>
+        <tr><td>اینترنت</td><td colspan="2">برای اولین دانلودها لازم است</td></tr>
+      </tbody>
+    </table>
+  `;
+  requirements.replaceWith(table);
+}
+
+/* FAQ ANSWER */
+document.querySelectorAll(".faq-item").forEach(item=>{
+  const question=item.querySelector(".faq-question");
+  if(question&&question.textContent.includes("مودها را از کجا")){
+    const answer=item.querySelector(".faq-answer p");
+    if(answer){
+      answer.textContent=
+        "شما در قسمت Browse در لانچر و با انتخاب Mode می‌توانید در سریع‌ترین حالت ممکن مود موردنظر خود را دانلود کنید.";
+    }
+  }
+});
+
+/* GALLERY SLIDER LIGHTBOX */
+const galleryCards=[...document.querySelectorAll(".showcase-card")];
+const lightbox=document.getElementById("imageLightbox");
+const oldContent=lightbox.querySelector(".lightbox-content");
+
+let galleryIndex=0;
+let gallerySlides=[];
+
+const stage=document.createElement("div");
+stage.className="lightbox-stage";
+
+const prev=document.createElement("button");
+prev.id="lightboxPrev";
+prev.className="lightbox-arrow";
+prev.type="button";
+prev.textContent="‹";
+prev.setAttribute("aria-label","تصویر قبلی");
+
+const next=document.createElement("button");
+next.id="lightboxNext";
+next.className="lightbox-arrow";
+next.type="button";
+next.textContent="›";
+next.setAttribute("aria-label","تصویر بعدی");
+
+const close=document.createElement("button");
+close.id="lightboxClose";
+close.type="button";
+close.textContent="×";
+close.setAttribute("aria-label","بستن گالری");
+
+const caption=document.createElement("div");
+caption.id="lightboxCaption";
+
+stage.append(prev,next,close,caption);
+oldContent.replaceWith(stage);
+
+galleryCards.forEach((card,index)=>{
+  card.addEventListener("click",()=>{
+    galleryIndex=index;
+    openGallery();
+  });
+});
+
+function renderGallery(){
+  stage.querySelectorAll(".lightbox-slide").forEach(el=>el.remove());
+  gallerySlides=[];
+
+  galleryCards.forEach((card,index)=>{
+    const slide=document.createElement("div");
+    slide.className="lightbox-slide";
+
+    const img=document.createElement("img");
+    img.src=card.dataset.image;
+    img.alt=card.dataset.title||"ASTREX";
+
+    slide.appendChild(img);
+    stage.appendChild(slide);
+    gallerySlides.push(slide);
+
+    slide.addEventListener("click",()=>{
+      if(index!==galleryIndex){
+        galleryIndex=index;
+        updateGallery();
+      }
+    });
+  });
+  updateGallery();
+}
+
+function updateGallery(){
+  const total=gallerySlides.length;
+  gallerySlides.forEach((slide,index)=>{
+    slide.className="lightbox-slide";
+    if(index===galleryIndex){
+      slide.classList.add("current");
+    }else if(index===(galleryIndex-1+total)%total){
+      slide.classList.add("previous");
+    }else if(index===(galleryIndex+1)%total){
+      slide.classList.add("next");
+    }
+  });
+  caption.textContent=galleryCards[galleryIndex].dataset.title||"";
+}
+
+function openGallery(){
+  renderGallery();
+  lightbox.classList.add("active");
+  document.body.style.overflow="hidden";
+}
+
+function closeGallery(){
+  lightbox.classList.remove("active");
+  document.body.style.overflow="";
+}
+
+function changeGallery(direction){
+  galleryIndex=(galleryIndex+direction+galleryCards.length)%galleryCards.length;
+  updateGallery();
+}
+
+prev.addEventListener("click",()=>changeGallery(-1));
+next.addEventListener("click",()=>changeGallery(1));
+close.addEventListener("click",closeGallery);
+
+lightbox.addEventListener("click",event=>{
+  if(event.target===lightbox)closeGallery();
+});
+
+document.addEventListener("keydown",event=>{
+  if(!lightbox.classList.contains("active"))return;
+  if(event.key==="ArrowLeft")changeGallery(1);
+  if(event.key==="ArrowRight")changeGallery(-1);
+  if(event.key==="Escape")closeGallery();
+});
+
+/* LANGUAGE BUTTON */
+const translations={
+  "خانه":"Home",
+  "قابلیت‌ها":"Features",
+  "سیستم موردنیاز":"System Requirements",
+  "درباره ASTREX":"About ASTREX",
+  "سوالات متداول":"FAQ",
+  "دانلود کلاینت":"Download Client",
+  "مشاهده قابلیت‌ها ↓":"Explore Features ↓",
+  "سیستم‌های اجرای بازی":"Supported Game Loaders",
+  "گالری ASTREX":"ASTREX Gallery",
+  "سوالات متداول":"Frequently Asked Questions",
+  "پشتیبانی":"Support",
+  "درباره":"About",
+  "بستن پنجره":"Close",
+  "ورود به کانال روبیکا":"Join Rubika Channel",
+  "ورود به کانال بله":"Join Bale Channel",
+  "بستن":"Close"
+};
+
+const reverseTranslations=Object.fromEntries(
+  Object.entries(translations).map(([fa,en])=>[en,fa])
+);
+
+let currentLanguage="fa";
+
+function translatePage(){
+  const dictionary=currentLanguage==="en"?translations:reverseTranslations;
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()){
+    if(walker.currentNode.parentElement?.closest(
+      "script,style,.x-outline"
+    ))continue;
+    nodes.push(walker.currentNode);
+  }
+  nodes.forEach(node=>{
+    const original=node.nodeValue.trim();
+    if(dictionary[original]){
+      node.nodeValue=node.nodeValue.replace(original,dictionary[original]);
+    }
+  });
+
+  document.documentElement.lang=currentLanguage;
+  document.documentElement.dir=currentLanguage==="fa"?"rtl":"ltr";
+  document.body.style.direction=currentLanguage==="fa"?"rtl":"ltr";
+  languageBtn.textContent=currentLanguage==="fa"?"EN":"FA";
+}
+
+languageBtn.addEventListener("click",()=>{
+  currentLanguage=currentLanguage==="fa"?"en":"fa";
+  translatePage();
+});
+</script>
 </body>
 </html>
