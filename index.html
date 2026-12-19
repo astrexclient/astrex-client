@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,1270 +6,1081 @@
 <meta name="theme-color" content="#06101d">
 <meta name="description" content="ASTREX CLIENT | Beyond Minecraft">
 <title>ASTREX CLIENT | Beyond Minecraft</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <style>
-:root{
- --bg:#06101d;
- --panel:#0b1a2a;
- --cyan:#35e5ef;
- --blue:#159cf4;
- --white:#f4faff;
- --muted:#91a7bb;
- --line:rgba(105,206,235,.16);
-}
+:root{--bg:#06101d;--panel:#0b1a2a;--cyan:#35e5ef;--blue:#159cf4;--white:#f4faff;--muted:#91a7bb;--line:rgba(105,206,235,.16)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
-body{
- background:var(--bg);color:var(--white);
- font-family:Estedad,sans-serif;overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit}
-::selection{background:var(--cyan);color:#00101a}
-
-/* BACKGROUND */
-.background{
- position:fixed;inset:0;z-index:-5;overflow:hidden;
- background:
- radial-gradient(ellipse at 75% 20%,rgba(0,104,180,.19),transparent 42%),
- radial-gradient(ellipse at 15% 65%,rgba(0,160,190,.12),transparent 42%),
- linear-gradient(130deg,#050c17,#071729 55%,#050d19);
-}
-.grid-bg{
- position:absolute;inset:-100px;
- background-image:
- linear-gradient(rgba(112,191,224,.075) 1px,transparent 1px),
- linear-gradient(90deg,rgba(112,191,224,.075) 1px,transparent 1px);
- background-size:72px 72px;
- transform:perspective(700px) rotateX(5deg);
- mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);
- animation:gridMove 35s linear infinite;
-}
-@keyframes gridMove{
- from{background-position:0 0}
- to{background-position:72px 72px}
-}
-.ambient{
- position:absolute;width:420px;height:420px;border-radius:50%;
- filter:blur(110px);opacity:.12;pointer-events:none;
- animation:ambientMove 16s ease-in-out infinite alternate;
-}
-.ambient.a{background:#00d9ed;left:-180px;top:15%}
-.ambient.b{background:#0874d4;right:-180px;top:55%;animation-delay:-7s}
-@keyframes ambientMove{
- to{transform:translate(80px,-60px) scale(1.2)}
-}
-
-/* SCROLLBAR */
-::-webkit-scrollbar{width:9px}
-::-webkit-scrollbar-track{
- background:#050d18;
- border-left:1px solid rgba(53,229,239,.08);
-}
-::-webkit-scrollbar-thumb{
- background:linear-gradient(180deg,#35e5ef,#0879bd);
- border-radius:20px;
- border:2px solid #050d18;
-}
-::-webkit-scrollbar-thumb:hover{
- background:linear-gradient(180deg,#a1fff7,#159cf4);
-}
-*{
- scrollbar-width:thin;
- scrollbar-color:#159cf4 #050d18;
-}
-#scrollProgress{
- position:fixed;top:0;right:0;
- width:0;height:3px;z-index:50000;
- background:linear-gradient(90deg,#159cf4,#35e5ef,#b5ffff);
- box-shadow:0 0 12px #35e5ef;
- pointer-events:none;
-}
-
-/* HEADER */
-header{
- position:fixed;top:0;left:0;right:0;z-index:1000;
- height:76px;padding:0 7%;
- background:rgba(5,14,25,.72);
- backdrop-filter:blur(18px);
- border-bottom:1px solid rgba(140,210,235,.09);
- animation:headerIn .9s both;
-}
-.nav{
- height:100%;max-width:1450px;margin:auto;
- display:grid;grid-template-columns:1fr 2fr 1fr;
- align-items:center;gap:20px;
-}
-.brand{
- font:900 22px Orbitron,sans-serif;
- letter-spacing:3px;justify-self:end;direction:ltr;
-}
-.brand span,.footer-brand span{color:var(--cyan)}
-.nav-links{
- display:flex;align-items:center;justify-content:center;gap:25px;
-}
-.nav-links a{
- color:#aab8c7;font-size:11px;white-space:nowrap;
- transition:.3s;position:relative;
-}
-.nav-links a:after{
- content:"";position:absolute;bottom:-9px;right:0;
- width:0;height:2px;background:var(--cyan);transition:.3s;
-}
-.nav-links a:hover{color:var(--cyan)}
-.nav-links a:hover:after{width:100%}
-.nav-left{
- display:flex;align-items:center;gap:10px;justify-self:start;
-}
-.download-small,.language-btn{
- border:0;border-radius:30px;cursor:pointer;transition:.3s;
-}
-.download-small{
- padding:11px 20px;color:#04111b;
- background:linear-gradient(110deg,#8bfff6,#12a8f4);
- box-shadow:0 0 25px rgba(27,200,245,.15);
- font-size:10px;font-weight:800;
-}
-.download-small:hover{
- transform:translateY(-3px);
- box-shadow:0 0 30px rgba(27,200,245,.35);
-}
-.language-btn{
- background:rgba(255,255,255,.04);
- border:1px solid var(--line);color:var(--cyan);
- padding:9px 12px;font-size:10px;
-}
-.language-btn:hover{background:rgba(53,229,239,.12)}
-@keyframes headerIn{
- from{opacity:0;transform:translateY(-100%)}
- to{opacity:1;transform:translateY(0)}
-}
-
-/* DOWNLOAD NOTICE */
-#downloadNotice{
- position:fixed;inset:0;z-index:60000;
- display:none;align-items:center;justify-content:center;
- padding:20px;
- background:rgba(0,5,14,.82);
- backdrop-filter:blur(12px);
-}
-.download-notice-box{
- width:100%;max-width:420px;
- padding:30px 24px;text-align:center;
- border:1px solid rgba(53,229,239,.35);
- border-radius:22px;
- background:linear-gradient(145deg,#10283a,#071321);
- box-shadow:0 0 55px rgba(21,156,244,.15);
- color:#f4faff;
- animation:noticeIn .35s ease both;
-}
-@keyframes noticeIn{
- from{opacity:0;transform:translateY(20px) scale(.96)}
- to{opacity:1;transform:translateY(0) scale(1)}
-}
-.download-notice-icon{
- font-size:35px;color:#35e5ef;margin-bottom:15px;
-}
-.download-notice-box h3{
- font-size:19px;margin-bottom:15px;
-}
-.download-notice-box p{
- font-size:12px;line-height:2.4;
- color:#a8bdce;margin-bottom:22px;
-}
-.notice-channel{
- display:block;padding:13px;margin-bottom:11px;
- border-radius:12px;font-size:12px;font-weight:800;
- transition:.3s;
-}
-.notice-channel:hover{transform:translateY(-3px)}
-.notice-rubika{background:#35e5ef;color:#06101d}
-.notice-bale{
- background:#159cf4;color:white;
-}
-.notice-close{
- margin-top:10px;padding:9px 18px;
- background:transparent;border:0;
- color:#91a7bb;font-family:Estedad;
- cursor:pointer;font-size:12px;
-}
-.notice-close:hover{color:var(--cyan)}
-
-/* HERO */
-.hero{
- min-height:100vh;max-width:1600px;margin:auto;
- padding:125px 9% 80px;
- display:grid;grid-template-columns:1fr 1.25fr;
- align-items:center;gap:60px;position:relative;
-}
-.hero-visual{
- min-height:470px;display:flex;
- align-items:center;justify-content:center;
- position:relative;animation:visualIn 1.3s .25s both;
-}
-.hero-copy{position:relative;z-index:2;text-align:right}
-.eyebrow{
- display:inline-flex;align-items:center;gap:9px;
- border:1px solid rgba(88,222,238,.22);
- border-radius:30px;padding:8px 14px;
- color:#7debf5;background:rgba(13,42,59,.4);
- font:600 9px Orbitron,sans-serif;letter-spacing:1.5px;
- animation:rise .9s .25s both;
-}
-.status-dot{
- width:6px;height:6px;border-radius:50%;
- background:var(--cyan);box-shadow:0 0 12px var(--cyan);
- animation:blink 1.5s infinite;
-}
-@keyframes blink{
- 50%{opacity:.25;transform:scale(.7)}
-}
-.hero h1{
- font:900 clamp(65px,8vw,112px) Orbitron,sans-serif;
- letter-spacing:1px;line-height:1.15;
- direction:ltr;text-align:right;margin:22px 0;
- animation:rise 1s .4s both;
-}
-.hero h1 span{
- color:transparent;-webkit-text-stroke:2px var(--cyan);
- text-shadow:0 0 30px rgba(53,229,239,.12);
-}
-.hero-description{
- color:#9aabba;font-size:12px;line-height:2.5;
- max-width:560px;animation:rise 1s .7s both;
-}
-.hero-buttons{
- display:flex;gap:12px;flex-wrap:wrap;
- margin-top:28px;animation:rise 1s .85s both;
-}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;
- gap:9px;padding:13px 22px;border-radius:30px;
- font-size:11px;font-weight:700;transition:.3s;
- position:relative;overflow:hidden;
-}
-.btn-primary{
- color:#03121b;background:linear-gradient(110deg,#a1fff7,#12a8f4);
- box-shadow:0 5px 25px rgba(24,183,240,.15);
-}
-.btn-secondary{
- color:#c8e6f0;border:1px solid rgba(83,213,235,.35);
- background:rgba(9,30,47,.5);
-}
-.btn:hover{transform:translateY(-4px)}
-.btn:active{transform:scale(.94)}
-.btn-primary:hover{box-shadow:0 8px 35px rgba(24,183,240,.35)}
-.btn-secondary:hover{background:rgba(53,229,239,.1)}
-.btn:before{
- content:"";position:absolute;top:-100%;left:-50%;
- width:25%;height:300%;background:rgba(255,255,255,.22);
- transform:rotate(25deg);transition:.6s;
-}
-.btn:hover:before{left:130%}
-.hero-info{
- display:flex;gap:28px;justify-content:flex-start;
- border-top:1px solid var(--line);margin-top:30px;padding-top:18px;
- animation:rise 1s 1s both;
-}
-.info-item strong{
- display:block;font:700 11px Orbitron,sans-serif;
- direction:ltr;text-align:right;
-}
-.info-item span{color:#8097a8;font-size:9px}
-
-/* CUBE */
-.cube-scene{
- width:310px;height:310px;perspective:850px;
- position:relative;display:grid;place-items:center;
-}
-.cube{
- width:160px;height:160px;position:relative;
- transform-style:preserve-3d;
- transform:rotateX(-22deg) rotateY(-35deg);
- animation:cubeRotate 19s linear infinite;
-}
-.cube-face{
- position:absolute;width:160px;height:160px;
- border:1.5px solid rgba(128,235,255,.8);
- background:linear-gradient(135deg,rgba(68,207,245,.13),rgba(22,108,170,.035));
- box-shadow:inset 0 0 28px rgba(76,207,246,.08),0 0 12px rgba(54,197,245,.08);
-}
-.front{transform:translateZ(80px)}
-.back{transform:rotateY(180deg) translateZ(80px)}
-.right{transform:rotateY(90deg) translateZ(80px)}
-.left{transform:rotateY(-90deg) translateZ(80px)}
-.top{transform:rotateX(90deg) translateZ(80px)}
-.bottom{transform:rotateX(-90deg) translateZ(80px)}
-.cube-orbit{
- position:absolute;width:380px;height:150px;
- border:1px solid rgba(67,205,238,.2);
- border-radius:50%;transform:rotate(-17deg);
-}
-.cube-orbit.second{
- width:330px;height:125px;transform:rotate(22deg);
- border-color:rgba(67,205,238,.12);
-}
-.cube-glow{
- position:absolute;width:190px;height:190px;
- background:#00c8ed;filter:blur(95px);opacity:.16;
-}
-.mini-cube{
- position:absolute;width:37px;height:37px;
- border:1px solid rgba(120,226,255,.7);
- background:rgba(40,170,220,.1);
- transform:rotate(18deg) skew(-7deg,-7deg);
- animation:miniFloat 5s ease-in-out infinite;
-}
-.mini-cube.one{top:12%;left:5%}
-.mini-cube.two{bottom:8%;right:5%;width:23px;height:23px;animation-delay:-2s}
-@keyframes cubeRotate{
- from{transform:rotateX(-22deg) rotateY(-35deg)}
- to{transform:rotateX(338deg) rotateY(325deg)}
-}
-@keyframes miniFloat{
- 50%{transform:translateY(-18px) rotate(35deg)}
-}
-@keyframes visualIn{
- from{opacity:0;transform:translateX(-50px) scale(.8);filter:blur(8px)}
- to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}
-}
-@keyframes rise{
- from{opacity:0;transform:translateY(30px);filter:blur(7px)}
- to{opacity:1;transform:translateY(0);filter:blur(0)}
-}
-
-/* CUBE CLICK */
-.cube-button{
- position:relative;z-index:5;border:0;background:transparent;
- cursor:pointer;padding:0;perspective:850px;
-}
-.cube-button:focus-visible,.blackhole-preview:focus-visible,
-.portal-hole:focus-visible{
- outline:2px solid var(--cyan);outline-offset:8px;
-}
-.cube-button.exploded .cube{
- animation:cubeExplosion 1.15s cubic-bezier(.15,.8,.2,1) forwards;
-}
-@keyframes cubeExplosion{
- 0%{transform:scale(1) rotateX(-22deg) rotateY(-35deg);opacity:1}
- 35%{transform:scale(1.3) rotateX(90deg) rotateY(160deg);filter:brightness(3)}
- 100%{transform:scale(0) rotateX(400deg) rotateY(500deg);opacity:0}
-}
-.cube-burst{
- position:absolute;z-index:4;width:20px;height:20px;
- border-radius:50%;pointer-events:none;opacity:0;
- background:var(--cyan);
- box-shadow:0 0 35px 20px rgba(53,229,239,.5);
-}
-.cube-burst.active{animation:burstEffect 1s ease-out forwards}
-@keyframes burstEffect{
- 0%{opacity:0;transform:scale(.1)}
- 25%{opacity:1;transform:scale(3)}
- 100%{opacity:0;transform:scale(14)}
-}
-.cube-title{
- position:absolute;z-index:8;
- font:900 clamp(35px,6vw,65px) Orbitron,sans-serif;
- letter-spacing:5px;color:white;
- text-shadow:0 0 25px var(--cyan),0 0 60px rgba(53,229,239,.7);
- opacity:0;transform:scale(.3);pointer-events:none;
- direction:ltr;white-space:nowrap;
-}
-.cube-title.show{animation:astrexReveal 1.1s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes astrexReveal{
- 0%{opacity:0;transform:scale(.2) rotateX(40deg);filter:blur(20px)}
- 65%{opacity:1;transform:scale(1.15);filter:blur(0)}
- 100%{opacity:1;transform:scale(1)}
-}
-
-/* BLACK HOLE */
-.blackhole-preview{
- position:absolute;
- left:-12%;
- top:50%;
- width:105px;height:105px;
- transform:translateY(-50%);
- display:grid;place-items:center;
- cursor:pointer;border:0;background:transparent;z-index:10;
- transition:transform .4s;
-}
-.blackhole-preview:hover{transform:translateY(-50%) scale(1.12)}
-.blackhole-core{
- position:absolute;width:43px;height:43px;border-radius:50%;
- background:#000;z-index:4;
- box-shadow:0 0 12px 5px #000,0 0 30px 12px rgba(0,0,0,.9),0 0 45px 8px rgba(36,180,230,.2);
-}
-.blackhole-ring{
- position:absolute;width:85px;height:35px;
- border:3px solid transparent;border-top-color:#6bf4ff;
- border-bottom-color:#168bd2;border-radius:50%;
- transform:rotate(-25deg);
- filter:drop-shadow(0 0 8px #21c8ed);
-}
-.ring-one{animation:holeSpin 2.5s linear infinite}
-.ring-two{
- width:100px;height:48px;transform:rotate(55deg);
- border-top-color:#a6faff;border-bottom-color:#0879b8;
- animation:holeSpin 3.5s linear infinite reverse;
-}
-.ring-three{
- width:72px;height:72px;border:1px solid rgba(95,227,255,.5);
- animation:holeSpin 7s linear infinite;
-}
-@keyframes holeSpin{to{rotate:360deg}}
-
-/* PORTAL */
-#blackholePortal{
- position:fixed;inset:0;z-index:20000;
- background:transparent;
- opacity:0;visibility:hidden;pointer-events:none;
- transition:opacity .25s,visibility .25s;
-}
-#blackholePortal.active{
- opacity:1;visibility:visible;pointer-events:none;
-}
-.portal-hole{
- position:absolute;
- left:50%;top:50%;
- width:105px;height:105px;
- transform:translate(-50%,-50%);
- border:0;background:transparent;cursor:pointer;
- display:grid;place-items:center;
- pointer-events:auto;
-}
-.portal-hole .blackhole-core{width:43px;height:43px}
-.portal-hole .ring-one{width:85px;height:35px}
-.portal-hole .ring-two{width:100px;height:48px}
-.portal-hole .ring-three{width:72px;height:72px}
-.portal-hint{
- position:absolute;left:50%;top:50%;
- transform:translate(-50%,65px);
- width:220px;text-align:center;
- color:#8da7b7;font:9px Orbitron,sans-serif;
- opacity:0;transition:opacity .5s;
- pointer-events:none;
-}
-#blackholePortal.active .portal-hint{opacity:1}
-
-body.sucked{overflow:hidden}
-body.sucked header,
-body.sucked main,
-body.sucked footer{pointer-events:none}
-header,main,footer{transform-origin:50% 50%}
-.suctioning{will-change:transform,opacity,filter}
-
-/* SECTIONS */
-.scroll-hint{
- position:absolute;bottom:25px;left:50%;
- transform:translateX(-50%);
- color:#8195a5;font:9px Orbitron,sans-serif;
- letter-spacing:3px;white-space:nowrap;
- animation:scrollFloat 2s infinite;
-}
-@keyframes scrollFloat{
- 50%{margin-top:10px;opacity:.5}
-}
-.section{padding:105px 8%;position:relative}
-.container{max-width:1200px;margin:auto}
-.section-heading{text-align:center;margin-bottom:48px}
-.section-label{
- color:var(--cyan);font:600 10px Orbitron,sans-serif;
- letter-spacing:3px;margin-bottom:14px;
-}
-.section-heading h2{font-size:clamp(26px,4vw,39px);font-weight:800}
-.section-heading h2 span{color:var(--cyan)}
-.section-heading p{
- max-width:600px;margin:12px auto 0;
- color:var(--muted);font-size:12px;line-height:2.2;
-}
-.section-heading h2{animation:headingGlow 4s ease-in-out infinite alternate}
-@keyframes headingGlow{
- from{text-shadow:0 0 0 transparent}
- to{text-shadow:0 0 22px rgba(53,229,239,.22)}
-}
-
-/* CARDS */
+body{background:var(--bg);color:var(--white);font-family:Estedad,sans-serif;overflow-x:hidden}
+a{text-decoration:none;color:inherit}button{font-family:inherit}::selection{background:var(--cyan);color:#00101a}
+.background{position:fixed;inset:0;z-index:-5;overflow:hidden;background:radial-gradient(ellipse at 75% 20%,rgba(0,104,180,.19),transparent 42%),radial-gradient(ellipse at 15% 65%,rgba(0,160,190,.12),transparent 42%),linear-gradient(130deg,#050c17,#071729 55%,#050d19)}
+.grid-bg{position:absolute;inset:-100px;background-image:linear-gradient(rgba(112,191,224,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(112,191,224,.075) 1px,transparent 1px);background-size:72px 72px;transform:perspective(700px) rotateX(5deg);mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent);animation:gridMove 35s linear infinite}
+@keyframes gridMove{to{background-position:72px 72px}}
+.ambient{position:absolute;width:420px;height:420px;border-radius:50%;filter:blur(110px);opacity:.12;pointer-events:none;animation:ambientMove 16s ease-in-out infinite alternate}
+.ambient.a{background:#00d9ed;left:-180px;top:15%}.ambient.b{background:#0874d4;right:-180px;top:55%;animation-delay:-7s}
+@keyframes ambientMove{to{transform:translate(80px,-60px) scale(1.2)}}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:#050d18}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#35e5ef,#0879bd);border-radius:20px;border:2px solid #050d18}
+*{scrollbar-width:thin;scrollbar-color:#159cf4 #050d18}
+#scrollProgress{position:fixed;top:0;right:0;width:0;height:3px;z-index:50000;background:linear-gradient(90deg,#159cf4,#35e5ef,#b5ffff);box-shadow:0 0 12px #35e5ef;pointer-events:none}
+header{position:fixed;top:0;left:0;right:0;z-index:1000;height:76px;padding:0 7%;background:rgba(5,14,25,.72);backdrop-filter:blur(18px);border-bottom:1px solid rgba(140,210,235,.09);animation:headerIn .9s both}
+.nav{height:100%;max-width:1450px;margin:auto;display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;gap:20px}
+.brand,.footer-brand{font:900 22px Orbitron,sans-serif;letter-spacing:3px;justify-self:end;direction:ltr}.brand 
+ span,.footer-brand span{color:var(--cyan)}
+.nav-links{display:flex;align-items:center;justify-content:center;gap:25px}.nav-links a{color:#aab8c7;font-size:11px;white-space:nowrap;transition:.3s;position:relative}.nav-links a:hover{color:var(--cyan)}
+.nav-links a:after{content:"";position:absolute;bottom:-9px;right:0;width:0;height:2px;background:var(--cyan);transition:.3s}.nav-links a:hover:after{width:100%}
+.nav-left{display:flex;align-items:center;gap:10px;justify-self:start}
+.download-small,.language-btn{border:0;border-radius:30px;cursor:pointer;transition:.3s}
+.download-small{padding:11px 20px;color:#04111b;background:linear-gradient(110deg,#8bfff6,#12a8f4);font-size:10px;font-weight:800}
+.download-small:hover{transform:translateY(-3px);box-shadow:0 0 30px rgba(27,200,245,.35)}
+.language-btn{background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--cyan);padding:9px 12px;font-size:10px}
+@keyframes headerIn{from{opacity:0}to{opacity:1}}
+#downloadNotice{position:fixed;inset:0;z-index:60000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,5,14,.82);backdrop-filter:blur(12px)}
+.download-notice-box{width:100%;max-width:420px;padding:30px 24px;text-align:center;border:1px solid rgba(53,229,239,.35);border-radius:22px;background:linear-gradient(145deg,#10283a,#071321);box-shadow:0 0 55px rgba(21,156,244,.15);animation:noticeIn .35s ease both}
+@keyframes noticeIn{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.download-notice-icon{font-size:35px;color:#35e5ef;margin-bottom:15px}.download-notice-box h3{font-size:19px;margin-bottom:15px}.download-notice-box p{font-size:12px;line-height:2.4;color:#a8bdce;margin-bottom:22px}
+.notice-channel{display:block;padding:13px;margin-bottom:11px;border-radius:12px;font-size:12px;font-weight:800;transition:.3s}.notice-channel:hover{transform:translateY(-3px)}
+.notice-rubika{background:#35e5ef;color:#06101d}.notice-bale{background:#159cf4;color:white}
+.notice-close{margin-top:10px;padding:9px 18px;background:transparent;border:0;color:#91a7bb;font-family:Estedad;cursor:pointer;font-size:12px}
+.hero{min-height:100vh;max-width:1600px;margin:auto;padding:125px 9% 80px;display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:60px;position:relative}
+.hero-visual{min-height:470px;display:flex;align-items:center;justify-content:center;position:relative;animation:visualIn 1.3s .25s both}
+.hero-copy{position:relative;z-index:2;text-align:right}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(88,222,238,.22);border-radius:30px;padding:8px 14px;color:#7debf5;background:rgba(13,42,59,.4);font:600 9px Orbitron,sans-serif;letter-spacing:1.5px}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:blink 1.5s infinite}@keyframes blink{50%{opacity:.25;transform:scale(.7)}}
+.hero h1{font:900 clamp(65px,8vw,112px) Orbitron,sans-serif;letter-spacing:1px;line-height:1.15;direction:ltr;text-align:right;margin:22px 0}
+.hero h1 span{color:transparent;-webkit-text-stroke:2px var(--cyan);text-shadow:0 0 30px rgba(53,229,239,.12)}
+.hero-description{color:#9aabba;font-size:12px;line-height:2.5;max-width:560px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:30px;font-size:11px;font-weight:700;transition:.3s;position:relative;overflow:hidden}
+.btn-primary{color:#03121b;background:linear-gradient(110deg,#a1fff7,#12a8f4);box-shadow:0 5px 25px rgba(24,183,240,.15)}
+.btn-secondary{color:#c8e6f0;border:1px solid rgba(83,213,235,.35);background:rgba(9,30,47,.5)}
+.btn:hover{transform:translateY(-4px)}.btn-primary:hover{box-shadow:0 8px 35px rgba(24,183,240,.35)}.btn-secondary:hover{background:rgba(53,229,239,.1)}
+.btn:before{content:"";position:absolute;top:-100%;left:-50%;width:25%;height:300%;background:rgba(255,255,255,.22);transform:rotate(25deg);transition:.6s}.btn:hover:before{left:130%}
+.hero-info{display:flex;gap:28px;justify-content:flex-start;border-top:1px solid var(--line);margin-top:30px;padding-top:18px}
+.info-item strong{display:block;font:700 11px Orbitron,sans-serif;direction:ltr;text-align:right}.info-item span{color:#8097a8;font-size:9px}
+ .cube-scene{width:310px;height:310px;perspective:850px;position:relative;display:grid;place-items:center}
+.cube{width:160px;height:160px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(-35deg);animation:cubeRotate 19s linear infinite}
+.cube-face{position:absolute;width:160px;height:160px;border:1.5px solid rgba(128,235,255,.8);background:linear-gradient(135deg,rgba(68,207,245,.13),rgba(22,108,170,.035));box-shadow:inset 0 0 28px rgba(76,207,246,.08),0 0 12px rgba(54,197,245,.08)}
+.front{transform:translateZ(80px)}.back{transform:rotateY(180deg) translateZ(80px)}.right{transform:rotateY(90deg) translateZ(80px)}.left{transform:rotateY(-90deg) translateZ(80px)}.top{transform:rotateX(90deg) translateZ(80px)}.bottom{transform:rotateX(-90deg) translateZ(80px)}
+.cube-orbit{position:absolute;width:380px;height:150px;border:1px solid rgba(67,205,238,.2);border-radius:50%;transform:rotate(-17deg)}.cube-orbit.second{width:330px;height:125px;transform:rotate(22deg);border-color:rgba(67,205,238,.12)}
+.cube-glow{position:absolute;width:190px;height:190px;background:#00c8ed;filter:blur(95px);opacity:.16}
+.mini-cube{position:absolute;width:37px;height:37px;border:1px solid rgba(120,226,255,.7);background:rgba(40,170,220,.1);transform:rotate(18deg) skew(-7deg,-7deg);animation:miniFloat 5s ease-in-out infinite}.mini-cube.one{top:12%;left:5%}.mini-cube.two{bottom:8%;right:5%;width:23px;height:23px;animation-delay:-2s}
+@keyframes cubeRotate{from{transform:rotateX(-22deg) rotateY(-35deg)}to{transform:rotateX(338deg) rotateY(325deg)}}@keyframes miniFloat{50%{transform:translateY(-18px) rotate(35deg)}}
+@keyframes visualIn{from{opacity:0;transform:translateX(-50px) scale(.8);filter:blur(8px)}to{opacity:1;transform:translateX(0) scale(1);filter:blur(0)}}
+.cube-button{position:relative;z-index:5;border:0;background:transparent;cursor:pointer;padding:0;perspective:850px}.cube-button:focus-visible{outline:2px solid var(--cyan);outline-offset:8px}
+.cube-button.exploded .cube{animation:cubeExplosion 1.15s cubic-bezier(.15,.8,.2,1) forwards}
+@keyframes cubeExplosion{0%{transform:scale(1) rotateX(-22deg) rotateY(-35deg);opacity:1}35%{transform:scale(1.3) rotateX(90deg) rotateY(160deg);filter:brightness(3)}100%{transform:scale(0) rotateX(400deg) rotateY(500deg);opacity:0}}
+.cube-burst{position:absolute;z-index:4;width:20px;height:20px;border-radius:50%;pointer-events:none;opacity:0;background:var(--cyan);box-shadow:0 0 35px 20px rgba(53,229,239,.5)}.cube-burst.active{animation:burstEffect 1s ease-out forwards}
+@keyframes burstEffect{0%{opacity:0;transform:scale(.1)}25%{opacity:1;transform:scale(3)}100%{opacity:0;transform:scale(14)}}
+.cube-title{position:absolute;z-index:8;font:900 clamp(35px,6vw,65px) Orbitron,sans-serif;letter-spacing:5px;color:white;text-shadow:0 0 25px var(--cyan),0 0 60px rgba(53,229,239,.7);opacity:0;transform:scale(.3);pointer-events:none;direction:ltr;white-space:nowrap}
+.cube-title.show{animation:astrexReveal 1.1s cubic-bezier(.16,1,.3,1) forwards}@keyframes astrexReveal{0%{opacity:0;transform:scale(.2) rotateX(40deg);filter:blur(20px)}65%{opacity:1;transform:scale(1.15);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+ .scroll-hint{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);color:#8195a5;font:9px Orbitron,sans-serif;letter-spacing:3px;white-space:nowrap;animation:scrollFloat 2s infinite}
+@keyframes scrollFloat{50%{margin-top:10px;opacity:.5}}
+.section{padding:105px 8%;position:relative}.container{max-width:1200px;margin:auto}
+.section-heading{text-align:center;margin-bottom:48px}.section-label{color:var(--cyan);font:600 10px Orbitron,sans-serif;letter-spacing:3px;margin-bottom:14px}
+.section-heading h2{font-size:clamp(26px,4vw,39px);font-weight:800;animation:headingGlow 4s ease-in-out infinite alternate}
+.section-heading h2 span{color:var(--cyan)}.section-heading p{max-width:600px;margin:12px auto 0;color:var(--muted);font-size:12px;line-height:2.2}
+@keyframes headingGlow{to{text-shadow:0 0 22px rgba(53,229,239,.22)}}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
-.card{
- position:relative;overflow:hidden;border:1px solid var(--line);
- border-radius:17px;padding:26px;
- background:linear-gradient(145deg,rgba(15,35,51,.88),rgba(7,20,33,.88));
- transition:transform .35s,border-color .35s,box-shadow .35s;
-}
-.card:before{
- content:"";position:absolute;inset:0;opacity:0;
- background:radial-gradient(circle at 50% 0,rgba(45,213,239,.13),transparent 70%);
- transition:.4s;
-}
-.card:hover{
- transform:translateY(-8px);
- border-color:rgba(53,229,239,.48);
- box-shadow:0 15px 40px rgba(0,0,0,.2),0 0 25px rgba(53,229,239,.07);
-}
-.card:hover:before{opacity:1}
-.card-icon{
- width:44px;height:44px;border-radius:13px;
- display:grid;place-items:center;color:var(--cyan);
- font-size:20px;background:rgba(53,229,239,.08);
- border:1px solid rgba(53,229,239,.17);margin-bottom:18px;
- transition:transform .5s;
-}
-.card:hover .card-icon{transform:rotateY(360deg) scale(1.12)}
-.card h3{font-size:15px;margin-bottom:10px}
-.card p{font-size:11px;color:var(--muted);line-height:2.2}
-
-/* VERSION */
-.version-box{
- display:flex;justify-content:space-between;align-items:center;
- gap:20px;flex-wrap:wrap;padding:30px;border-radius:20px;
- border:1px solid rgba(53,229,239,.22);
- background:linear-gradient(110deg,rgba(13,80,105,.24),rgba(8,24,39,.8));
-}
-.version-number{
- font:800 clamp(30px,6vw,52px) Orbitron,sans-serif;
- color:var(--cyan);direction:ltr;
-}
-.version-caption{font-size:11px;color:var(--muted);margin-top:9px}
-.version-badge{
- border:1px solid rgba(53,229,239,.3);
- color:var(--cyan);border-radius:30px;padding:10px 17px;font-size:11px;
-}
-
-/* LOADERS */
-.tags{display:flex;flex-wrap:wrap;gap:12px}
-.tag{
- padding:11px 19px;border-radius:10px;
- background:rgba(53,229,239,.045);
- border:1px solid var(--line);color:#cce1ec;font-size:12px;
- transition:.3s;
-}
-.tag:hover{
- color:var(--cyan);border-color:var(--cyan);
- transform:translateY(-4px);
- box-shadow:0 0 20px rgba(53,229,239,.13);
-}
-
-/* REQUIREMENTS */
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:17px;padding:26px;background:linear-gradient(145deg,rgba(15,35,51,.88),rgba(7,20,33,.88));transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:before{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 0,rgba(45,213,239,.13),transparent 70%);transition:.4s}
+.card:hover{transform:translateY(-8px);border-color:rgba(53,229,239,.48);box-shadow:0 15px 40px rgba(0,0,0,.2),0 0 25px rgba(53,229,239,.07)}.card:hover:before{opacity:1}
+.card-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-size:20px;background:rgba(53,229,239,.08);border:1px solid rgba(53,229,239,.17);margin-bottom:18px;transition:transform .5s}
+.card:hover .card-icon{transform:rotateY(360deg) scale(1.12)}.card h3{font-size:15px;margin-bottom:10px}.card p{font-size:11px;color:var(--muted);line-height:2.2}
+.version-box{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:30px;border-radius:20px;border:1px solid rgba(53,229,239,.22);background:linear-gradient(110deg,rgba(13,80,105,.24),rgba(8,24,39,.8))}
+.version-number{font:800 clamp(30px,6vw,52px) Orbitron,sans-serif;color:var(--cyan);direction:ltr}.version-caption{font-size:11px;color:var(--muted);margin-top:9px}
+.version-badge{border:1px solid rgba(53,229,239,.3);color:var(--cyan);border-radius:30px;padding:10px 17px;font-size:11px}
+.tags{display:flex;flex-wrap:wrap;gap:12px}.tag{padding:11px 19px;border-radius:10px;background:rgba(53,229,239,.045);border:1px solid var(--line);color:#cce1ec;font-size:12px;transition:.3s;cursor:pointer}
+.tag:hover{color:var(--cyan);border-color:var(--cyan);transform:translateY(-4px);box-shadow:0 0 20px rgba(53,229,239,.13)}
+ /* Compact about strip */
+/* Loader details */
+.loader-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.loader-card{border:1px solid var(--line);border-radius:15px;padding:21px 17px;background:linear-gradient(145deg,rgba(15,35,51,.88),rgba(7,20,33,.88));text-align:center;cursor:pointer;transition:.35s;position:relative;overflow:hidden}
+.loader-card:hover{transform:translateY(-7px);border-color:var(--cyan);box-shadow:0 12px 35px rgba(0,0,0,.2),0 0 24px rgba(53,229,239,.09)}
+.loader-card .loader-symbol{font:800 28px Orbitron,sans-serif;color:var(--cyan);margin-bottom:10px;text-shadow:0 0 18px rgba(53,229,239,.4)}
+.loader-card h3{font-size:14px;margin-bottom:7px}.loader-card p{font-size:10px;color:var(--muted);line-height:2}
+.loader-card small{display:inline-block;margin-top:12px;color:#7debf5;font-size:9px}
+.source-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+.source-grid .card{min-height:165px}
+.loader-note{margin-top:17px;padding:15px 18px;border:1px solid rgba(53,229,239,.16);border-radius:12px;background:rgba(7,24,39,.65);color:#9db3c3;font-size:10px;line-height:2.2}
 .requirements{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
-.requirement{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;padding:18px 20px;
- background:rgba(12,30,45,.8);border:1px solid var(--line);border-radius:12px;
- transition:.3s;
-}
-.requirement:hover{transform:translateX(-5px);border-color:rgba(53,229,239,.4)}
-.requirement span:first-child{color:#a7bac9;font-size:11px}
-.requirement span:last-child{color:var(--cyan);font-size:11px;font-weight:700}
-
-/* FAQ */
+.requirement{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;background:rgba(12,30,45,.8);border:1px solid var(--line);border-radius:12px;transition:.3s}
+.requirement:hover{transform:translateX(-5px);border-color:rgba(53,229,239,.4)}.requirement span:first-child{color:#a7bac9;font-size:11px}.requirement span:last-child{color:var(--cyan);font-size:11px;font-weight:700}
 .faq{max-width:850px;margin:auto;display:grid;gap:12px}
-details{
- background:rgba(12,30,45,.8);border:1px solid var(--line);
- border-radius:13px;padding:18px 20px;transition:.3s;
+ .faq-item{border:1px solid var(--line);border-radius:13px;background:rgba(10,27,42,.78);overflow:hidden;transition:.3s}
+.faq-item:hover{border-color:rgba(53,229,239,.35)}
+.faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 21px;background:transparent;border:0;color:#eaf8ff;text-align:right;font-size:12px;cursor:pointer}
+.faq-question .plus{font:400 20px Orbitron;color:var(--cyan);transition:transform .35s}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-answer p{padding:0 21px 19px;color:var(--muted);font-size:11px;line-height:2.4}
+.faq-item.open .faq-answer{max-height:220px}
+.faq-item.open .plus{transform:rotate(45deg)}
+.support-panel{position:relative;overflow:hidden;text-align:center;padding:55px 25px;border:1px solid rgba(53,229,239,.2);border-radius:22px;background:radial-gradient(ellipse at 50% 0,rgba(31,157,196,.17),transparent 65%),#0a1a2a}
+.support-panel:before{content:"";position:absolute;inset:-100%;background:conic-gradient(from 0deg,transparent,rgba(53,229,239,.08),transparent 30%);animation:supportSpin 12s linear infinite}
+@keyframes supportSpin{to{transform:rotate(360deg)}}
+.support-panel>*{position:relative;z-index:1}
+.support-panel h2{font-size:27px;margin-bottom:12px}
+.support-panel p{font-size:11px;color:var(--muted);line-height:2.2;margin-bottom:24px}
+footer{padding:30px 8%;border-top:1px solid var(--line);background:rgba(3,10,19,.65)}
+.footer-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{font-size:17px}
+.footer-copy{font-size:10px;color:#71899c}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+.footer-links a{font-size:10px;color:#91a7bb;transition:.3s}
+.footer-links a:hover{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(35px);filter:blur(4px);transition:opacity .8s,transform .8s,filter .8s}
+.reveal.visible{opacity:1;transform:translateY(0);filter:blur(0)}
+ /* IMAGE GALLERY */
+.showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.showcase-item{min-width:0}
+.showcase-card{position:relative;display:block;width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid rgba(100,220,245,.18);border-radius:18px;background:#0b1a2a;cursor:zoom-in;isolation:isolate;transform-style:preserve-3d;transition:border-color .4s,box-shadow .4s,transform .4s}
+.showcase-card img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.showcase-card:hover{border-color:rgba(53,229,239,.65);box-shadow:0 18px 50px rgba(0,0,0,.4),0 0 30px rgba(53,229,239,.12)}
+.showcase-card:hover img{transform:scale(1.075);filter:brightness(.8) saturate(1.15)}
+.showcase-card:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(0,9,18,.48))}
+.showcase-overlay{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;padding:18px;color:white;opacity:0;transition:opacity .35s;pointer-events:none}
+.showcase-card:hover .showcase-overlay{opacity:1}
+.showcase-overlay b{font:700 10px Orbitron,sans-serif;letter-spacing:1px}
+.showcase-overlay i{font:normal 10px Orbitron,sans-serif;color:var(--cyan)}
+.showcase-caption{padding:17px 4px 0}
+.showcase-caption h3{font-size:16px;margin-bottom:7px;color:#eafaff}
+.showcase-caption p{font-size:11px;line-height:2.2;color:var(--muted)}
+.showcase-card:before{content:"";position:absolute;z-index:3;inset:-60% -30%;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.2) 50%,transparent 58%);transform:translateX(-70%) rotate(8deg);transition:transform .8s}
+.showcase-card:hover:before{transform:translateX(70%) rotate(8deg)}
+ /* IMAGE LIGHTBOX */
+#imageLightbox{position:fixed;inset:0;z-index:70000;display:none;align-items:center;justify-content:center;padding:25px;background:rgba(0,5,12,.94);backdrop-filter:blur(18px)}
+#imageLightbox.active{display:flex;animation:lightboxIn .35s ease both}
+@keyframes lightboxIn{from{opacity:0}to{opacity:1}}
+.lightbox-content{position:relative;max-width:min(1100px,94vw);max-height:88vh;animation:lightboxImage .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lightboxImage{from{transform:scale(.88) translateY(15px);filter:blur(8px)}to{transform:scale(1);filter:blur(0)}}
+.lightbox-content img{display:block;max-width:100%;max-height:78vh;object-fit:contain;border-radius:12px;border:1px solid rgba(53,229,239,.25);box-shadow:0 20px 90px rgba(0,0,0,.6),0 0 35px rgba(53,229,239,.1)}
+.lightbox-caption{text-align:center;padding-top:14px;color:#dffaff;font-size:13px}
+.lightbox-close{position:absolute;top:-18px;left:-18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(53,229,239,.35);background:#0b1a2a;color:var(--cyan);font-size:23px;cursor:pointer;transition:.3s}
+.lightbox-close:hover{transform:rotate(90deg);background:#12344a}
+ /* NAVIGATION SCROLL ANIMATION */
+header{transition:top .65s cubic-bezier(.2,.85,.2,1),left .65s cubic-bezier(.2,.85,.2,1),right .65s cubic-bezier(.2,.85,.2,1),width .65s cubic-bezier(.2,.85,.2,1),border-radius .65s,background .4s,box-shadow .4s,transform .65s}
+header.nav-bottom{top:auto;bottom:18px;left:4%;right:4%;width:92%;height:68px;border:1px solid rgba(53,229,239,.3);border-radius:20px;background:rgba(4,17,30,.94);box-shadow:0 15px 55px rgba(0,0,0,.5),0 0 30px rgba(53,229,239,.12);animation:navDrop .65s cubic-bezier(.2,.85,.2,1) both}
+@keyframes navDrop{0%{opacity:.15;transform:translateY(-45px) scale(.92);filter:blur(8px)}65%{opacity:1;transform:translateY(5px) scale(1.015);filter:blur(0)}100%{transform:translateY(0) scale(1)}}
+header.nav-top-return{animation:navRise .55s cubic-bezier(.2,.85,.2,1) both}
+@keyframes navRise{0%{transform:translateY(25px) scale(.96);opacity:.4}100%{transform:translateY(0) scale(1);opacity:1}}
+header.nav-bottom .nav{grid-template-columns:1fr 2fr 1fr}
+header.nav-bottom .nav-links{gap:20px}
+header.nav-bottom .brand{font-size:18px}
+ /* LOADER SCREEN */
+#introLoader{position:fixed;inset:0;z-index:100000;background:#040b15;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;transition:opacity .8s,visibility .8s}
+#introLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{position:relative;font:900 clamp(35px,8vw,65px) Orbitron,sans-serif;letter-spacing:5px;color:transparent;-webkit-text-stroke:1px rgba(53,229,239,.9);direction:ltr}
+.loader-logo:before{content:"ASTREX";position:absolute;inset:0;width:0;overflow:hidden;white-space:nowrap;color:#eaffff;-webkit-text-stroke:0;text-shadow:0 0 22px #35e5ef;animation:logoFill 4.7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes logoFill{0%{width:0}100%{width:100%}}
+.loader-line{width:min(270px,65vw);height:3px;background:rgba(100,180,210,.15);border-radius:20px;overflow:hidden}
+.loader-line span{display:block;width:0;height:100%;background:linear-gradient(90deg,#159cf4,#35e5ef,#bfffff);box-shadow:0 0 15px #35e5ef;animation:loaderProgress 4.7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes loaderProgress{to{width:100%}}
+.loader-caption{font:500 9px Orbitron,sans-serif;letter-spacing:3px;color:#7f9aaf;animation:captionPulse 1.8s infinite}
+@keyframes captionPulse{50%{opacity:.35}}
+.loader-orbit{position:absolute;width:260px;height:260px;border:1px solid rgba(53,229,239,.09);border-radius:50%;animation:orbitSpin 14s linear infinite}
+.loader-orbit:before,.loader-orbit:after{content:"";position:absolute;width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 20px var(--cyan)}
+.loader-orbit:before{top:25px;left:30px}.loader-orbit:after{bottom:20px;right:35px}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+ /* RESPONSIVE */
+@media(max-width:1000px){
+  header{padding:0 4%}
+  .nav{grid-template-columns:auto 1fr auto;gap:12px}
+  .nav-links{gap:13px}
+  .nav-links a{font-size:10px}
+  .hero{padding-left:6%;padding-right:6%;gap:25px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .loader-grid{grid-template-columns:repeat(2,1fr)}
 }
-details[open]{border-color:rgba(53,229,239,.4)}
-summary{cursor:pointer;list-style:none;font-size:12px;font-weight:700}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"＋";float:left;color:var(--cyan);font-size:17px}
-details[open] summary:after{content:"−"}
-details p{font-size:11px;color:var(--muted);line-height:2.3;margin-top:13px}
-
-/* SUPPORT */
-.support-box{
- padding:55px 25px;text-align:center;
- border:1px solid rgba(53,229,239,.23);border-radius:22px;
- background:radial-gradient(ellipse at 50% 0,rgba(20,157,200,.14),transparent 70%),rgba(8,24,39,.8);
+@media(max-width:700px){
+  header{height:66px;padding:0 4%}
+  .nav{grid-template-columns:1fr auto}
+  .brand{font-size:17px}
+  .nav-links{display:none}
+  .nav-left{gap:7px}
+  .download-small{padding:9px 13px;font-size:9px}
+  .language-btn{padding:8px 10px}
+  header.nav-bottom{height:62px;left:3%;right:3%;width:94%;bottom:12px}
+  .hero{min-height:auto;padding:115px 7% 75px;grid-template-columns:1fr;gap:5px}
+  .hero-copy{grid-row:1;text-align:center}
+  .hero-description{margin:auto}
+  .hero h1{text-align:center;font-size:clamp(54px,15vw,86px)}
+  .hero-buttons,.hero-info{justify-content:center}
+  .hero-visual{grid-row:2;min-height:340px}
+  .cube-scene{transform:scale(.82)}
+  .section{padding:75px 6%}
+  .section-heading{margin-bottom:32px}
+  .cards{grid-template-columns:1fr}
+  .loader-grid{grid-template-columns:repeat(2,1fr)}
+  .source-grid{grid-template-columns:1fr}
+  .requirements{grid-template-columns:1fr}
+  .showcase-grid{grid-template-columns:1fr;gap:25px}
+  .showcase-card{aspect-ratio:16/10}
+  .footer-inner{justify-content:center;text-align:center;flex-direction:column}
+  .scroll-hint{display:none}
 }
-.support-box h2{font-size:27px;margin-bottom:13px}
-.support-box h2 span{color:var(--cyan)}
-.support-box p{font-size:12px;color:var(--muted);line-height:2.2;margin-bottom:24px}
-
-/* FOOTER */
-footer{
- padding:32px 7%;text-align:center;
- border-top:1px solid var(--line);background:rgba(4,12,21,.7);
-}
-.footer-brand{font:900 22px Orbitron,sans-serif;letter-spacing:3px;direction:ltr}
-footer p{font-size:10px;color:#8195a5;margin-top:12px;line-height:2}
-
-/* REVEAL */
-.reveal{
- opacity:0;transform:translateY(35px);filter:blur(5px);
- transition:opacity .8s,transform .8s,filter .8s;
-}
-.reveal.show{opacity:1;transform:translateY(0);filter:blur(0)}
-.delay1{transition-delay:.12s}
-.delay2{transition-delay:.24s}
-.delay3{transition-delay:.36s}
-
-/* INTRO */
-#intro{
- position:fixed;inset:0;z-index:30000;
- display:flex;justify-content:center;align-items:center;
- background:#070b10;transition:opacity .8s,visibility .8s;
-}
-#intro.hide{opacity:0;visibility:hidden}
-.intro-inner{width:min(85%,430px);text-align:center}
-.intro-logo{
- font:900 clamp(48px,12vw,80px) Orbitron,sans-serif;
- letter-spacing:5px;animation:rise 1.1s both;
-}
-.intro-logo span{color:transparent;-webkit-text-stroke:2px var(--cyan)}
-.intro-sub{
- color:var(--muted);font:11px Orbitron,sans-serif;
- letter-spacing:4px;margin:14px 0 35px;
-}
-.loader{height:3px;border-radius:20px;background:#1b2932;overflow:hidden}
-.loader span{
- display:block;height:100%;width:0;
- background:linear-gradient(90deg,var(--cyan),white);
- box-shadow:0 0 15px var(--cyan);
- animation:loading 4.7s ease forwards;
-}
-.loader-label{margin-top:15px;font-size:10px;color:#82949e;letter-spacing:2px}
-@keyframes loading{to{width:100%}}
-
-/* MOBILE */
-@media(max-width:900px){
- header{padding:0 4%}
- .nav{grid-template-columns:auto 1fr auto;gap:10px}
- .nav-links{gap:13px}
- .nav-links a{font-size:9px}
- .hero{padding-left:6%;padding-right:6%;gap:25px}
- .cube-scene{transform:scale(.85)}
-}
-@media(max-width:650px){
- header{height:auto;min-height:66px;padding:12px 5%}
- .nav{display:flex;flex-wrap:wrap;justify-content:space-between}
- .brand{font-size:19px}
- .nav-left{gap:6px}
- .download-small{padding:9px 12px;font-size:9px}
- .language-btn{padding:8px 10px}
- .nav-links{
-  order:3;width:100%;overflow-x:auto;
-  justify-content:flex-start;padding:9px 0 3px;gap:21px;
- }
- .nav-links a{font-size:10px}
- .hero{
-  min-height:auto;grid-template-columns:1fr;
-  padding:155px 7% 90px;gap:15px;
- }
- .hero-copy{grid-row:1;text-align:center}
- .hero h1{text-align:center;font-size:clamp(62px,17vw,95px)}
- .hero-description{margin:auto}
- .hero-buttons{justify-content:center}
- .hero-info{justify-content:center}
- .info-item strong{text-align:center}
- .hero-visual{grid-row:2;min-height:300px}
- .cube-scene{transform:scale(.78)}
- .blackhole-preview{left:-3%;width:75px;height:75px}
- .blackhole-preview .blackhole-core{width:32px;height:32px}
- .blackhole-preview .ring-one{width:65px}
- .blackhole-preview .ring-two{width:78px}
- .blackhole-preview .ring-three{width:60px;height:60px}
- .scroll-hint{bottom:20px}
- .section{padding:75px 6%}
- .cards{grid-template-columns:1fr}
- .requirements{grid-template-columns:1fr}
- .version-box{padding:22px}
- .support-box{padding:40px 18px}
- .portal-hole{width:75px;height:75px}
- .portal-hole .blackhole-core{width:32px;height:32px}
- .portal-hole .ring-one{width:65px}
- .portal-hole .ring-two{width:78px}
- .portal-hole .ring-three{width:60px;height:60px}
+ @media(max-width:390px){
+  .loader-grid{grid-template-columns:1fr}
+  .hero-info{gap:15px}
+  .hero-info .info-item strong{font-size:10px}
+  .hero-buttons .btn{width:100%}
+  .cube-scene{transform:scale(.7)}
+  .section{padding-left:5%;padding-right:5%}
+  .requirement{padding:15px}
+  .version-box{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  transition-duration:.01ms!important;
-  scroll-behavior:auto!important;
- }
- .reveal{opacity:1;transform:none;filter:none}
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
-<body>
+ <body>
+
+<div class="background">
+  <div class="grid-bg"></div>
+  <div class="ambient a"></div>
+  <div class="ambient b"></div>
+</div>
 
 <div id="scrollProgress"></div>
 
-<div class="background">
- <div class="grid-bg"></div>
- <div class="ambient a"></div>
- <div class="ambient b"></div>
-</div>
-
-<!-- INTRO -->
-<div id="intro">
- <div class="intro-inner">
-  <div class="intro-logo">ASTRE<span>X</span></div>
-  <div class="intro-sub">BEYOND MINECRAFT</div>
-  <div class="loader"><span></span></div>
-  <div class="loader-label">INITIALIZING ASTREX...</div>
- </div>
-</div>
-
-<!-- BLACK HOLE PORTAL -->
-<div id="blackholePortal" aria-hidden="true">
- <button class="portal-hole" id="portalHole" aria-label="Restore website">
-  <span class="blackhole-ring ring-one"></span>
-  <span class="blackhole-ring ring-two"></span>
-  <span class="blackhole-ring ring-three"></span>
-  <span class="blackhole-core"></span>
- </button>
- <div class="portal-hint" data-fa="برای بازگرداندن سایت کلیک کن" data-en="CLICK TO RESTORE THE WEBSITE">برای بازگرداندن سایت کلیک کن</div>
-</div>
-
-<!-- DOWNLOAD NOTICE -->
-<div id="downloadNotice">
- <div class="download-notice-box">
-  <div class="download-notice-icon">↓</div>
-
-  <h3 data-fa="دانلود ASTREX CLIENT" data-en="DOWNLOAD ASTREX CLIENT">دانلود ASTREX CLIENT</h3>
-
-  <p data-fa="برای دانلود کلاینت، پست سنجاق‌شدهٔ کانال بله یا روبیکا را بررسی کنید."
-     data-en="To download the client, check the pinned post in our Bale or Rubika channel.">
-   برای دانلود کلاینت، پست سنجاق‌شدهٔ کانال بله یا روبیکا را بررسی کنید.
-  </p>
-
-  <a class="notice-channel notice-rubika"
-     href="https://rubika.ir/astrexclient_minecraft"
-     target="_blank" rel="noopener"
-     data-fa="ورود به کانال روبیکا ↗"
-     data-en="OPEN RUBIKA CHANNEL ↗">
-   ورود به کانال روبیکا ↗
-  </a>
-
-  <a class="notice-channel notice-bale"
-     href="https://ble.ir/astrexclient_minecraft"
-     target="_blank" rel="noopener"
-     data-fa="ورود به کانال بله ↗"
-     data-en="OPEN BALE CHANNEL ↗">
-   ورود به کانال بله ↗
-  </a>
-
-  <button class="notice-close" id="closeDownloadNotice"
-          type="button"
-          data-fa="بستن پنجره"
-          data-en="CLOSE">
-   بستن پنجره
-  </button>
- </div>
+<div id="introLoader">
+  <div class="loader-orbit"></div>
+  <div class="loader-logo">ASTREX</div>
+  <div class="loader-line"><span></span></div>
+  <div class="loader-caption">INITIALIZING ASTREX CLIENT</div>
 </div>
 
 <header>
- <nav class="nav">
-  <div class="nav-left">
-   <button class="download-small" id="downloadClientBtn" type="button"
-    data-fa="دانلود کلاینت ↗" data-en="DOWNLOAD CLIENT ↗">
-    دانلود کلاینت ↗
-   </button>
-   <button class="language-btn" id="languageBtn" type="button">EN</button>
-  </div>
+  <nav class="nav">
+    <a class="brand" href="#home">ASTREX<span>.</span></a>
 
-  <div class="nav-links">
-   <a href="#home" data-fa="خانه" data-en="Home">خانه</a>
-   <a href="#features" data-fa="قابلیت‌ها" data-en="Features">قابلیت‌ها</a>
-   <a href="#requirements" data-fa="سیستم موردنیاز" data-en="Requirements">سیستم موردنیاز</a>
-   <a href="#about" data-fa="درباره ASTREX" data-en="About ASTREX">درباره ASTREX</a>
-   <a href="#faq" data-fa="سؤالات متداول" data-en="FAQ">سؤالات متداول</a>
-  </div>
+    <div class="nav-links">
+      <a href="#home">خانه</a>
+      <a href="#features">قابلیت‌ها</a>
+      <a href="#requirements">سیستم موردنیاز</a>
+      <a href="#about">درباره ASTREX</a>
+      <a href="#faq">سوالات متداول</a>
+    </div>
 
-  <a href="#home" class="brand">ASTRE<span>X</span></a>
- </nav>
+    <div class="nav-left">
+      <button class="language-btn" id="languageBtn">EN</button>
+      <button class="download-small" data-download>دانلود کلاینت</button>
+    </div>
+  </nav>
 </header>
 
+<div id="downloadNotice">
+  <div class="download-notice-box">
+    <div class="download-notice-icon">✦</div>
+    <h3>دریافت ASTREX CLIENT</h3>
+    <p>برای دریافت آخرین نسخه کلاینت، وارد کانال رسمی ما شو و پیام سنجاق‌شده را بررسی کن.</p>
+    <a class="notice-channel notice-rubika" href="https://rubika.ir/astrexclient_minecraft" target="_blank">ورود به کانال روبیکا</a>
+    <a class="notice-channel notice-bale" href="https://ble.ir/astrexclient_minecraft" target="_blank">ورود به کانال بله</a>
+    <button class="notice-close" id="closeNotice">بستن پنجره</button>
+  </div>
+</div>
+
 <main>
+ <section class="hero" id="home">
 
-<!-- HERO -->
-<section class="hero" id="home">
- <div class="hero-visual">
-  <div class="cube-scene" id="cubeScene">
-   <div class="cube-glow"></div>
-   <div class="cube-orbit"></div>
-   <div class="cube-orbit second"></div>
-
-   <button class="cube-button" id="cubeButton" aria-label="Activate ASTREX">
-    <div class="cube">
-     <div class="cube-face front"></div>
-     <div class="cube-face back"></div>
-     <div class="cube-face right"></div>
-     <div class="cube-face left"></div>
-     <div class="cube-face top"></div>
-     <div class="cube-face bottom"></div>
+  <div class="hero-copy">
+    <div class="eyebrow">
+      <span class="status-dot"></span>
+      NEXT GENERATION MINECRAFT CLIENT
     </div>
-   </button>
 
-   <div class="cube-burst" id="cubeBurst"></div>
-   <div class="cube-title" id="cubeTitle">ASTREX</div>
-   <div class="mini-cube one"></div>
-   <div class="mini-cube two"></div>
+    <h1>ASTREX <span>CLIENT</span></h1>
+
+    <p class="hero-description">
+      تجربه‌ای متفاوت از ماینکرفت با ASTREX CLIENT.
+      یک کلاینت مدرن با طراحی حرفه‌ای، امکانات کاربردی،
+      محیطی روان و تمرکز بر تجربه بهتر بازی.
+      از مدیریت نسخه‌ها تا استفاده از لودرهای مختلف،
+      همه‌چیز برای تجربه‌ای ساده‌تر و جذاب‌تر طراحی شده است.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn btn-primary" data-download>
+        دریافت ASTREX <span>↗</span>
+      </button>
+
+      <a href="#features" class="btn btn-secondary">
+        مشاهده قابلیت‌ها ↓
+      </a>
+    </div>
+
+    <div class="hero-info">
+      <div class="info-item">
+        <strong>1.0+</strong>
+        <span>پشتیبانی نسخه‌ها</span>
+      </div>
+
+      <div class="info-item">
+        <strong>4 LOADERS</strong>
+        <span>لودرهای قابل پشتیبانی</span>
+      </div>
+
+      <div class="info-item">
+        <strong>FPS</strong>
+        <span>تمرکز بر عملکرد روان</span>
+      </div>
+    </div>
   </div>
 
-  <button class="blackhole-preview" id="blackholePreview" aria-label="Activate black hole">
-   <span class="blackhole-ring ring-one"></span>
-   <span class="blackhole-ring ring-two"></span>
-   <span class="blackhole-ring ring-three"></span>
-   <span class="blackhole-core"></span>
-  </button>
- </div>
+  <div class="hero-visual">
+    <div class="cube-scene">
+      <div class="cube-glow"></div>
+      <div class="cube-orbit"></div>
+      <div class="cube-orbit second"></div>
 
- <div class="hero-copy">
-  <div class="eyebrow">
-   <span class="status-dot"></span>
-   <span data-fa="کلاینت و لانچر ماینکرفت" data-en="MINECRAFT CLIENT & LAUNCHER">کلاینت و لانچر ماینکرفت</span>
+      <div class="mini-cube one"></div>
+      <div class="mini-cube two"></div>
+
+      <button class="cube-button" id="cubeButton" aria-label="نمایش انیمیشن ASTREX">
+        <div class="cube" id="mainCube">
+          <div class="cube-face front"></div>
+          <div class="cube-face back"></div>
+          <div class="cube-face right"></div>
+          <div class="cube-face left"></div>
+          <div class="cube-face top"></div>
+          <div class="cube-face bottom"></div>
+        </div>
+      </button>
+
+      <div class="cube-burst" id="cubeBurst"></div>
+      <div class="cube-title" id="cubeTitle">ASTREX</div>
+    </div>
   </div>
 
-  <h1>ASTRE<span>X</span></h1>
-
-  <p class="hero-description"
-   data-fa="یک کلاینت و لانچر ماینکرفت با امکانات کاربردی، مدیریت مودها و محیطی مدرن برای تجربه بهتر بازی."
-   data-en="A Minecraft client and launcher with useful features, mod management, and a modern environment for a better gaming experience.">
-   یک کلاینت و لانچر ماینکرفت با امکانات کاربردی، مدیریت مودها و محیطی مدرن برای تجربه بهتر بازی.
-  </p>
-
-  <div class="hero-buttons">
-   <a class="btn btn-primary" href="https://rubika.ir/astrexclient_minecraft" target="_blank" rel="noopener">
-    <span data-fa="دریافت ASTREX" data-en="GET ASTREX">دریافت ASTREX</span> ↗
-   </a>
-   <a class="btn btn-secondary" href="#features">
-    <span data-fa="کشف قابلیت‌ها" data-en="EXPLORE FEATURES">کشف قابلیت‌ها</span> ↓
-   </a>
-  </div>
-
-  <div class="hero-info">
-   <div class="info-item">
-    <strong>CLIENT</strong>
-    <span data-fa="کلاینت اختصاصی" data-en="Dedicated Client">کلاینت اختصاصی</span>
-   </div>
-   <div class="info-item">
-    <strong>LAUNCHER</strong>
-    <span data-fa="اجرای بازی" data-en="Game Launcher">اجرای بازی</span>
-   </div>
-   <div class="info-item">
-    <strong>MOD SYSTEM</strong>
-    <span data-fa="مدیریت مودها" data-en="Mod Management">مدیریت مودها</span>
-   </div>
-  </div>
- </div>
-
- <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
+  <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
 </section>
-
-<!-- FEATURES -->
 <section class="section" id="features">
- <div class="container">
-  <div class="section-heading reveal">
-   <div class="section-label">01 / FEATURES</div>
-   <h2 data-fa="قابلیت‌های <span>ASTREX</span>" data-en="ASTREX <span>FEATURES</span>">قابلیت‌های <span>ASTREX</span></h2>
-   <p data-fa="امکانات کاربردی برای مدیریت بهتر تجربه ماینکرفت." data-en="Useful features to make managing your Minecraft experience easier.">امکانات کاربردی برای مدیریت بهتر تجربه ماینکرفت.</p>
-  </div>
+  <div class="container">
 
-  <div class="cards">
-   <article class="card reveal delay1">
-    <div class="card-icon">◇</div>
-    <h3 data-fa="مدیریت مودها" data-en="Mod Management">مدیریت مودها</h3>
-    <p data-fa="پشتیبانی از دریافت و مدیریت مودها از منابع پشتیبانی‌شده در لانچر." data-en="Download and manage mods from supported sources through the launcher.">پشتیبانی از دریافت و مدیریت مودها از منابع پشتیبانی‌شده در لانچر.</p>
-   </article>
-   <article class="card reveal delay2">
-    <div class="card-icon">▧</div>
-    <h3>Resource Packs</h3>
-    <p data-fa="پشتیبانی از دریافت و مدیریت ریسورس‌پک‌ها از Modrinth و CurseForge." data-en="Support for downloading and managing resource packs from Modrinth and CurseForge.">پشتیبانی از دریافت و مدیریت ریسورس‌پک‌ها از Modrinth و CurseForge.</p>
-   </article>
-   <article class="card reveal delay3">
-    <div class="card-icon">⚙</div>
-    <h3 data-fa="نصب یک‌کلیکی" data-en="One-click Installation">نصب یک‌کلیکی</h3>
-    <p data-fa="مدیریت و نصب آسان محتوای پشتیبانی‌شده از داخل لانچر." data-en="Easily manage and install supported content directly through the launcher.">مدیریت و نصب آسان محتوای پشتیبانی‌شده از داخل لانچر.</p>
-   </article>
-   <article class="card reveal delay1">
-    <div class="card-icon">◈</div>
-    <h3 data-fa="محیط مدرن" data-en="Modern Interface">محیط مدرن</h3>
-    <p data-fa="طراحی مدرن و محیط کاربری ساده برای دسترسی راحت به امکانات." data-en="A modern design and simple interface for easy access to features.">طراحی مدرن و محیط کاربری ساده برای دسترسی راحت به امکانات.</p>
-   </article>
-   <article class="card reveal delay2">
-    <div class="card-icon">⌘</div>
-    <h3 data-fa="پشتیبانی نسخه‌ها" data-en="Version Support">پشتیبانی نسخه‌ها</h3>
-    <p data-fa="پشتیبانی لانچر از نسخه‌های Minecraft 1.0 به بالا." data-en="Launcher support for Minecraft versions 1.0 and above.">پشتیبانی لانچر از نسخه‌های Minecraft 1.0 به بالا.</p>
-   </article>
-   <article class="card reveal delay3">
-    <div class="card-icon">✧</div>
-    <h3 data-fa="منابع متنوع" data-en="Multiple Sources">منابع متنوع</h3>
-    <p data-fa="پشتیبانی از Modrinth و CurseForge برای مودها و ریسورس‌پک‌ها." data-en="Modrinth and CurseForge support for mods and resource packs.">پشتیبانی از Modrinth و CurseForge برای مودها و ریسورس‌پک‌ها.</p>
-   </article>
+    <div class="section-heading reveal">
+      <div class="section-label">POWERFUL FEATURES</div>
+      <h2>قابلیت‌های <span>ASTREX</span></h2>
+      <p>
+        مجموعه‌ای از امکانات کاربردی برای ساخت تجربه‌ای
+        بهتر، منظم‌تر و جذاب‌تر در دنیای ماینکرفت.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card reveal">
+        <div class="card-icon">◈</div>
+        <h3>مدیریت نسخه‌ها</h3>
+        <p>
+          نسخه‌های مختلف ماینکرفت را در محیطی منظم مدیریت کن.
+          انتخاب نسخه موردنظر و دسترسی ساده‌تر به تنظیمات
+          باعث می‌شود کنترل بیشتری روی تجربه بازی داشته باشی.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">◇</div>
+        <h3>پشتیبانی از لودرها</h3>
+        <p>
+          پشتیبانی از Vanilla، Fabric، Forge و NeoForge
+          برای انتخاب محیط مناسب اجرای بازی و استفاده از
+          امکانات و مودهای سازگار با هر لودر.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">⚡</div>
+        <h3>تجربه روان‌تر</h3>
+        <p>
+          تمرکز بر عملکرد مناسب و استفاده بهینه از منابع
+          سیستم برای تجربه‌ای روان‌تر. عملکرد نهایی به
+          سخت‌افزار، نسخه بازی و تنظیمات بستگی دارد.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">▣</div>
+        <h3>محیط کاربری مدرن</h3>
+        <p>
+          طراحی مدرن و منظم با دسترسی راحت به بخش‌های مختلف.
+          محیطی که تلاش می‌کند مدیریت امکانات کلاینت
+          را ساده و لذت‌بخش کند.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">✦</div>
+        <h3>مدیریت مودها</h3>
+        <p>
+          دسترسی به منابع مود از سایت‌های شناخته‌شده
+          و انتخاب فایل‌های سازگار با نسخه و لودر موردنظر.
+          سازگاری هر مود باید جداگانه بررسی شود.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">⌘</div>
+        <h3>دسترسی آسان</h3>
+        <p>
+          طراحی بخش‌های مختلف با هدف کاهش پیچیدگی
+          و دسترسی سریع‌تر به گزینه‌های مهم،
+          بدون شلوغ‌کردن محیط کاربری.
+        </p>
+      </article>
+
+    </div>
   </div>
- </div>
 </section>
-
-<!-- ABOUT -->
 <section class="section" id="about">
- <div class="container">
-  <div class="section-heading reveal">
-   <div class="section-label">02 / ABOUT ASTREX</div>
-   <h2 data-fa="درباره <span>ASTREX</span>" data-en="ABOUT <span>ASTREX</span>">درباره <span>ASTREX</span></h2>
-   <p data-fa="یک پروژه مستقل با تمرکز بر تجربه بهتر ماینکرفت." data-en="An independent project focused on a better Minecraft experience.">یک پروژه مستقل با تمرکز بر تجربه بهتر ماینکرفت.</p>
-  </div>
+  <div class="container">
 
-  <div class="version-box reveal">
-   <div>
-    <div class="version-number">1.0 → LATEST</div>
-    <div class="version-caption" data-fa="پشتیبانی از نسخه‌های ماینکرفت" data-en="Minecraft Version Support">پشتیبانی از نسخه‌های ماینکرفت</div>
-   </div>
-   <div class="version-badge" data-fa="نسخه 1.0 به بالا" data-en="Version 1.0 and above">نسخه 1.0 به بالا</div>
+    <div class="section-heading reveal">
+      <div class="section-label">ABOUT ASTREX</div>
+      <h2>درباره <span>ASTREX</span></h2>
+      <p>
+        فراتر از یک لانچر ساده؛ تمرکز بر تجربه‌ای مدرن
+        برای بازیکنانی که به جزئیات اهمیت می‌دهند.
+      </p>
+    </div>
+
+    <div class="version-box reveal">
+      <div>
+        <div class="version-number">ASTREX</div>
+        <div class="version-caption">
+          اولین نیستیم، اما بهترین هستیم!
+        </div>
+      </div>
+      <div class="version-badge">MINECRAFT CLIENT</div>
+    </div>
+
+    <div style="height:25px"></div>
+
+    <div class="cards">
+
+      <article class="card reveal">
+        <div class="card-icon">◈</div>
+        <h3>نگاه متفاوت</h3>
+        <p>
+          ASTREX با هدف ارائه تجربه‌ای متفاوت در مدیریت
+          ماینکرفت طراحی شده است. تمرکز روی ظاهر مدرن،
+          دسترسی ساده و امکانات کاربردی قرار دارد.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">⚙</div>
+        <h3>انعطاف‌پذیری</h3>
+        <p>
+          پشتیبانی از محیط‌های مختلف اجرای بازی،
+          امکان انتخاب روش مناسب را فراهم می‌کند.
+          بازیکن می‌تواند متناسب با نیاز خود تصمیم بگیرد.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">✧</div>
+        <h3>توجه به جزئیات</h3>
+        <p>
+          از طراحی رابط کاربری تا انیمیشن‌ها و
+          بخش‌های مختلف، هدف ایجاد محیطی منسجم،
+          جذاب و قابل استفاده است.
+        </p>
+      </article>
+
+    </div>
   </div>
- </div>
 </section>
-
-<!-- LOADERS -->
 <section class="section" id="loaders">
- <div class="container">
-  <div class="section-heading reveal">
-   <div class="section-label">03 / MOD LOADERS</div>
-   <h2 data-fa="لودرهای <span>پشتیبانی‌شده</span>" data-en="<span>SUPPORTED</span> LOADERS">لودرهای <span>پشتیبانی‌شده</span></h2>
-   <p data-fa="لانچر از لودرهای محبوب ماینکرفت پشتیبانی می‌کند." data-en="The launcher supports popular Minecraft loaders.">لانچر از لودرهای محبوب ماینکرفت پشتیبانی می‌کند.</p>
-  </div>
+  <div class="container">
 
-  <div class="card reveal">
-   <div class="tags">
-    <span class="tag">Vanilla</span>
-    <span class="tag">Fabric</span>
-    <span class="tag">Forge</span>
-    <span class="tag">NeoForge</span>
-   </div>
-  </div>
+    <div class="section-heading reveal">
+      <div class="section-label">SUPPORTED LOADERS</div>
+      <h2>سیستم‌های <span>اجرای بازی</span></h2>
+      <p>
+        ASTREX از محیط‌های مختلف اجرای ماینکرفت
+        پشتیبانی می‌کند. نشانگر را روی هر کارت ببر
+        تا توضیحات آن نمایش داده شود.
+      </p>
+    </div>
 
-  <div class="cards" style="margin-top:17px">
-   <article class="card reveal delay1">
-    <div class="card-icon">⬡</div>
-    <h3>Modrinth</h3>
-    <p data-fa="پشتیبانی از مودها و Resource Packهای Modrinth در لانچر." data-en="Modrinth mods and resource packs support in the launcher.">پشتیبانی از مودها و Resource Packهای Modrinth در لانچر.</p>
-   </article>
-   <article class="card reveal delay2">
-    <div class="card-icon">◉</div>
-    <h3>CurseForge</h3>
-    <p data-fa="پشتیبانی از مودها و Resource Packهای CurseForge در لانچر." data-en="CurseForge mods and resource packs support in the launcher.">پشتیبانی از مودها و Resource Packهای CurseForge در لانچر.</p>
-   </article>
-   <article class="card reveal delay3">
-    <div class="card-icon">↗</div>
-    <h3 data-fa="نصب آسان" data-en="Easy Installation">نصب آسان</h3>
-    <p data-fa="مدیریت و نصب محتوای پشتیبانی‌شده از داخل لانچر." data-en="Manage and install supported content through the launcher.">مدیریت و نصب محتوای پشتیبانی‌شده از داخل لانچر.</p>
-   </article>
+    <div class="loader-grid">
+
+      <article class="loader-card reveal">
+        <div class="loader-symbol">V</div>
+        <h3>Vanilla</h3>
+        <p>
+          محیط اصلی و استاندارد ماینکرفت،
+          بدون نیاز به لودرهای مود.
+        </p>
+        <small>مشاهده توضیحات</small>
+      </article>
+
+      <article class="loader-card reveal">
+        <div class="loader-symbol">F</div>
+        <h3>Fabric</h3>
+        <p>
+          محیطی سبک و مناسب برای بسیاری
+          از مودهای سازگار با Fabric.
+        </p>
+        <small>مشاهده توضیحات</small>
+      </article>
+
+      <article class="loader-card reveal">
+        <div class="loader-symbol">F</div>
+        <h3>Forge</h3>
+        <p>
+          یکی از محیط‌های شناخته‌شده
+          برای اجرای مودهای ماینکرفت.
+        </p>
+        <small>مشاهده توضیحات</small>
+      </article>
+
+      <article class="loader-card reveal">
+        <div class="loader-symbol">N</div>
+        <h3>NeoForge</h3>
+        <p>
+          محیطی برای اجرای مودهای سازگار
+          با اکوسیستم NeoForge.
+        </p>
+        <small>مشاهده توضیحات</small>
+      </article>
+
+    </div>
+        <div class="loader-note reveal">
+      <strong style="color:var(--cyan)">نکته:</strong>
+      سازگاری مودها به نسخه ماینکرفت و لودر انتخاب‌شده
+      بستگی دارد. پیش از نصب، نسخه موردنیاز هر مود را بررسی کن.
+    </div>
+
+    <div style="height:40px"></div>
+
+    <div class="section-heading reveal">
+      <div class="section-label">MOD SOURCES</div>
+      <h2>منابع دریافت <span>مود</span></h2>
+      <p>
+        برای پیدا کردن مودهای ماینکرفت می‌توانی
+        از منابع زیر استفاده کنی.
+      </p>
+    </div>
+
+    <div class="source-grid">
+
+      <article class="card reveal">
+        <div class="card-icon">M</div>
+        <h3>Modrinth</h3>
+        <p>
+          یکی از منابع شناخته‌شده برای جست‌وجو و
+          دریافت مودها، ریسورس‌پک‌ها و محتوای
+          مرتبط با ماینکرفت.
+        </p>
+        <a href="https://modrinth.com/" target="_blank"
+           style="display:inline-block;margin-top:17px;color:var(--cyan);font-size:11px">
+          ورود به Modrinth ↗
+        </a>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">C</div>
+        <h3>CurseForge</h3>
+        <p>
+          بستری شناخته‌شده برای جست‌وجوی مودها،
+          مودپک‌ها و محتوای متنوع ماینکرفت.
+        </p>
+        <a href="https://www.curseforge.com/minecraft"
+           target="_blank"
+           style="display:inline-block;margin-top:17px;color:var(--cyan);font-size:11px">
+          ورود به CurseForge ↗
+        </a>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">⌘</div>
+        <h3>انتخاب نسخه مناسب</h3>
+        <p>
+          هنگام دریافت مود، نسخه ماینکرفت و نوع
+          لودر موردنیاز آن را بررسی کن تا با
+          محیط بازی سازگار باشد.
+        </p>
+      </article>
+
+    </div>
+
   </div>
- </div>
 </section>
-
-<!-- REQUIREMENTS -->
 <section class="section" id="requirements">
- <div class="container">
-  <div class="section-heading reveal">
-   <div class="section-label">04 / SYSTEM REQUIREMENTS</div>
-   <h2 data-fa="سیستم <span>موردنیاز</span>" data-en="SYSTEM <span>REQUIREMENTS</span>">سیستم <span>موردنیاز</span></h2>
-   <p data-fa="مشخصات زیر تخمینی هستند و نیاز واقعی به نسخه بازی و مودهای انتخابی بستگی دارد." data-en="These specifications are estimates. Actual requirements depend on the game version and selected mods.">مشخصات زیر تخمینی هستند و نیاز واقعی به نسخه بازی و مودهای انتخابی بستگی دارد.</p>
-  </div>
+  <div class="container">
 
-  <div class="requirements">
-   <div class="requirement reveal delay1"><span data-fa="سیستم‌عامل حداقل" data-en="Minimum OS">سیستم‌عامل حداقل</span><span>Windows 10 64-bit</span></div>
-   <div class="requirement reveal delay2"><span data-fa="سیستم‌عامل پیشنهادی" data-en="Recommended OS">سیستم‌عامل پیشنهادی</span><span>Windows 10 / 11</span></div>
-   <div class="requirement reveal delay1"><span data-fa="حافظه RAM حداقل" data-en="Minimum RAM">حافظه RAM حداقل</span><span>4 GB</span></div>
-   <div class="requirement reveal delay2"><span data-fa="حافظه RAM پیشنهادی" data-en="Recommended RAM">حافظه RAM پیشنهادی</span><span>8 GB+</span></div>
-   <div class="requirement reveal delay1"><span data-fa="پردازنده حداقل" data-en="Minimum CPU">پردازنده حداقل</span><span>2 Cores</span></div>
-   <div class="requirement reveal delay2"><span data-fa="پردازنده پیشنهادی" data-en="Recommended CPU">پردازنده پیشنهادی</span><span>4 Cores+</span></div>
-   <div class="requirement reveal delay1"><span data-fa="فضای ذخیره‌سازی حداقل" data-en="Minimum Storage">فضای ذخیره‌سازی حداقل</span><span>3 GB</span></div>
-   <div class="requirement reveal delay2"><span data-fa="فضای ذخیره‌سازی پیشنهادی" data-en="Recommended Storage">فضای ذخیره‌سازی پیشنهادی</span><span>10 GB+</span></div>
+    <div class="section-heading reveal">
+      <div class="section-label">SYSTEM REQUIREMENTS</div>
+      <h2>سیستم <span>موردنیاز</span></h2>
+      <p>
+        برای تجربه بهتر، مشخصات سیستم و نسخه
+        ماینکرفت موردنظرت را با نیازهای بازی مقایسه کن.
+      </p>
+    </div>
+
+    <div class="requirements">
+
+      <div class="requirement reveal">
+        <span>سیستم‌عامل</span>
+        <span>Windows 10 / 11</span>
+      </div>
+
+      <div class="requirement reveal">
+        <span>معماری سیستم</span>
+        <span>64-bit</span>
+      </div>
+
+      <div class="requirement reveal">
+        <span>حافظه RAM</span>
+        <span>حداقل 4GB پیشنهادی</span>
+      </div>
+
+      <div class="requirement reveal">
+        <span>پردازنده</span>
+        <span>متناسب با نسخه بازی</span>
+      </div>
+
+      <div class="requirement reveal">
+        <span>کارت گرافیک</span>
+        <span>پشتیبانی از OpenGL مناسب</span>
+      </div>
+
+      <div class="requirement reveal">
+        <span>فضای ذخیره‌سازی</span>
+        <span>متناسب با نسخه و مودها</span>
+      </div>
+
+    </div>
+
+    <div class="loader-note reveal">
+      این مشخصات صرفاً راهنمای عمومی هستند.
+      نیاز واقعی به نسخه ماینکرفت، مودها،
+      تنظیمات گرافیکی و سیستم شما بستگی دارد.
+    </div>
+
   </div>
- </div>
 </section>
+<section class="section" id="gallery">
+  <div class="container">
 
-<!-- FAQ -->
+    <div class="section-heading reveal">
+      <div class="section-label">ASTREX SHOWCASE</div>
+      <h2>گالری <span>ASTREX</span></h2>
+      <p>
+        نگاهی به محیط و بخش‌های مختلف کلاینت.
+      </p>
+    </div>
+
+    <div class="showcase-grid">
+
+      <article class="showcase-item reveal">
+        <button class="showcase-card" type="button"
+                data-image="images/home.jpeg"
+                data-title="محیط اصلی ASTREX">
+          <img src="images/home.jpeg" alt="محیط اصلی ASTREX" loading="lazy">
+          <span class="showcase-overlay">
+            <b>ASTREX INTERFACE</b>
+            <i>VIEW IMAGE ↗</i>
+          </span>
+        </button>
+        <div class="showcase-caption">
+          <h3>محیط اصلی ASTREX</h3>
+          <p>نمایی از صفحه اصلی کلاینت با طراحی مدرن و دسترسی به بخش‌های مختلف.</p>
+        </div>
+      </article>
+
+      <article class="showcase-item reveal">
+        <button class="showcase-card" type="button"
+                data-image="images/account.jpeg"
+                data-title="مدیریت حساب کاربری">
+          <img src="images/account.jpeg" alt="مدیریت حساب کاربری" loading="lazy">
+          <span class="showcase-overlay">
+            <b>ACCOUNT CENTER</b>
+            <i>VIEW IMAGE ↗</i>
+          </span>
+        </button>
+        <div class="showcase-caption">
+          <h3>مدیریت حساب کاربری</h3>
+          <p>نمایی از محیط حساب کاربری و بخش‌های مرتبط با مدیریت اطلاعات.</p>
+        </div>
+      </article>
+            <article class="showcase-item reveal">
+        <button class="showcase-card" type="button"
+                data-image="images/mods.jpeg"
+                data-title="مدیریت مودها">
+          <img src="images/mods.jpeg" alt="مدیریت مودها" loading="lazy">
+          <span class="showcase-overlay">
+            <b>MOD MANAGEMENT</b>
+            <i>VIEW IMAGE ↗</i>
+          </span>
+        </button>
+        <div class="showcase-caption">
+          <h3>مدیریت مودها</h3>
+          <p>نمایی از بخش مودها برای مدیریت محتوای سازگار با نسخه و لودر انتخاب‌شده.</p>
+        </div>
+      </article>
+
+      <article class="showcase-item reveal">
+        <button class="showcase-card" type="button"
+                data-image="images/quick-version.jpeg"
+                data-title="انتخاب سریع نسخه">
+          <img src="images/quick-version.jpeg" alt="انتخاب سریع نسخه" loading="lazy">
+          <span class="showcase-overlay">
+            <b>QUICK VERSION</b>
+            <i>VIEW IMAGE ↗</i>
+          </span>
+        </button>
+        <div class="showcase-caption">
+          <h3>انتخاب سریع نسخه</h3>
+          <p>دسترسی ساده‌تر به نسخه‌های مختلف برای انتخاب محیط موردنظر بازی.</p>
+        </div>
+      </article>
+
+      <article class="showcase-item reveal">
+        <button class="showcase-card" type="button"
+                data-image="images/version.jpeg"
+                data-title="مدیریت نسخه‌ها">
+          <img src="images/version.jpeg" alt="مدیریت نسخه‌ها" loading="lazy">
+          <span class="showcase-overlay">
+            <b>VERSION CENTER</b>
+            <i>VIEW IMAGE ↗</i>
+          </span>
+        </button>
+        <div class="showcase-caption">
+          <h3>مدیریت نسخه‌ها</h3>
+          <p>نمایی از بخش نسخه‌ها و گزینه‌های مرتبط با مدیریت نسخه‌های بازی.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
 <section class="section" id="faq">
- <div class="container">
-  <div class="section-heading reveal">
-   <div class="section-label">05 / FAQ</div>
-   <h2 data-fa="سؤالات <span>متداول</span>" data-en="FREQUENTLY ASKED <span>QUESTIONS</span>">سؤالات <span>متداول</span></h2>
-  </div>
+  <div class="container">
 
-  <div class="faq">
-   <details class="reveal">
-    <summary data-fa="ASTREX از چه نسخه‌هایی پشتیبانی می‌کند؟" data-en="Which Minecraft versions does ASTREX support?">ASTREX از چه نسخه‌هایی پشتیبانی می‌کند؟</summary>
-    <p data-fa="لانچر از نسخه‌های Minecraft 1.0 به بالا پشتیبانی می‌کند." data-en="The launcher supports Minecraft versions 1.0 and above.">لانچر از نسخه‌های Minecraft 1.0 به بالا پشتیبانی می‌کند.</p>
-   </details>
-   <details class="reveal">
-    <summary data-fa="چه لودرهایی پشتیبانی می‌شوند؟" data-en="Which loaders are supported?">چه لودرهایی پشتیبانی می‌شوند؟</summary>
-    <p>Vanilla, Fabric, Forge, NeoForge</p>
-   </details>
-   <details class="reveal">
-    <summary data-fa="آیا نصب مود پشتیبانی می‌شود؟" data-en="Are mods supported?">آیا نصب مود پشتیبانی می‌شود؟</summary>
-    <p data-fa="بله، لانچر از مودهای Modrinth و CurseForge پشتیبانی می‌کند." data-en="Yes, the launcher supports mods from Modrinth and CurseForge.">بله، لانچر از مودهای Modrinth و CurseForge پشتیبانی می‌کند.</p>
-   </details>
-   <details class="reveal">
-    <summary data-fa="آیا Resource Pack هم پشتیبانی می‌شود؟" data-en="Are resource packs supported?">آیا Resource Pack هم پشتیبانی می‌شود؟</summary>
-    <p data-fa="بله، دریافت و مدیریت Resource Pack از منابع پشتیبانی‌شده امکان‌پذیر است." data-en="Yes, resource packs can be downloaded and managed from supported sources.">بله، دریافت و مدیریت Resource Pack از منابع پشتیبانی‌شده امکان‌پذیر است.</p>
-   </details>
-   <details class="reveal">
-    <summary data-fa="چطور کلاینت را دانلود کنم؟" data-en="How can I download the client?">چطور کلاینت را دانلود کنم؟</summary>
-    <p data-fa="روی دکمه دانلود کلیک کن و پیام سنجاق‌شده کانال رسمی را بررسی کن." data-en="Click the download button and check the pinned message in the official channel.">روی دکمه دانلود کلیک کن و پیام سنجاق‌شده کانال رسمی را بررسی کن.</p>
-   </details>
-   <details class="reveal">
-    <summary data-fa="چطور با تیم ASTREX ارتباط بگیرم؟" data-en="How can I contact the ASTREX team?">چطور با تیم ASTREX ارتباط بگیرم؟</summary>
-    <p data-fa="از طریق کانال رسمی ASTREX در روبیکا با ما در ارتباط باش." data-en="Contact us through the official ASTREX Rubika channel.">از طریق کانال رسمی ASTREX در روبیکا با ما در ارتباط باش.</p>
-   </details>
+    <div class="section-heading reveal">
+      <div class="section-label">FREQUENTLY ASKED QUESTIONS</div>
+      <h2>سوالات <span>متداول</span></h2>
+      <p>
+        پاسخ پرسش‌های رایج درباره ASTREX CLIENT.
+      </p>
+    </div>
+
+    <div class="faq">
+
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          ASTREX از چه نسخه‌هایی پشتیبانی می‌کند؟
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            وب‌سایت ASTREX پشتیبانی لانچر از نسخه 1.0
+            ماینکرفت به بالا را معرفی می‌کند.
+            دسترسی به هر نسخه به امکانات و نسخه منتشرشده لانچر بستگی دارد.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          چه لودرهایی پشتیبانی می‌شوند؟
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Vanilla، Fabric، Forge و NeoForge
+            از محیط‌های مورد پشتیبانی ASTREX هستند.
+            سازگاری هر نسخه و مود باید بررسی شود.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          مودها را از کجا دریافت کنم؟
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            می‌توانی از منابعی مانند Modrinth و CurseForge
+            برای جست‌وجو و دریافت مودها استفاده کنی.
+            حتماً نسخه و لودر سازگار را بررسی کن.
+          </p>
+        </div>
+      </div>
+            <div class="faq-item reveal">
+        <button class="faq-question">
+          دانلود کلاینت از کجا انجام می‌شود؟
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            برای دریافت کلاینت وارد کانال رسمی ASTREX
+            در روبیکا یا بله شو و پیام سنجاق‌شده را بررسی کن.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          آیا ASTREX باعث افزایش FPS می‌شود؟
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            ASTREX روی تجربه روان‌تر و مدیریت مناسب
+            امکانات تمرکز دارد؛ اما مقدار FPS به سخت‌افزار،
+            تنظیمات گرافیکی، نسخه بازی و مودهای نصب‌شده بستگی دارد.
+          </p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          آیا می‌توانم از مودهای مختلف استفاده کنم؟
+          <span class="plus">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            بله، به شرطی که مود موردنظر با نسخه ماینکرفت
+            و لودر انتخاب‌شده سازگار باشد.
+          </p>
+        </div>
+      </div>
+
+    </div>
   </div>
- </div>
 </section>
-
-<!-- SUPPORT -->
 <section class="section" id="support">
- <div class="container">
-  <div class="support-box reveal">
-   <div class="section-label">06 / SUPPORT</div>
-   <h2 data-fa="به دنیای <span>ASTREX</span> بپیوند" data-en="JOIN THE <span>ASTREX</span> WORLD">به دنیای <span>ASTREX</span> بپیوند</h2>
-   <p data-fa="برای دریافت کلاینت و اطلاع از راهنمای نصب، به کانال رسمی ما سر بزن." data-en="Visit our official channel to get the client and installation instructions.">برای دریافت کلاینت و اطلاع از راهنمای نصب، به کانال رسمی ما سر بزن.</p>
-   <a class="btn btn-primary" href="https://rubika.ir/astrexclient_minecraft" target="_blank" rel="noopener">
-    <span data-fa="ورود به کانال روبیکا" data-en="VISIT RUBIKA CHANNEL">ورود به کانال روبیکا</span> ↗
-   </a>
-   <p style="margin-top:18px;margin-bottom:0">@astrexclient_minecraft</p>
+  <div class="container">
+
+    <div class="support-panel reveal">
+      <div class="section-label">JOIN ASTREX COMMUNITY</div>
+      <h2>آماده ورود به دنیای <span>ASTREX</span> هستی؟</h2>
+      <p>
+        برای دریافت کلاینت و اطلاع از نحوه دسترسی،
+        به کانال‌های رسمی ASTREX مراجعه کن.
+      </p>
+
+      <div class="hero-buttons" style="justify-content:center">
+        <a class="btn btn-primary"
+           href="https://rubika.ir/astrexclient_minecraft"
+           target="_blank">
+          کانال روبیکا ↗
+        </a>
+
+        <a class="btn btn-secondary"
+           href="https://ble.ir/astrexclient_minecraft"
+           target="_blank">
+          کانال بله ↗
+        </a>
+      </div>
+    </div>
+
   </div>
- </div>
 </section>
 
 </main>
 
 <footer>
- <div class="footer-brand">ASTRE<span>X</span></div>
- <p>🩵 Astrex Client | Beyond Minecraft</p>
- <p data-fa="ASTREX یک پروژه مستقل است و وابستگی یا همکاری رسمی با Mojang یا Microsoft ندارد." data-en="ASTREX is an independent project and is not affiliated with or officially endorsed by Mojang or Microsoft.">ASTREX یک پروژه مستقل است و وابستگی یا همکاری رسمی با Mojang یا Microsoft ندارد.</p>
- <p>© 2026 ASTREX CLIENT. All rights reserved.</p>
+  <div class="footer-inner">
+    <div class="footer-brand">ASTREX<span>.</span></div>
+
+    <div class="footer-copy">
+      © 2026 ASTREX CLIENT. All rights reserved.
+    </div>
+
+    <div class="footer-links">
+      <a href="#home">خانه</a>
+      <a href="#features">قابلیت‌ها</a>
+      <a href="#about">درباره</a>
+      <a href="#support">پشتیبانی</a>
+    </div>
+  </div>
 </footer>
+<div id="imageLightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightboxClose" aria-label="بستن">×</button>
+    <img id="lightboxImage" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
 
 <script>
-/* INTRO */
-window.addEventListener("load",function(){
- setTimeout(function(){
-  document.getElementById("intro").classList.add("hide");
- },5000);
+/* INTRO LOADER */
+const introLoader=document.getElementById("introLoader");
+
+window.addEventListener("load",()=>{
+  setTimeout(()=>{
+    introLoader.classList.add("hide");
+  },4800);
 });
 
 /* DOWNLOAD NOTICE */
 const downloadNotice=document.getElementById("downloadNotice");
-const downloadClientBtn=document.getElementById("downloadClientBtn");
-const closeDownloadNotice=document.getElementById("closeDownloadNotice");
+const closeNotice=document.getElementById("closeNotice");
 
-downloadClientBtn.addEventListener("click",function(){
- downloadNotice.style.display="flex";
-});
-
-closeDownloadNotice.addEventListener("click",function(){
- downloadNotice.style.display="none";
-});
-
-downloadNotice.addEventListener("click",function(event){
- if(event.target===downloadNotice){
-  downloadNotice.style.display="none";
- }
-});
-
-document.addEventListener("keydown",function(event){
- if(event.key==="Escape"){
-  downloadNotice.style.display="none";
- }
-});
-
-/* SCROLL PROGRESS */
-const scrollProgress=document.getElementById("scrollProgress");
-
-function updateScrollProgress(){
- const scrollable=document.documentElement.scrollHeight-window.innerHeight;
- const progress=scrollable>0?(window.scrollY/scrollable)*100:0;
- scrollProgress.style.width=progress+"%";
-}
-window.addEventListener("scroll",updateScrollProgress,{passive:true});
-window.addEventListener("resize",updateScrollProgress);
-updateScrollProgress();
-
-/* SCROLL REVEAL */
-const revealElements=document.querySelectorAll(".reveal");
-
-if("IntersectionObserver" in window){
- const revealObserver=new IntersectionObserver(function(entries,observer){
-  entries.forEach(function(entry){
-   if(entry.isIntersecting){
-    entry.target.classList.add("show");
-    observer.unobserve(entry.target);
-   }
+document.querySelectorAll("[data-download]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    downloadNotice.style.display="flex";
   });
- },{threshold:.12,rootMargin:"0px 0px -30px 0px"});
-
- revealElements.forEach(function(element){
-  revealObserver.observe(element);
- });
-}else{
- revealElements.forEach(function(element){
-  element.classList.add("show");
- });
-}
-
-/* LANGUAGE */
-const languageButton=document.getElementById("languageBtn");
-let currentLanguage="fa";
-
-function setLanguage(language){
- currentLanguage=language;
- const isEnglish=language==="en";
-
- document.documentElement.lang=language;
- document.documentElement.dir=isEnglish?"ltr":"rtl";
- languageButton.textContent=isEnglish?"FA":"EN";
-
- document.querySelectorAll("[data-fa][data-en]").forEach(function(element){
-  element.innerHTML=isEnglish
-   ?element.getAttribute("data-en")
-   :element.getAttribute("data-fa");
- });
-
- document.querySelector(".hero-copy").style.textAlign=isEnglish?"left":"right";
- document.querySelector(".hero h1").style.textAlign=isEnglish?"left":"right";
- document.querySelector(".hero-info").style.direction=isEnglish?"ltr":"rtl";
-
- document.querySelectorAll(".info-item strong").forEach(function(element){
-  element.style.textAlign=isEnglish?"left":"right";
- });
-}
-languageButton.addEventListener("click",function(){
- setLanguage(currentLanguage==="fa"?"en":"fa");
 });
 
-/* CUBE ANIMATION */
+closeNotice.addEventListener("click",()=>{
+  downloadNotice.style.display="none";
+});
+
+downloadNotice.addEventListener("click",event=>{
+  if(event.target===downloadNotice){
+    downloadNotice.style.display="none";
+  }
+});
+</script>
+<script>
+/* SCROLL PROGRESS */
+const progressBar=document.getElementById("scrollProgress");
+
+window.addEventListener("scroll",()=>{
+  const scrollable=document.documentElement.scrollHeight-window.innerHeight;
+  const progress=scrollable>0?(window.scrollY/scrollable)*100:0;
+  progressBar.style.width=progress+"%";
+},{passive:true});
+
+/* REVEAL ANIMATIONS */
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+  revealObserver.observe(element);
+});
+
+/* FAQ ACCORDION */
+document.querySelectorAll(".faq-question").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const item=button.closest(".faq-item");
+    const wasOpen=item.classList.contains("open");
+
+    document.querySelectorAll(".faq-item.open").forEach(openItem=>{
+      openItem.classList.remove("open");
+    });
+
+    if(!wasOpen)item.classList.add("open");
+  });
+});
+
+/* SMART NAVIGATION */
+const siteHeader=document.querySelector("header");
+
+let lastScrollY=window.scrollY;
+let navTick=false;
+
+function updateSmartNavigation(){
+  const current=window.scrollY;
+
+  if(current<90){
+    siteHeader.classList.remove("nav-bottom","nav-top-return");
+  }else if(current>lastScrollY+2){
+    siteHeader.classList.remove("nav-top-return");
+    siteHeader.classList.add("nav-bottom");
+  }else if(current<lastScrollY-2){
+    siteHeader.classList.remove("nav-bottom");
+    siteHeader.classList.add("nav-top-return");
+  }
+
+  lastScrollY=current;
+}
+
+window.addEventListener("scroll",()=>{
+  if(navTick)return;
+  navTick=true;
+
+  requestAnimationFrame(()=>{
+    updateSmartNavigation();
+    navTick=false;
+  });
+},{passive:true});
+
+updateSmartNavigation();
+</script>
+<script>
+/* CUBE INTERACTION */
 const cubeButton=document.getElementById("cubeButton");
-const cubeTitle=document.getElementById("cubeTitle");
 const cubeBurst=document.getElementById("cubeBurst");
+const cubeTitle=document.getElementById("cubeTitle");
+
 let cubeActivated=false;
 
-cubeButton.addEventListener("click",function(){
- if(cubeActivated)return;
- cubeActivated=true;
+cubeButton.addEventListener("click",()=>{
+  if(cubeActivated)return;
+  cubeActivated=true;
 
- cubeButton.classList.add("exploded");
- cubeBurst.classList.remove("active");
- void cubeBurst.offsetWidth;
- cubeBurst.classList.add("active");
+  cubeButton.classList.add("exploded");
+  cubeBurst.classList.add("active");
 
- setTimeout(function(){
-  cubeTitle.classList.add("show");
- },650);
+  setTimeout(()=>{
+    cubeTitle.classList.add("show");
+  },650);
 
- setTimeout(function(){
-  cubeButton.style.pointerEvents="none";
- },1200);
+  setTimeout(()=>{
+    cubeButton.style.pointerEvents="none";
+  },1200);
 });
 
-/* BLACK HOLE SUCTION */
-const blackholePreview=document.getElementById("blackholePreview");
-const blackholePortal=document.getElementById("blackholePortal");
-const portalHole=document.getElementById("portalHole");
+/* IMAGE LIGHTBOX */
+const imageLightbox=document.getElementById("imageLightbox");
+const lightboxImage=document.getElementById("lightboxImage");
+const lightboxCaption=document.getElementById("lightboxCaption");
+const lightboxClose=document.getElementById("lightboxClose");
 
-let blackholeActive=false;
-let suctionAnimations=[];
-let savedScrollY=0;
+document.querySelectorAll(".showcase-card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    const imagePath=card.dataset.image;
+    const imageTitle=card.dataset.title;
 
-function activateBlackhole(){
- if(blackholeActive)return;
+    lightboxImage.src=imagePath;
+    lightboxImage.alt=imageTitle;
+    lightboxCaption.textContent=imageTitle;
 
- blackholeActive=true;
- savedScrollY=window.scrollY;
-
- const rect=blackholePreview.getBoundingClientRect();
- const targetX=rect.left+rect.width/2;
- const targetY=rect.top+rect.height/2;
-
- portalHole.style.left=targetX+"px";
- portalHole.style.top=targetY+"px";
-
- blackholePortal.classList.add("active");
- blackholePortal.setAttribute("aria-hidden","false");
-
- document.body.classList.add("sucked");
-
- const targets=[
-  document.querySelector("header"),
-  document.querySelector("main"),
-  document.querySelector("footer")
- ];
-
- suctionAnimations=[];
-
- targets.forEach(function(element,index){
-  if(!element)return;
-
-  const rect=element.getBoundingClientRect();
-  const centerX=rect.left+rect.width/2;
-  const centerY=rect.top+rect.height/2;
-
-  const dx=targetX-centerX;
-  const dy=targetY-centerY;
-
-  const animation=element.animate([
-   {
-    transform:"translate3d(0,0,0) scale(1) rotate(0deg)",
-    opacity:1,
-    filter:"blur(0px)"
-   },
-   {
-    transform:
-     "translate3d("+(dx*.35)+"px,"+(dy*.35)+"px,0) scale(.8) rotate(8deg)",
-    opacity:.8,
-    filter:"blur(2px)",
-    offset:.35
-   },
-   {
-    transform:
-     "translate3d("+dx+"px,"+dy+"px,0) scale(.015) rotate(35deg)",
-    opacity:0,
-    filter:"blur(14px)"
-   }
-  ],{
-   duration:1150,
-   delay:index*90,
-   easing:"cubic-bezier(.65,0,.9,.3)",
-   fill:"forwards"
+    imageLightbox.classList.add("active");
   });
-
-  suctionAnimations.push(animation);
- });
-}
-
-function restoreWebsite(){
- if(!blackholeActive)return;
-
- blackholeActive=false;
-
- suctionAnimations.forEach(function(animation){
-  animation.cancel();
- });
- suctionAnimations=[];
-
- document.body.classList.remove("sucked");
- blackholePortal.classList.remove("active");
- blackholePortal.setAttribute("aria-hidden","true");
-
- window.scrollTo({
-  top:savedScrollY,
-  behavior:"auto"
- });
-}
-
-blackholePreview.addEventListener("click",activateBlackhole);
-portalHole.addEventListener("click",restoreWebsite);
-
-document.addEventListener("keydown",function(event){
- if(event.key==="Escape"&&blackholeActive){
-  restoreWebsite();
- }
 });
+
+function closeLightbox(){
+  imageLightbox.classList.remove("active");
+  lightboxImage.src="";
+}
+
+lightboxClose.addEventListener("click",closeLightbox);
+
+imageLightbox.addEventListener("click",event=>{
+  if(event.target===imageLightbox){
+    closeLightbox();
+  }
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape"){
+    closeLightbox();
+    downloadNotice.style.display="none";
+  }
+});
+
+/* LANGUAGE BUTTON */
+const languageBtn=document.getElementById("languageBtn");
+
+languageBtn.addEventListener("click",()=>{
+  languageBtn.textContent=
+    languageBtn.textContent==="EN"?"FA":"EN";
+});
+
 </script>
 
 </body>
