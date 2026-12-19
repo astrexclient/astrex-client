@@ -1881,6 +1881,72 @@ languageBtn.addEventListener("click",()=>{
   currentLanguage=currentLanguage==="fa"?"en":"fa";
   translatePage();
 });
+ /* ASTREX CLIENT LANGUAGE SYSTEM */
+
+let astrexTranslateReady = false;
+
+window.astrexGoogleTranslateInit = function () {
+  new google.translate.TranslateElement({
+    pageLanguage: 'fa',
+    includedLanguages: 'fa,en',
+    autoDisplay: false
+  }, 'astrex_google_translate');
+
+  astrexTranslateReady = true;
+};
+
+function loadAstrexTranslator() {
+  if (document.getElementById("astrex-google-script")) return;
+
+  const hiddenTranslator = document.createElement("div");
+  hiddenTranslator.id = "astrex_google_translate";
+  hiddenTranslator.style.display = "none";
+  document.body.appendChild(hiddenTranslator);
+
+  const script = document.createElement("script");
+  script.id = "astrex-google-script";
+  script.src =
+    "https://translate.google.com/translate_a/element.js?cb=astrexTranslateInit";
+
+  window.astrexTranslateInit = window.astrexGoogleTranslateInit;
+  document.body.appendChild(script);
+}
+
+function setAstrexLanguage(language) {
+  const select = document.querySelector(".goog-te-combo");
+
+  if (!select) {
+    loadAstrexTranslator();
+    setTimeout(() => setAstrexLanguage(language), 1000);
+    return;
+  }
+
+  select.value = language;
+  select.dispatchEvent(new Event("change"));
+
+  const button = document.getElementById("languageBtn");
+
+  if (button) {
+    button.textContent = language === "en" ? "FA" : "EN";
+  }
+
+  localStorage.setItem("astrex-language", language);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const button = document.getElementById("languageBtn");
+
+  if (!button) return;
+
+  loadAstrexTranslator();
+
+  button.addEventListener("click", () => {
+    const currentLanguage =
+      localStorage.getItem("astrex-language") || "fa";
+
+    setAstrexLanguage(currentLanguage === "fa" ? "en" : "fa");
+  });
+});
 </script>
 </body>
 </html>
