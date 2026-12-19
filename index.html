@@ -1074,8 +1074,271 @@ document.addEventListener("keydown",event=>{
 });
 
 /* LANGUAGE BUTTON */
-const languageBtn=document.getElementById("languageBtn");
+/* COMPLETE PERSIAN / ENGLISH LANGUAGE SYSTEM */
 
+const languageBtn=document.getElementById("languageBtn");
+let currentLanguage="fa";
+
+const languageData={
+fa:{
+"خانه":"Home",
+"قابلیت‌ها":"Features",
+"سیستم موردنیاز":"System Requirements",
+"درباره ASTREX":"About ASTREX",
+"سوالات متداول":"FAQ",
+"دانلود کلاینت":"Download Client",
+"دریافت ASTREX":"Get ASTREX",
+"مشاهده قابلیت‌ها ↓":"Explore Features ↓",
+"پشتیبانی":"Support",
+"درباره":"About",
+"بستن پنجره":"Close Window",
+"ورود به کانال روبیکا":"Join Rubika Channel",
+"ورود به کانال بله":"Join Bale Channel",
+"NEXT GENERATION MINECRAFT CLIENT":"NEXT GENERATION MINECRAFT CLIENT",
+"INITIALIZING ASTREX CLIENT":"INITIALIZING ASTREX CLIENT",
+"SCROLL TO EXPLORE ↓":"SCROLL TO EXPLORE ↓",
+"POWERFUL FEATURES":"POWERFUL FEATURES",
+"ABOUT ASTREX":"ABOUT ASTREX",
+"SUPPORTED LOADERS":"SUPPORTED LOADERS",
+"MOD SOURCES":"MOD SOURCES",
+"SYSTEM REQUIREMENTS":"SYSTEM REQUIREMENTS",
+"ASTREX SHOWCASE":"ASTREX SHOWCASE",
+"FREQUENTLY ASKED QUESTIONS":"FREQUENTLY ASKED QUESTIONS",
+"JOIN ASTREX COMMUNITY":"JOIN ASTREX COMMUNITY",
+"قابلیت‌های":"Features",
+"تجربه‌ای متفاوت از ماینکرفت با ASTREX CLIENT. یک کلاینت مدرن با طراحی حرفه‌ای، امکانات کاربردی، محیطی روان و تمرکز بر تجربه بهتر بازی. از مدیریت نسخه‌ها تا استفاده از لودرهای مختلف، همه‌چیز برای تجربه‌ای ساده‌تر و جذاب‌تر طراحی شده است.":"Experience Minecraft in a different way with ASTREX CLIENT. A modern client featuring professional design, useful features, a smooth interface, and a focus on improving your gameplay experience. From version management to multiple loaders, everything is designed to make your experience simpler and more enjoyable.",
+"پشتیبانی نسخه‌ها":"Version Support",
+"لودرهای قابل پشتیبانی":"Supported Loaders",
+"تمرکز بر عملکرد روان":"Smooth Performance",
+"مجموعه‌ای از امکانات کاربردی برای ساخت تجربه‌ای بهتر، منظم‌تر و جذاب‌تر در دنیای ماینکرفت.":"A collection of useful features designed to create a better, more organized, and more enjoyable Minecraft experience.",
+"مدیریت نسخه‌ها":"Version Management",
+"نسخه‌های مختلف ماینکرفت را در محیطی منظم مدیریت کن. انتخاب نسخه موردنظر و دسترسی ساده‌تر به تنظیمات باعث می‌شود کنترل بیشتری روی تجربه بازی داشته باشی.":"Manage different Minecraft versions in one organized environment. Choose your preferred version and access settings more easily, giving you greater control over your gameplay experience.",
+"پشتیبانی از لودرها":"Loader Support",
+"پشتیبانی از Vanilla، Fabric، Forge و NeoForge برای انتخاب محیط مناسب اجرای بازی و استفاده از امکانات و مودهای سازگار با هر لودر.":"Support for Vanilla, Fabric, Forge, and NeoForge lets you choose the right game environment and use compatible features and mods.",
+"تجربه روان‌تر":"Smoother Experience",
+"تمرکز بر عملکرد مناسب و استفاده بهینه از منابع سیستم برای تجربه‌ای روان‌تر. عملکرد نهایی به سخت‌افزار، نسخه بازی و تنظیمات بستگی دارد.":"Focused on suitable performance and efficient system resource usage for a smoother experience. Actual performance depends on your hardware, game version, and settings.",
+"محیط کاربری مدرن":"Modern User Interface",
+"طراحی مدرن و منظم با دسترسی راحت به بخش‌های مختلف. محیطی که تلاش می‌کند مدیریت امکانات کلاینت را ساده و لذت‌بخش کند.":"A modern, organized design with easy access to different sections. An interface designed to make managing client features simple and enjoyable.",
+"مدیریت مودها":"Mod Management",
+"دسترسی به منابع مود از سایت‌های شناخته‌شده و انتخاب فایل‌های سازگار با نسخه و لودر موردنظر. سازگاری هر مود باید جداگانه بررسی شود.":"Access mod sources and choose files compatible with your selected Minecraft version and loader. Always check each mod's compatibility.",
+"دسترسی آسان":"Easy Access",
+"طراحی بخش‌های مختلف با هدف کاهش پیچیدگی و دسترسی سریع‌تر به گزینه‌های مهم، بدون شلوغ‌کردن محیط کاربری.":"Every section is designed to reduce complexity and provide faster access to important options without cluttering the interface.",
+"فراتر از یک لانچر ساده؛ تمرکز بر تجربه‌ای مدرن برای بازیکنانی که به جزئیات اهمیت می‌دهند.":"More than a simple launcher. A modern experience designed for players who care about the details.",
+"اولین نیستیم، اما بهترین هستیم!":"We're not the first, but we're the best!",
+"نگاه متفاوت":"A Different Vision",
+"ASTREX با هدف ارائه تجربه‌ای متفاوت در مدیریت ماینکرفت طراحی شده است. تمرکز روی ظاهر مدرن، دسترسی ساده و امکانات کاربردی قرار دارد.":"ASTREX is designed to offer a different approach to Minecraft management, focusing on a modern appearance, easy access, and practical features.",
+"انعطاف‌پذیری":"Flexibility",
+"پشتیبانی از محیط‌های مختلف اجرای بازی، امکان انتخاب روش مناسب را فراهم می‌کند. بازیکن می‌تواند متناسب با نیاز خود تصمیم بگیرد.":"Support for different game environments gives players the flexibility to choose the setup that best suits their needs.",
+"توجه به جزئیات":"Attention to Detail",
+"از طراحی رابط کاربری تا انیمیشن‌ها و بخش‌های مختلف، هدف ایجاد محیطی منسجم، جذاب و قابل استفاده است.":"From the user interface to animations and individual sections, every detail aims to create a consistent, attractive, and practical experience.",
+"سیستم‌های":"Game",
+"اجرای بازی":"Loaders",
+"ASTREX از محیط‌های مختلف اجرای ماینکرفت پشتیبانی می‌کند. نشانگر را روی هر کارت ببر تا توضیحات آن نمایش داده شود.":"ASTREX supports different Minecraft game environments. Hover over a card to view its description.",
+"مشاهده توضیحات":"View Details",
+"نسخه اصلی و بدون مود ماینکرفت، مناسب برای تجربه استاندارد بازی.":"The original Minecraft experience without mod loaders. Ideal for standard gameplay.",
+"لودری سبک و سریع برای اجرای مودهای سازگار با Fabric؛ انتخابی مناسب برای بسیاری از مودهای بهینه‌سازی.":"A lightweight and fast loader for Fabric-compatible mods, including many optimization mods.",
+"لودری شناخته‌شده برای اجرای مجموعه بزرگی از مودهای ماینکرفت که مخصوص Forge ساخته شده‌اند.":"A well-known loader for running a wide range of Minecraft mods built specifically for Forge.",
+"لودری جدیدتر در اکوسیستم Forge برای اجرای مودهای سازگار با NeoForge.":"A newer loader in the Forge ecosystem for mods compatible with NeoForge.",
+"برای بازگشت کلیک کن":"Click to return",
+"نکته:":"Note:",
+"سازگاری مودها به نسخه ماینکرفت و لودر انتخاب‌شده بستگی دارد. پیش از نصب، نسخه موردنیاز هر مود را بررسی کن.":"Mod compatibility depends on your Minecraft version and selected loader. Check each mod's required version before installing.",
+"منابع دریافت":"Download Sources",
+"مود رو توی لانچر دانلود کن!":"Download Mods Inside the Launcher!",
+"برای پیدا کردن مودهای ماینکرفت می‌توانی از منابع زیر استفاده کنی.":"ASTREX supports Modrinth and CurseForge. Search for and install your favorite mods directly inside the launcher.",
+"یکی از منابع شناخته‌شده برای جست‌وجو و دریافت مودها، ریسورس‌پک‌ها و محتوای مرتبط با ماینکرفت.":"A popular platform for discovering Minecraft mods, resource packs, and other community content.",
+"بستری شناخته‌شده برای جست‌وجوی مودها، مودپک‌ها و محتوای متنوع ماینکرفت.":"A well-known platform for discovering Minecraft mods, modpacks, and other Minecraft content.",
+"انتخاب نسخه مناسب":"Choose the Right Version",
+"هنگام دریافت مود، نسخه ماینکرفت و نوع لودر موردنیاز آن را بررسی کن تا با محیط بازی سازگار باشد.":"When installing a mod, check its required Minecraft version and loader to ensure compatibility.",
+"سیستم":"System",
+"موردنیاز":"Requirements",
+"برای تجربه بهتر، مشخصات سیستم و نسخه ماینکرفت موردنظرت را با نیازهای بازی مقایسه کن.":"For the best experience, compare your system specifications with the requirements of your chosen Minecraft version.",
+"این مشخصات صرفاً راهنمای عمومی هستند. نیاز واقعی به نسخه ماینکرفت، مودها، تنظیمات گرافیکی و سیستم شما بستگی دارد.":"These specifications are general estimates. Actual requirements depend on your Minecraft version, installed mods, graphics settings, and hardware.",
+"مورد":"Item",
+"حداقل (تخمین)":"Minimum (Estimated)",
+"راحت (تخمین)":"Recommended (Estimated)",
+"سیستم‌عامل":"Operating System",
+"ویندوز ۱۰ یا ۱۱ ۶۴بیتی":"Windows 10 or 11 64-bit",
+"ویندوز ۱۱":"Windows 11",
+"رم":"RAM",
+"۴ گیگ":"4 GB",
+"۸ تا ۱۶ گیگ":"8–16 GB",
+"پردازنده":"Processor",
+"۲ هسته":"2 Cores",
+"۴ هسته یا بیشتر":"4 Cores or More",
+"گرافیک":"Graphics",
+"کارت یا آی‌جی‌پی‌یوی معمولی":"Basic GPU or Integrated Graphics",
+"هر GPU مستقل":"Any Dedicated GPU",
+"فضای خالی":"Free Storage",
+"۳ گیگ":"3 GB",
+"۱۵ گیگ یا بیشتر":"15 GB or More",
+"اینترنت":"Internet",
+"برای اولین دانلودها لازم است":"Required for Initial Downloads",
+"گالری":"Gallery",
+"نگاهی به محیط و بخش‌های مختلف کلاینت.":"Take a look at the client interface and its different sections.",
+"محیط اصلی ASTREX":"ASTREX Main Interface",
+"نمایی از صفحه اصلی کلاینت با طراحی مدرن و دسترسی به بخش‌های مختلف.":"A look at the client home screen, featuring a modern design and access to different sections.",
+"مدیریت حساب کاربری":"Account Management",
+"نمایی از محیط حساب کاربری و بخش‌های مرتبط با مدیریت اطلاعات.":"A look at the account interface and its information management features.",
+"مدیریت مودها":"Mod Management",
+"نمایی از بخش مودها برای مدیریت محتوای سازگار با نسخه و لودر انتخاب‌شده.":"A look at the mods section for managing content compatible with your selected version and loader.",
+"انتخاب سریع نسخه":"Quick Version Selection",
+"دسترسی ساده‌تر به نسخه‌های مختلف برای انتخاب محیط موردنظر بازی.":"Easy access to different versions so you can choose your preferred game environment.",
+"نمایی از بخش نسخه‌ها و گزینه‌های مرتبط با مدیریت نسخه‌های بازی.":"A look at the version section and its game version management options.",
+"پاسخ پرسش‌های رایج درباره ASTREX CLIENT.":"Answers to frequently asked questions about ASTREX CLIENT.",
+"ASTREX از چه نسخه‌هایی پشتیبانی می‌کند؟":"Which Minecraft versions does ASTREX support?",
+"وب‌سایت ASTREX پشتیبانی لانچر از نسخه 1.0 ماینکرفت به بالا را معرفی می‌کند. دسترسی به هر نسخه به امکانات و نسخه منتشرشده لانچر بستگی دارد.":"The ASTREX website states that the launcher supports Minecraft version 1.0 and above. Availability of each version depends on the launcher's released features and version.",
+"چه لودرهایی پشتیبانی می‌شوند؟":"Which loaders are supported?",
+"Vanilla، Fabric، Forge و NeoForge از محیط‌های مورد پشتیبانی ASTREX هستند. سازگاری هر نسخه و مود باید بررسی شود.":"ASTREX supports Vanilla, Fabric, Forge, and NeoForge. Check the compatibility of each version and mod.",
+"مودها را از کجا دریافت کنم؟":"Where can I get mods?",
+"شما در قسمت Browse در لانچر و با انتخاب Mode می‌توانید در سریع‌ترین حالت ممکن مود موردنظر خود را دانلود کنید.":"You can download your desired mods quickly by opening the Browse section in the launcher and selecting a Mode.",
+"دانلود کلاینت از کجا انجام می‌شود؟":"Where can I download the client?",
+"برای دریافت کلاینت وارد کانال رسمی ASTREX در روبیکا یا بله شو و پیام سنجاق‌شده را بررسی کن.":"To download the client, visit the official ASTREX channel on Rubika or Bale and check the pinned message.",
+"آیا ASTREX باعث افزایش FPS می‌شود؟":"Does ASTREX increase FPS?",
+"ASTREX روی تجربه روان‌تر و مدیریت مناسب امکانات تمرکز دارد؛ اما مقدار FPS به سخت‌افزار، تنظیمات گرافیکی، نسخه بازی و مودهای نصب‌شده بستگی دارد.":"ASTREX focuses on a smoother experience and convenient feature management. However, FPS depends on your hardware, graphics settings, game version, and installed mods.",
+"آیا می‌توانم از مودهای مختلف استفاده کنم؟":"Can I use different mods?",
+"بله، به شرطی که مود موردنظر با نسخه ماینکرفت و لودر انتخاب‌شده سازگار باشد.":"Yes, as long as the mod is compatible with your Minecraft version and selected loader.",
+"آماده ورود به دنیای":"Ready to Enter the World of",
+"هستی؟":"?",
+"برای دریافت کلاینت و اطلاع از نحوه دسترسی، به کانال‌های رسمی ASTREX مراجعه کن.":"To get the client and learn how to access it, visit the official ASTREX channels.",
+"کانال روبیکا":"Rubika Channel",
+"کانال بله":"Bale Channel",
+"دریافت ASTREX CLIENT":"Get ASTREX CLIENT",
+"برای دریافت آخرین نسخه کلاینت، وارد کانال رسمی ما شو و پیام سنجاق‌شده را بررسی کن.":"To get the latest version of the client, visit our official channel and check the pinned message.",
+"بستن":"Close",
+"اولین نیستیم، اما بهترین هستیم!":"We're not the first, but we're the best!"
+}
+};
+
+/* Keep original Persian text for switching back */
+const originalTextNodes=[];
+const textWalker=document.createTreeWalker(
+  document.body,
+  NodeFilter.SHOW_TEXT
+);
+
+while(textWalker.nextNode()){
+  const node=textWalker.currentNode;
+  if(node.parentElement.closest("script,style"))continue;
+  originalTextNodes.push({
+    node,
+    original:node.nodeValue
+  });
+}
+
+function normalizeText(text){
+  return text.replace(/\s+/g," ").trim();
+}
+
+function translatePage(){
+  const dictionary=languageData[currentLanguage];
+
+  originalTextNodes.forEach(item=>{
+    const original=normalizeText(item.original);
+    if(!original)return;
+
+    if(currentLanguage==="fa"){
+      item.node.nodeValue=item.original;
+      return;
+    }
+
+    if(dictionary[original]){
+      const leading=item.original.match(/^\s*/)?.[0]||"";
+      const trailing=item.original.match(/\s*$/)?.[0]||"";
+      item.node.nodeValue=leading+dictionary[original]+trailing;
+    }
+  });
+
+  /* Direction and font */
+  document.documentElement.lang=currentLanguage;
+  document.documentElement.dir=currentLanguage==="fa"?"rtl":"ltr";
+  document.body.style.direction=currentLanguage==="fa"?"rtl":"ltr";
+  document.body.style.fontFamily=currentLanguage==="fa"
+    ?"Estedad,sans-serif"
+    :"Arial,sans-serif";
+
+  /* Header alignment */
+  document.querySelectorAll(".hero-copy,.faq-question").forEach(el=>{
+    el.style.textAlign=currentLanguage==="fa"?"right":"left";
+  });
+
+  document.querySelectorAll(".section-heading").forEach(el=>{
+    el.style.direction=currentLanguage==="fa"?"rtl":"ltr";
+  });
+
+  document.querySelectorAll(".requirements-table").forEach(el=>{
+    el.style.direction=currentLanguage==="fa"?"rtl":"ltr";
+  });
+
+  /* Button label */
+  languageBtn.textContent=currentLanguage==="fa"?"EN":"FA";
+
+  /* Gallery titles and image descriptions */
+  document.querySelectorAll(".showcase-card").forEach(card=>{
+    const title=card.dataset.title;
+    if(title){
+      card.dataset.title=currentLanguage==="en"
+        ?(dictionary[title]||title)
+        :getPersianGalleryTitle(card);
+    }
+    const img=card.querySelector("img");
+    if(img){
+      img.alt=currentLanguage==="en"
+        ?(dictionary[img.alt]||img.alt)
+        :getPersianGalleryAlt(card);
+    }
+  });
+
+  /* Document title */
+  document.title="ASTREX CLIENT | Beyond Minecraft";
+}
+
+/* Persian gallery data */
+function getPersianGalleryTitle(card){
+  const image=card.dataset.image;
+  const titles={
+    "images/home.jpeg":"محیط اصلی ASTREX",
+    "images/account.jpeg":"مدیریت حساب کاربری",
+    "images/mods.jpeg":"مدیریت مودها",
+    "images/quick-version.jpeg":"انتخاب سریع نسخه",
+    "images/version.jpeg":"مدیریت نسخه‌ها"
+  };
+  return titles[image]||card.dataset.title;
+}
+
+function getPersianGalleryAlt(card){
+  return getPersianGalleryTitle(card);
+}
+
+/* Loader descriptions in both languages */
+const loaderDetailsEnglish={
+  "Vanilla":"The original Minecraft experience without mod loaders. Ideal for standard gameplay.",
+  "Fabric":"A lightweight and fast loader for Fabric-compatible mods, including many optimization mods.",
+  "Forge":"A well-known loader for running a wide range of Minecraft mods built specifically for Forge.",
+  "NeoForge":"A newer loader in the Forge ecosystem for mods compatible with NeoForge."
+};
+
+function setLanguage(language){
+  currentLanguage=language;
+  translatePage();
+
+  /* Update loader descriptions */
+  document.querySelectorAll(".loader-card").forEach(card=>{
+    const name=card.querySelector("h3")?.textContent.trim();
+    const paragraph=card.querySelector("p");
+    if(!paragraph)return;
+
+    if(currentLanguage==="en"){
+      paragraph.dataset.english=loaderDetailsEnglish[name]||"";
+    }
+  });
+}
+
+languageBtn.addEventListener("click",()=>{
+  setLanguage(currentLanguage==="fa"?"en":"fa");
+});
+
+/* Make sure the default page remains Persian */
+setLanguage("fa");
 languageBtn.addEventListener("click",()=>{
   languageBtn.textContent=
     languageBtn.textContent==="EN"?"FA":"EN";
