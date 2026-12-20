@@ -1488,6 +1488,15 @@ stage.append(prev,next,close,caption);
 oldContent.replaceWith(stage);
 
 galleryCards.forEach((card,index)=>{
+  const thumbnail=card.querySelector("img");
+  if(thumbnail&&thumbnail.dataset.fallbackSrc){
+    thumbnail.addEventListener("error",()=>{
+      if(thumbnail.dataset.fallbackTried)return;
+      thumbnail.dataset.fallbackTried="1";
+      thumbnail.src=thumbnail.dataset.fallbackSrc;
+    });
+  }
+
   card.addEventListener("click",()=>{
     galleryIndex=index;
     openGallery();
@@ -1503,13 +1512,15 @@ function renderGallery(){
     slide.className="lightbox-slide";
 
     const img=document.createElement("img");
-    img.src=card.dataset.image;
+    const thumbnail=card.querySelector("img");
+    img.src=card.dataset.image||(thumbnail?thumbnail.src:"");
     img.alt=card.dataset.title||"ASTREX";
-    if(card.dataset.fallbackSrc){
+    const fallbackSrc=card.dataset.fallbackSrc||(thumbnail?thumbnail.dataset.fallbackSrc:"");
+    if(fallbackSrc){
       img.addEventListener("error",()=>{
         if(img.dataset.fallbackTried)return;
         img.dataset.fallbackTried="1";
-        img.src=card.dataset.fallbackSrc;
+        img.src=fallbackSrc;
       });
     }
 
