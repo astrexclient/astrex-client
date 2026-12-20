@@ -1620,5 +1620,300 @@ languageBtn.addEventListener("click",()=>{
   translatePage();
 });
 </script>
+
+<style id="astrex-polish">
+/* Rounded floating navigation */
+header,header.nav-bottom,header.nav-top-return{
+  position:fixed!important;top:12px!important;left:50%!important;right:auto!important;
+  bottom:auto!important;width:min(1240px,calc(100% - 32px))!important;height:68px!important;
+  padding:0 22px!important;transform:translateX(-50%)!important;
+  border:1px solid rgba(95,220,245,.22)!important;border-radius:24px!important;
+  background:rgba(5,16,29,.82)!important;backdrop-filter:blur(22px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+  box-shadow:0 12px 40px rgba(0,0,0,.24),0 0 28px rgba(53,229,239,.055)!important;
+  animation:astrexNavIn .7s cubic-bezier(.2,.8,.2,1) both!important;
+}
+@keyframes astrexNavIn{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+.nav{max-width:none!important;grid-template-columns:1fr 2fr 1fr!important}
+.nav-links{gap:clamp(10px,1.8vw,25px)!important}
+.nav-links a{font-size:11px!important}
+.nav-links a:after{bottom:-8px!important;border-radius:10px}
+.nav-left{gap:9px!important}
+.language-btn,.download-small{border-radius:999px!important}
+@media(max-width:900px){
+ header,header.nav-bottom,header.nav-top-return{width:calc(100% - 20px)!important;padding:0 13px!important;height:64px!important;top:8px!important;border-radius:20px!important}
+ .nav{grid-template-columns:auto 1fr auto!important;gap:8px!important}
+ .nav-links{gap:clamp(7px,1.7vw,15px)!important}
+ .nav-links a{font-size:10px!important}
+ .download-small{padding:9px 12px!important;font-size:9px!important}
+}
+@media(max-width:620px){
+ header,header.nav-bottom,header.nav-top-return{height:auto!important;min-height:60px!important;padding:9px 12px!important}
+ .nav{display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:7px!important}
+ .brand{font-size:18px!important}
+ .nav-links{order:3!important;width:100%!important;justify-content:space-between!important;gap:5px!important;padding:5px 1px 2px!important}
+ .nav-links a{font-size:9px!important}
+ .nav-left{margin-inline-start:auto!important}
+ .download-small{padding:8px 10px!important}
+}
+html{scroll-padding-top:105px!important}
+body.lang-en{font-family:Inter,Arial,sans-serif!important}
+body.lang-en .nav-links a,body.lang-en button,body.lang-en .section-heading,body.lang-en .card,body.lang-en .faq{letter-spacing:.1px}
+body.lang-en .hero-copy{text-align:left}
+body.lang-en .hero h1{text-align:left}
+body.lang-en .hero-info{justify-content:flex-start}
+body.lang-en .faq-question{text-align:left}
+body.lang-en .requirement{direction:ltr}
+body.lang-en .footer-inner{direction:ltr}
+body.lang-en .showcase-caption{text-align:left}
+body.lang-en .hero-description,body.lang-en .section-heading p,body.lang-en .card p,body.lang-en .support-panel p{text-align:inherit}
+body.lang-en .nav-links a:after{right:auto;left:0}
+.showcase-card{
+  border-radius:20px!important;overflow:hidden!important;
+  box-shadow:0 12px 35px rgba(0,0,0,.2);
+  transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .45s!important;
+  will-change:transform;
+}
+.showcase-item{perspective:1000px}
+.showcase-item:hover .showcase-card{transform:translateY(-7px) rotateX(1.2deg) rotateY(-1deg)!important}
+.showcase-card img{
+  opacity:0;transform:scale(1.035);
+  animation:galleryImageIn .85s cubic-bezier(.2,.8,.2,1) forwards;
+  will-change:transform,opacity;
+}
+.showcase-card img.is-loaded{opacity:1;transform:scale(1)}
+@keyframes galleryImageIn{to{opacity:1;transform:scale(1)}}
+.showcase-card:after{transition:opacity .4s}
+.showcase-overlay{backdrop-filter:blur(2px)}
+.showcase-caption h3{transition:color .3s,transform .3s}
+.showcase-item:hover .showcase-caption h3{color:var(--cyan);transform:translateX(-3px)}
+@media(prefers-reduced-motion:reduce){
+ .showcase-card,.showcase-card img,.showcase-caption h3{animation:none!important;transition:none!important;transform:none!important}
+}
+</style>
+<script id="astrex-language-and-gallery-fix">
+(()=>{
+ const langButton=document.getElementById('languageBtn');
+ if(!langButton)return;
+ let activeLang='fa';
+ const phrases={
+ 'خانه':'Home','قابلیت‌ها':'Features','سیستم موردنیاز':'System Requirements','درباره ASTREX':'About ASTREX','سوالات متداول':'FAQ','دانلود کلاینت':'Download Client',
+ 'دریافت ASTREX CLIENT':'GET ASTREX CLIENT','برای دریافت آخرین نسخه کلاینت، وارد کانال رسمی ما شو و پیام سنجاق‌شده را بررسی کن.':'To get the latest client version, visit our official channel and check the pinned post.',
+ 'ورود به کانال روبیکا':'Open Rubika Channel','ورود به کانال بله':'Open Bale Channel','بستن پنجره':'Close Window','دریافت ASTREX':'Get ASTREX','مشاهده قابلیت‌ها ↓':'Explore Features ↓',
+ 'پشتیبانی نسخه‌ها':'Supported Versions','لودرهای قابل پشتیبانی':'Supported Loaders','تمرکز بر عملکرد روان':'Smooth Performance Focus','قابلیت‌های':'Features','درباره':'About',
+ 'مجموعه‌ای از امکانات کاربردی برای ساخت تجربه‌ای':'A collection of useful tools designed to create a','بهتر، منظم‌تر و جذاب‌تر در دنیای ماینکرفت.':'better, more organized, and more enjoyable Minecraft experience.',
+ 'مدیریت نسخه‌ها':'Version Management','نسخه‌های مختلف ماینکرفت را در محیطی منظم مدیریت کن.':'Manage different Minecraft versions in one organized place.',
+ 'انتخاب نسخه موردنظر و دسترسی ساده‌تر به تنظیمات':'Choose your preferred version and access settings more easily',
+ 'باعث می‌شود کنترل بیشتری روی تجربه بازی داشته باشی.':'for greater control over your gameplay experience.',
+ 'پشتیبانی از لودرها':'Loader Support','پشتیبانی از Vanilla، Fabric، Forge و NeoForge':'Support for Vanilla, Fabric, Forge, and NeoForge',
+ 'برای انتخاب محیط مناسب اجرای بازی و استفاده از':'to choose the right game environment and use',
+ 'امکانات و مودهای سازگار با هر لودر.':'features and mods compatible with each loader.',
+ 'تجربه روان‌تر':'Smoother Experience','تمرکز بر عملکرد مناسب و استفاده بهینه از منابع':'Focused on solid performance and efficient use of system resources',
+ 'سیستم برای تجربه‌ای روان‌تر. عملکرد نهایی به':'for a smoother experience. Actual performance depends on',
+ 'سخت‌افزار، نسخه بازی و تنظیمات بستگی دارد.':'your hardware, game version, and settings.',
+ 'محیط کاربری مدرن':'Modern User Interface','طراحی مدرن و منظم با دسترسی راحت به بخش‌های مختلف.':'A modern, organized design with easy access to different sections.',
+ 'محیطی که تلاش می‌کند مدیریت امکانات کلاینت':'An interface designed to make managing client features',
+ 'را ساده و لذت‌بخش کند.':'simple and enjoyable.',
+ 'مدیریت مودها':'Mod Management','دسترسی به منابع مود از سایت‌های شناخته‌شده':'Access mod sources from well-known websites',
+ 'و انتخاب فایل‌های سازگار با نسخه و لودر موردنظر.':'and choose files compatible with your selected version and loader.',
+ 'سازگاری هر مود باید جداگانه بررسی شود.':'Each mod’s compatibility should be checked individually.',
+ 'دسترسی آسان':'Easy Access','طراحی بخش‌های مختلف با هدف کاهش پیچیدگی':'Sections are designed to reduce complexity',
+ 'و دسترسی سریع‌تر به گزینه‌های مهم،':'and provide quicker access to important options,',
+ 'بدون شلوغ‌کردن محیط کاربری.':'without cluttering the interface.',
+ 'فراتر از یک لانچر ساده؛ تمرکز بر تجربه‌ای مدرن':'More than a simple launcher: focused on a modern experience',
+ 'برای بازیکنانی که به جزئیات اهمیت می‌دهند.':'for players who care about the details.',
+ 'اولین نیستیم، اما بهترین هستیم!':"We're not the first, but we're the best!",
+ 'نگاه متفاوت':'A Different Perspective','ASTREX با هدف ارائه تجربه‌ای متفاوت در مدیریت':'ASTREX is designed to offer a different approach to managing',
+ 'ماینکرفت طراحی شده است. تمرکز روی ظاهر مدرن،':'Minecraft. Its focus is on a modern look,',
+ 'دسترسی ساده و امکانات کاربردی قرار دارد.':'easy access, and practical features.',
+ 'انعطاف‌پذیری':'Flexibility','پشتیبانی از محیط‌های مختلف اجرای بازی،':'Support for different game environments',
+ 'امکان انتخاب روش مناسب را فراهم می‌کند.':'lets you choose the approach that suits you.',
+ 'بازیکن می‌تواند متناسب با نیاز خود تصمیم بگیرد.':'Players can choose according to their needs.',
+ 'توجه به جزئیات':'Attention to Detail','از طراحی رابط کاربری تا انیمیشن‌ها و':'From the interface design to animations and',
+ 'بخش‌های مختلف، هدف ایجاد محیطی منسجم،':'every section is designed to create a consistent,',
+ 'جذاب و قابل استفاده است.':'engaging, and practical experience.',
+ 'سیستم‌های':'Game','اجرای بازی':'Loaders','ASTREX از محیط‌های مختلف اجرای ماینکرفت':'ASTREX supports different Minecraft environments',
+ 'پشتیبانی می‌کند. نشانگر را روی هر کارت ببر':'Move your pointer over a card',
+ 'تا توضیحات آن نمایش داده شود.':'to view its description.',
+ 'محیط اصلی و استاندارد ماینکرفت،':'The original Minecraft environment,',
+ 'بدون نیاز به لودرهای مود.':'without a mod loader.',
+ 'محیطی سبک و مناسب برای بسیاری':'A lightweight environment suitable for many',
+ 'از مودهای سازگار با Fabric.':'mods compatible with Fabric.',
+ 'یکی از محیط‌های شناخته‌شده':'A well-known environment',
+ 'برای اجرای مودهای ماینکرفت.':'for running Minecraft mods.',
+ 'محیطی برای اجرای مودهای سازگار':'An environment for running mods compatible',
+ 'با اکوسیستم NeoForge.':'with the NeoForge ecosystem.',
+ 'مشاهده توضیحات':'View Details','برای بازگشت کلیک کن':'Click to return',
+ 'نکته:':'Note:','سازگاری مودها به نسخه ماینکرفت و لودر انتخاب‌شده':'Mod compatibility depends on the Minecraft version and selected loader',
+ 'بستگی دارد. پیش از نصب، نسخه موردنیاز هر مود را بررسی کن.':'. Check each mod’s required version before installing.',
+ 'منابع دریافت':'Download Sources','مود رو توی لانچر':'Download mods in the launcher','مود':'Mods',
+ 'برای پیدا کردن مودهای ماینکرفت می‌توانی':'You can use the following sources',
+ 'از منابع زیر استفاده کنی.':'to find Minecraft mods.',
+ 'یکی از منابع شناخته‌شده برای جست‌وجو و':'A well-known source for finding and downloading',
+ 'دریافت مودها، ریسورس‌پک‌ها و محتوای':'mods, resource packs, and other content',
+ 'مرتبط با ماینکرفت.':'related to Minecraft.',
+ 'ورود به Modrinth ↗':'Visit Modrinth ↗','بستری شناخته‌شده برای جست‌وجوی مودها،':'A popular platform for discovering mods,',
+ 'مودپک‌ها و محتوای متنوع ماینکرفت.':'modpacks, and other Minecraft content.',
+ 'ورود به CurseForge ↗':'Visit CurseForge ↗','انتخاب نسخه مناسب':'Choose the Right Version',
+ 'هنگام دریافت مود، نسخه ماینکرفت و نوع':'When downloading a mod, check its Minecraft version',
+ 'لودر موردنیاز آن را بررسی کن تا با':'and required loader to make sure it is compatible',
+ 'محیط بازی سازگار باشد.':'with your game environment.',
+ 'سیستم':'System','موردنیاز':'Requirements','برای تجربه بهتر، مشخصات سیستم و نسخه':'For the best experience, compare your system specifications',
+ 'ماینکرفت موردنظرت را با نیازهای بازی مقایسه کن.':'and preferred Minecraft version with the game requirements.',
+ 'سیستم‌عامل':'Operating System','معماری سیستم':'System Architecture','حافظه RAM':'RAM','پردازنده':'Processor',
+ 'کارت گرافیک':'Graphics Card','فضای ذخیره‌سازی':'Storage Space','حداقل 4GB پیشنهادی':'4 GB minimum (suggested)',
+ 'متناسب با نسخه بازی':'Depends on the game version','پشتیبانی از OpenGL مناسب':'Suitable OpenGL support',
+ 'متناسب با نسخه و مودها':'Depends on version and mods',
+ 'این مشخصات صرفاً راهنمای عمومی هستند.':'These specifications are general guidelines only.',
+ 'نیاز واقعی به نسخه ماینکرفت، مودها،':'Actual requirements depend on the Minecraft version, mods,',
+ 'تنظیمات گرافیکی و سیستم شما بستگی دارد.':'graphics settings, and your computer.',
+ 'گالری':'Gallery','نگاهی به محیط و بخش‌های مختلف کلاینت.':'A look at the client interface and its different sections.',
+ 'محیط اصلی ASTREX':'ASTREX Main Interface','مدیریت حساب کاربری':'Account Management',
+ 'نمایی از صفحه اصلی کلاینت با طراحی مدرن و دسترسی به بخش‌های مختلف.':'A look at the client home screen, with a modern design and access to different sections.',
+ 'نمایی از محیط حساب کاربری و بخش‌های مرتبط با مدیریت اطلاعات.':'A look at the account area and related information-management tools.',
+ 'نمایی از بخش مودها برای مدیریت محتوای سازگار با نسخه و لودر انتخاب‌شده.':'A look at the mods section for managing content compatible with the selected version and loader.',
+ 'انتخاب سریع نسخه':'Quick Version Selection','دسترسی ساده‌تر به نسخه‌های مختلف برای انتخاب محیط موردنظر بازی.':'Easier access to different versions so you can choose your preferred game environment.',
+ 'نمایی از بخش نسخه‌ها و گزینه‌های مرتبط با مدیریت نسخه‌های بازی.':'A look at the versions section and its game-version management options.',
+ 'سوالات':'Frequently Asked','متداول':'Questions','پاسخ پرسش‌های رایج درباره ASTREX CLIENT.':'Answers to common questions about ASTREX CLIENT.',
+ 'ASTREX از چه نسخه‌هایی پشتیبانی می‌کند؟':'Which Minecraft versions does ASTREX support?',
+ 'وب‌سایت ASTREX پشتیبانی لانچر از نسخه 1.0':'The ASTREX website states that the launcher supports Minecraft version 1.0',
+ 'ماینکرفت به بالا را معرفی می‌کند.':'and later versions.',
+ 'دسترسی به هر نسخه به امکانات و نسخه منتشرشده لانچر بستگی دارد.':'Availability of each version depends on the launcher’s released features and version.',
+ 'چه لودرهایی پشتیبانی می‌شوند؟':'Which loaders are supported?',
+ 'Vanilla، Fabric، Forge و NeoForge':'Vanilla, Fabric, Forge, and NeoForge',
+ 'از محیط‌های مورد پشتیبانی ASTREX هستند.':'are supported by ASTREX.',
+ 'سازگاری هر نسخه و مود باید بررسی شود.':'Compatibility of each version and mod should be checked.',
+ 'مودها را از کجا دریافت کنم؟':'Where can I get mods?',
+ 'می‌توانی از منابعی مانند Modrinth و CurseForge':'You can use sources such as Modrinth and CurseForge',
+ 'برای جست‌وجو و دریافت مودها استفاده کنی.':'to find and download mods.',
+ 'حتماً نسخه و لودر سازگار را بررسی کن.':'Make sure to check the compatible version and loader.',
+ 'دانلود کلاینت از کجا انجام می‌شود؟':'Where can I download the client?',
+ 'برای دریافت کلاینت وارد کانال رسمی ASTREX':'To get the client, visit an official ASTREX channel',
+ 'در روبیکا یا بله شو و پیام سنجاق‌شده را بررسی کن.':'on Rubika or Bale and check the pinned post.',
+ 'آیا ASTREX باعث افزایش FPS می‌شود؟':'Does ASTREX increase FPS?',
+ 'ASTREX روی تجربه روان‌تر و مدیریت مناسب':'ASTREX focuses on a smoother experience and convenient feature management;',
+ 'امکانات تمرکز دارد؛ اما مقدار FPS به سخت‌افزار،':'however, FPS depends on your hardware,',
+ 'تنظیمات گرافیکی، نسخه بازی و مودهای نصب‌شده بستگی دارد.':'graphics settings, game version, and installed mods.',
+ 'آیا می‌توانم از مودهای مختلف استفاده کنم؟':'Can I use different mods?',
+ 'بله، به شرطی که مود موردنظر با نسخه ماینکرفت':'Yes, as long as the mod is compatible with your Minecraft version',
+ 'و لودر انتخاب‌شده سازگار باشد.':'and selected loader.',
+ 'آماده ورود به دنیای':'Ready to enter the world of','هستی؟':'?',
+ 'برای دریافت کلاینت و اطلاع از نحوه دسترسی،':'To get the client and learn how to access it,',
+ 'به کانال‌های رسمی ASTREX مراجعه کن.':'visit the official ASTREX channels.',
+ 'کانال روبیکا ↗':'Rubika Channel ↗','کانال بله ↗':'Bale Channel ↗','پشتیبانی':'Support',
+ 'بستن':'Close','نمایش انیمیشن ASTREX':'Play ASTREX Animation',
+ 'سوالات متداول و':'Frequently Asked Questions &','قابلیت‌های ASTREX':'ASTREX Features','About ASTREX':'About ASTREX'
+ };
+ const sorted=Object.entries(phrases).sort((a,b)=>b[0].length-a[0].length);
+ const reverse=Object.entries(phrases).sort((a,b)=>b[1].length-a[1].length);
+ function convert(value,to){
+   let out=value;
+   const list=to==='en'?sorted:reverse;
+   for(const [from,into] of list) out=out.split(from).join(into);
+   return out;
+ }
+ const attributeNames=['alt','title','aria-label','placeholder','data-title'];
+ function translateAttributes(root,to){
+   root.querySelectorAll('*').forEach(el=>{
+     attributeNames.forEach(attr=>{
+       if(!el.hasAttribute(attr))return;
+       const original=el.getAttribute('data-fa-'+attr)??el.getAttribute(attr);
+       if(!el.hasAttribute('data-fa-'+attr))el.setAttribute('data-fa-'+attr,original);
+       el.setAttribute(attr,to==='en'?convert(original,'en'):original);
+     });
+   });
+ }
+ function translateTree(root,to){
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   const nodes=[];
+   while(walker.nextNode()){
+     const node=walker.currentNode;
+     if(node.parentElement?.closest('script,style,noscript,.x-outline'))continue;
+     nodes.push(node);
+   }
+   nodes.forEach(node=>{
+     const text=node.nodeValue;
+     if(!text.trim())return;
+     node.nodeValue=to==='en'?convert(text,'en'):convert(text,'fa');
+   });
+   translateAttributes(root,to);
+ }
+ function setLanguage(to){
+   activeLang=to;
+   document.documentElement.lang=to;
+   document.documentElement.dir=to==='fa'?'rtl':'ltr';
+   document.body.classList.toggle('lang-en',to==='en');
+   document.body.style.direction=to==='fa'?'rtl':'ltr';
+   translateTree(document.body,to);
+   langButton.textContent=to==='fa'?'EN':'FA';
+   langButton.setAttribute('aria-label',to==='fa'?'Switch to English':'تغییر زبان به فارسی');
+ }
+ langButton.addEventListener('click',()=>{
+   setLanguage(activeLang==='fa'?'en':'fa');
+ });
+ // Translate content created or updated later by loader cards and other scripts.
+ const observer=new MutationObserver(records=>{
+   if(activeLang!=='en')return;
+   records.forEach(record=>{
+     record.addedNodes.forEach(node=>{
+       if(node.nodeType===Node.TEXT_NODE){
+         if(node.parentElement?.closest('script,style,noscript,.x-outline'))return;
+         node.nodeValue=convert(node.nodeValue,'en');
+       }else if(node.nodeType===Node.ELEMENT_NODE){
+         translateTree(node,'en');
+       }
+     });
+     if(record.type==='characterData'&&record.target.parentElement?.closest('.loader-card')){
+       record.target.nodeValue=convert(record.target.nodeValue,'en');
+     }
+   });
+ });
+ observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+ // Ensure dynamically generated loader descriptions have both language states.
+ document.querySelectorAll('.loader-card').forEach(card=>{
+   const name=card.querySelector('h3')?.textContent.trim();
+   const details={
+    Vanilla:['نسخه اصلی و بدون مود ماینکرفت. مناسب برای تجربه استاندارد بازی و اجرای بدون لودرهای مود.','The original Minecraft experience, without mods or mod loaders.'],
+    Fabric:['لودری سبک و سریع برای اجرای مودهای سازگار با Fabric؛ انتخابی مناسب برای بسیاری از مودهای بهینه‌سازی.','A lightweight, fast loader for Fabric-compatible mods, including many performance mods.'],
+    Forge:['لودری شناخته‌شده برای اجرای مجموعه بزرگی از مودهای ماینکرفت که مخصوص Forge ساخته شده‌اند.','A well-known loader for a wide range of Minecraft mods built specifically for Forge.'],
+    NeoForge:['لودری جدیدتر در اکوسیستم Forge برای اجرای مودهای سازگار با NeoForge.','A newer loader in the Forge ecosystem for mods compatible with NeoForge.']
+   };
+   if(!details[name])return;
+   const p=card.querySelector('p');
+   const original=p?.textContent.trim();
+   if(p)p.dataset.faText=original;
+   card.dataset.enDetails=details[name][1];
+   card.dataset.faDetails=details[name][0];
+ });
+ // Image URLs are absolute so they work regardless of the published site subfolder.
+ const imageBase='https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/';
+ document.querySelectorAll('.showcase-card').forEach(card=>{
+   const file=(card.dataset.image||'').split('/').pop();
+   if(!file)return;
+   const url=imageBase+encodeURIComponent(file);
+   card.dataset.image=url;
+   const img=card.querySelector('img');
+   if(!img)return;
+   img.loading='lazy';img.decoding='async';
+   img.src=url;
+   const reveal=()=>img.classList.add('is-loaded');
+   if(img.complete&&img.naturalWidth>0)reveal();
+   img.addEventListener('load',reveal,{once:true});
+   img.addEventListener('error',()=>{
+     const fallback='https://github.com/astrexclient/astrex-client/raw/refs/heads/main/images/'+encodeURIComponent(file);
+     if(img.src!==fallback)img.src=fallback;
+   });
+ });
+ // Keep the gallery lightbox synchronized with the fixed image URLs.
+ document.querySelectorAll('.showcase-card').forEach(card=>{
+   const img=card.querySelector('img');
+   if(img)card.dataset.image=img.currentSrc||img.src||card.dataset.image;
+ });
+ window.ASTREX_SET_LANGUAGE=setLanguage;
+ // If the visitor prefers English, the site still starts in Persian as before.
+ setLanguage('fa');
+})();
+</script>
+
 </body>
 </html>
