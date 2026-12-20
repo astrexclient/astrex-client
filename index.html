@@ -676,9 +676,9 @@ header.nav-bottom .brand{font-size:18px}
 
       <article class="showcase-item reveal">
         <button class="showcase-card" type="button"
-                data-image="images/home.jpeg"
+                data-image="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/home.jpeg"
                 data-title="محیط اصلی ASTREX">
-          <img src="images/home.jpeg" alt="محیط اصلی ASTREX" loading="lazy">
+          <img src="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/home.jpeg" alt="محیط اصلی ASTREX" loading="lazy" data-fallback-src="https://cdn.jsdelivr.net/gh/astrexclient/astrex-client@main/images/home.jpeg">
           <span class="showcase-overlay">
             <b>ASTREX INTERFACE</b>
             <i>VIEW IMAGE ↗</i>
@@ -692,9 +692,9 @@ header.nav-bottom .brand{font-size:18px}
 
       <article class="showcase-item reveal">
         <button class="showcase-card" type="button"
-                data-image="images/account.jpeg"
+                data-image="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/account.jpeg"
                 data-title="مدیریت حساب کاربری">
-          <img src="images/account.jpeg" alt="مدیریت حساب کاربری" loading="lazy">
+          <img src="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/account.jpeg" alt="مدیریت حساب کاربری" loading="lazy" data-fallback-src="https://cdn.jsdelivr.net/gh/astrexclient/astrex-client@main/images/account.jpeg">
           <span class="showcase-overlay">
             <b>ACCOUNT CENTER</b>
             <i>VIEW IMAGE ↗</i>
@@ -707,9 +707,9 @@ header.nav-bottom .brand{font-size:18px}
       </article>
             <article class="showcase-item reveal">
         <button class="showcase-card" type="button"
-                data-image="images/mods.jpeg"
+                data-image="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/mods.jpeg"
                 data-title="مدیریت مودها">
-          <img src="images/mods.jpeg" alt="مدیریت مودها" loading="lazy">
+          <img src="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/mods.jpeg" alt="مدیریت مودها" loading="lazy" data-fallback-src="https://cdn.jsdelivr.net/gh/astrexclient/astrex-client@main/images/mods.jpeg">
           <span class="showcase-overlay">
             <b>MOD MANAGEMENT</b>
             <i>VIEW IMAGE ↗</i>
@@ -723,9 +723,9 @@ header.nav-bottom .brand{font-size:18px}
 
       <article class="showcase-item reveal">
         <button class="showcase-card" type="button"
-                data-image="images/quick-version.jpeg"
+                data-image="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/quick-version.jpeg"
                 data-title="انتخاب سریع نسخه">
-          <img src="images/quick-version.jpeg" alt="انتخاب سریع نسخه" loading="lazy">
+          <img src="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/quick-version.jpeg" alt="انتخاب سریع نسخه" loading="lazy" data-fallback-src="https://cdn.jsdelivr.net/gh/astrexclient/astrex-client@main/images/quick-version.jpeg">
           <span class="showcase-overlay">
             <b>QUICK VERSION</b>
             <i>VIEW IMAGE ↗</i>
@@ -739,9 +739,9 @@ header.nav-bottom .brand{font-size:18px}
 
       <article class="showcase-item reveal">
         <button class="showcase-card" type="button"
-                data-image="images/version.jpeg"
+                data-image="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/version.jpeg"
                 data-title="مدیریت نسخه‌ها">
-          <img src="images/version.jpeg" alt="مدیریت نسخه‌ها" loading="lazy">
+          <img src="https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/version.jpeg" alt="مدیریت نسخه‌ها" loading="lazy" data-fallback-src="https://cdn.jsdelivr.net/gh/astrexclient/astrex-client@main/images/version.jpeg">
           <span class="showcase-overlay">
             <b>VERSION CENTER</b>
             <i>VIEW IMAGE ↗</i>
@@ -1505,6 +1505,13 @@ function renderGallery(){
     const img=document.createElement("img");
     img.src=card.dataset.image;
     img.alt=card.dataset.title||"ASTREX";
+    if(card.dataset.fallbackSrc){
+      img.addEventListener("error",()=>{
+        if(img.dataset.fallbackTried)return;
+        img.dataset.fallbackTried="1";
+        img.src=card.dataset.fallbackSrc;
+      });
+    }
 
     slide.appendChild(img);
     stage.appendChild(slide);
@@ -1889,6 +1896,12 @@ html{scroll-padding-top:105px}
     "۳ گیگ":"3 GB",
     "۱۵ گیگ یا بیشتر":"15 GB or more",
     "اینترنت":"Internet",
+    "ASTREX از چه نسخه‌هایی پشتیبانی می‌کند؟":"Which Minecraft versions does ASTREX support?",
+    "چه لودرهایی پشتیبانی می‌شوند؟":"Which loaders are supported?",
+    "مودها را از کجا دریافت کنم؟":"Where can I get mods?",
+    "دانلود کلاینت از کجا انجام می‌شود؟":"Where can I download the client?",
+    "آیا ASTREX باعث افزایش FPS می‌شود؟":"Does ASTREX increase FPS?",
+    "آیا می‌توانم از مودهای مختلف استفاده کنم؟":"Can I use different mods?",
     "برای اولین دانلودها لازم است":"Required for initial downloads"
   };
 
@@ -1965,9 +1978,16 @@ html{scroll-padding-top:105px}
     document.body.style.direction=currentLanguage==="en"?"ltr":"rtl";
     visit(document.body);
     languageButton.textContent=currentLanguage==="fa"?"EN":"FA";
-    languageButton.setAttribute("aria-label",currentLanguage==="fa"?"Switch to English":"تغییر زبان به انگلیسی");
+    languageButton.setAttribute("aria-label",currentLanguage==="fa"?"Switch to English":"Switch to Persian");
   }
 
+  document.querySelectorAll(".showcase-card img[data-fallback-src]").forEach(img=>{
+    img.addEventListener("error",()=>{
+      if(img.dataset.fallbackTried)return;
+      img.dataset.fallbackTried="1";
+      img.src=img.dataset.fallbackSrc;
+    });
+  });
   const oldLanguageButton=document.getElementById("languageBtn");
   if(!oldLanguageButton)return;
   const languageButton=oldLanguageButton.cloneNode(true);
