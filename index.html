@@ -1615,10 +1615,7 @@ function translatePage(){
   languageBtn.textContent=currentLanguage==="fa"?"EN":"FA";
 }
 
-languageBtn.addEventListener("click",()=>{
-  currentLanguage=currentLanguage==="fa"?"en":"fa";
-  translatePage();
-});
+// Language switching is handled by the complete translator added below.
 </script>
 
 <style id="astrex-polish">
@@ -1698,6 +1695,12 @@ body.lang-en .nav-links a:after{right:auto;left:0}
  let activeLang='fa';
  const phrases={
  'خانه':'Home','قابلیت‌ها':'Features','سیستم موردنیاز':'System Requirements','درباره ASTREX':'About ASTREX','سوالات متداول':'FAQ','دانلود کلاینت':'Download Client',
+ 'تجربه‌ای متفاوت از ماینکرفت با ASTREX CLIENT.':'A different Minecraft experience with ASTREX CLIENT.',
+ 'یک کلاینت مدرن با طراحی حرفه‌ای، امکانات کاربردی،':'A modern client with a professional design and useful features,',
+ 'محیطی روان و تمرکز بر تجربه بهتر بازی.':'a smooth interface, and a focus on a better gameplay experience.',
+ 'از مدیریت نسخه‌ها تا استفاده از لودرهای مختلف،':'From version management to using different loaders,',
+ 'همه‌چیز برای تجربه‌ای ساده‌تر و جذاب‌تر طراحی شده است.':'everything is designed to make your experience simpler and more enjoyable.',
+ '4 LOADERS':'4 LOADERS','FPS':'FPS',
  'دریافت ASTREX CLIENT':'GET ASTREX CLIENT','برای دریافت آخرین نسخه کلاینت، وارد کانال رسمی ما شو و پیام سنجاق‌شده را بررسی کن.':'To get the latest client version, visit our official channel and check the pinned post.',
  'ورود به کانال روبیکا':'Open Rubika Channel','ورود به کانال بله':'Open Bale Channel','بستن پنجره':'Close Window','دریافت ASTREX':'Get ASTREX','مشاهده قابلیت‌ها ↓':'Explore Features ↓',
  'پشتیبانی نسخه‌ها':'Supported Versions','لودرهای قابل پشتیبانی':'Supported Loaders','تمرکز بر عملکرد روان':'Smooth Performance Focus','قابلیت‌های':'Features','درباره':'About',
@@ -1884,6 +1887,20 @@ body.lang-en .nav-links a:after{right:auto;left:0}
    if(p)p.dataset.faText=original;
    card.dataset.enDetails=details[name][1];
    card.dataset.faDetails=details[name][0];
+   card.addEventListener('mouseenter',()=>{
+     if(activeLang==='en'&&p) p.textContent=card.dataset.enDetails;
+   });
+   card.addEventListener('mouseleave',()=>{
+     if(activeLang==='en'&&p) p.textContent=convert(card.dataset.faText||'', 'en');
+   });
+   card.addEventListener('click',()=>{
+     if(activeLang!=='en'||!p)return;
+     setTimeout(()=>{
+       p.textContent=card.classList.contains('active')
+         ?card.dataset.enDetails
+         :convert(card.dataset.faText||'', 'en');
+     },0);
+   });
  });
  // Image URLs are absolute so they work regardless of the published site subfolder.
  const imageBase='https://raw.githubusercontent.com/astrexclient/astrex-client/main/images/';
