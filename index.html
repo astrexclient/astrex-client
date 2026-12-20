@@ -1823,7 +1823,6 @@ html{scroll-padding-top:105px}
   lightbox.setAttribute("aria-hidden","true");
   lightbox.innerHTML=`
     <button class="astrex-lightbox-close" type="button" aria-label="بستن گالری">×</button>
-    <button class="astrex-lightbox-zoom" type="button" aria-label="بزرگنمایی تصویر" aria-pressed="false">＋ بزرگنمایی</button>
     <button class="astrex-lightbox-arrow astrex-lightbox-prev" type="button" aria-label="تصویر قبلی">‹</button>
     <figure class="astrex-lightbox-figure">
       <img class="astrex-lightbox-image" alt="">
@@ -1846,12 +1845,10 @@ html{scroll-padding-top:105px}
     .showcase-caption{position:relative;margin:0 10px;padding:18px 17px 17px;border:1px solid rgba(53,229,239,.13);border-top:0;border-radius:0 0 15px 15px;background:linear-gradient(135deg,rgba(11,26,42,.78),rgba(6,16,29,.45));box-shadow:0 12px 30px rgba(0,0,0,.13)}
     .showcase-caption h3{display:flex;align-items:center;gap:9px}
     .showcase-caption h3:before{content:"";width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#35e5ef;box-shadow:0 0 12px #35e5ef}
-    .astrex-lightbox-image{cursor:zoom-in;transform:translate(0,0) scale(1);transform-origin:center center;transition:transform .32s cubic-bezier(.2,.8,.2,1),filter .3s;will-change:transform;touch-action:pan-y;max-width:100%;max-height:calc(100% - 92px)}
+    .astrex-lightbox-image{cursor:zoom-in;transform:scale(var(--zoom,1)) translate3d(var(--pan-x,0px),var(--pan-y,0px),0);transition:transform .32s cubic-bezier(.2,.8,.2,1),filter .3s;will-change:transform}
     .astrex-lightbox.zoomed .astrex-lightbox-image{cursor:zoom-out;transition:transform .12s ease-out}
-    .astrex-lightbox-figure{overflow:visible}
-    .astrex-lightbox.zoomed .astrex-lightbox-image{transform:translate(var(--pan-x,0px),var(--pan-y,0px)) scale(2.4)}
     .astrex-lightbox.open .astrex-lightbox-image{animation:astrexImageReveal .65s cubic-bezier(.16,1,.3,1) both}
-    @keyframes astrexImageReveal{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+    @keyframes astrexImageReveal{from{opacity:0;transform:scale(.82) rotateX(8deg);filter:blur(12px)}to{opacity:1;transform:scale(var(--zoom,1));filter:blur(0)}}
     @media(max-width:700px){.showcase-item:nth-child(even){transform:none}.showcase-caption{margin:0 5px;padding:14px 12px}}
     @media(prefers-reduced-motion:reduce){.showcase-card,.showcase-card img,.astrex-lightbox-image{transition:none!important;animation:none!important}}
 
@@ -1862,12 +1859,10 @@ html{scroll-padding-top:105px}
     .astrex-lightbox-caption strong{display:block;color:#35e5ef;font-size:15px;margin-bottom:3px}
     .astrex-lightbox-close,.astrex-lightbox-arrow{position:absolute;z-index:2;display:grid;place-items:center;border:1px solid rgba(53,229,239,.4);background:rgba(8,27,43,.94);color:#35e5ef;cursor:pointer;transition:background .2s,transform .2s}
     .astrex-lightbox-close{top:22px;left:22px;width:44px;height:44px;border-radius:50%;font-size:27px}
-    .astrex-lightbox-zoom{position:absolute;z-index:3;top:22px;right:22px;padding:11px 17px;border:1px solid rgba(53,229,239,.42);border-radius:24px;background:rgba(8,27,43,.94);color:#35e5ef;font:700 11px Estedad,sans-serif;cursor:pointer;transition:background .2s,box-shadow .2s}
-    .astrex-lightbox-zoom:hover,.astrex-lightbox-zoom[aria-pressed="true"]{background:#12344a;box-shadow:0 0 22px rgba(53,229,239,.2)}
     .astrex-lightbox-arrow{top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;font-size:30px}
     .astrex-lightbox-prev{right:20px}.astrex-lightbox-next{left:20px}
     .astrex-lightbox-close:hover,.astrex-lightbox-arrow:hover{background:#12344a}
-    @media(max-width:700px){.astrex-lightbox{padding:68px 48px 80px}.astrex-lightbox-image{max-height:calc(100% - 110px)}.astrex-lightbox-caption{font-size:11px}.astrex-lightbox-close{top:12px;left:12px}.astrex-lightbox-zoom{top:12px;right:12px;padding:9px 13px;font-size:10px}.astrex-lightbox-arrow{width:36px;height:36px}.astrex-lightbox-prev{right:6px}.astrex-lightbox-next{left:6px}}
+    @media(max-width:700px){.astrex-lightbox{padding:68px 48px 80px}.astrex-lightbox-image{max-height:calc(100% - 110px)}.astrex-lightbox-caption{font-size:11px}.astrex-lightbox-close{top:12px;left:12px}.astrex-lightbox-arrow{width:36px;height:36px}.astrex-lightbox-prev{right:6px}.astrex-lightbox-next{left:6px}}
   `;
   document.head.appendChild(lightboxStyle);
   document.body.appendChild(lightbox);
@@ -1875,7 +1870,6 @@ html{scroll-padding-top:105px}
   const largeImage=lightbox.querySelector(".astrex-lightbox-image");
   const caption=lightbox.querySelector(".astrex-lightbox-caption");
   const closeButton=lightbox.querySelector(".astrex-lightbox-close");
-  const zoomButton=lightbox.querySelector(".astrex-lightbox-zoom");
   const prevButton=lightbox.querySelector(".astrex-lightbox-prev");
   const nextButton=lightbox.querySelector(".astrex-lightbox-next");
   let activeImageIndex=0;
@@ -1890,13 +1884,6 @@ html{scroll-padding-top:105px}
     const description=item.card.closest(".showcase-item")?.querySelector(".showcase-caption p")?.textContent.trim()||"";
     largeImage.src=item.image.currentSrc||item.image.src;
     largeImage.alt=item.image.alt||title;
-    lightbox.classList.remove("zoomed");
-    largeImage.style.setProperty("--pan-x","0px");
-    largeImage.style.setProperty("--pan-y","0px");
-    largeImage.style.setProperty("transform","translate(0,0) scale(1)","important");
-    zoomButton.textContent="＋ بزرگنمایی";
-    zoomButton.setAttribute("aria-label","بزرگنمایی تصویر");
-    zoomButton.setAttribute("aria-pressed","false");
     caption.innerHTML="";
     const heading=document.createElement("strong");
     heading.textContent=title;
@@ -1914,6 +1901,10 @@ html{scroll-padding-top:105px}
     if(!largeImage.getAttribute("src"))return;
     previousBodyOverflow=document.body.style.overflow;
     document.body.style.overflow="hidden";
+    lightbox.classList.remove("zoomed");
+    largeImage.style.setProperty("--zoom","1");
+    largeImage.style.setProperty("--pan-x","0px");
+    largeImage.style.setProperty("--pan-y","0px");
     lightbox.classList.add("open");
     lightbox.setAttribute("aria-hidden","false");
     closeButton.focus();
@@ -1954,26 +1945,18 @@ html{scroll-padding-top:105px}
   // Click or double-click to zoom; move the pointer to inspect the enlarged image.
   function toggleImageZoom(){
     const zoomed=lightbox.classList.toggle("zoomed");
-    largeImage.style.setProperty("--pan-x","0px");
-    largeImage.style.setProperty("--pan-y","0px");
-    largeImage.style.setProperty("transform",zoomed?"translate(0,0) scale(2.4)":"translate(0,0) scale(1)","important");
-    zoomButton.textContent=zoomed?"− بازگشت به اندازه عادی":"＋ بزرگنمایی";
-    zoomButton.setAttribute("aria-label",zoomed?"بازگشت به اندازه عادی":"بزرگنمایی تصویر");
-    zoomButton.setAttribute("aria-pressed",String(zoomed));
-    if(!zoomed){largeImage.style.setProperty("--pan-x","0px");largeImage.style.setProperty("--pan-y","0px");largeImage.style.setProperty("transform","translate(0,0) scale(1)","important");}
+    largeImage.style.setProperty("--zoom",zoomed?"2.15":"1");
+    if(!zoomed){largeImage.style.setProperty("--pan-x","0px");largeImage.style.setProperty("--pan-y","0px");}
   }
-  zoomButton.addEventListener("click",toggleImageZoom);
   largeImage.addEventListener("click",toggleImageZoom);
+  largeImage.addEventListener("dblclick",event=>{event.preventDefault();toggleImageZoom();});
   largeImage.addEventListener("pointermove",event=>{
     if(!lightbox.classList.contains("zoomed")||event.pointerType==="touch")return;
     const rect=largeImage.getBoundingClientRect();
     const x=(event.clientX-rect.left)/rect.width-.5;
     const y=(event.clientY-rect.top)/rect.height-.5;
-    const panX=(-x*150).toFixed(1)+"px";
-    const panY=(-y*100).toFixed(1)+"px";
-    largeImage.style.setProperty("--pan-x",panX);
-    largeImage.style.setProperty("--pan-y",panY);
-    largeImage.style.setProperty("transform","translate("+panX+","+panY+") scale(2.4)","important");
+    largeImage.style.setProperty("--pan-x",(-x*150).toFixed(1)+"px");
+    largeImage.style.setProperty("--pan-y",(-y*100).toFixed(1)+"px");
   });
   largeImage.addEventListener("wheel",event=>{
     event.preventDefault();
