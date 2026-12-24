@@ -8,7 +8,7 @@
 <title>ASTREX CLIENT | Beyond Minecraft</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300..900&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#06101d;--panel:#0b1a2a;--cyan:#35e5ef;--blue:#159cf4;--white:#f4faff;--muted:#91a7bb;--line:rgba(105,206,235,.16)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -954,7 +954,7 @@ header{display:none!important}
   </div>
   <div id="storeEditorArea" hidden>
    <div class="store-admin-stats"><div class="store-admin-stat"><strong id="adminProductCount">0</strong><span>محصول</span></div><div class="store-admin-stat"><strong id="adminStockCount">0</strong><span>موجود</span></div><div class="store-admin-stat"><strong id="adminDiscountCount">0</strong><span>تخفیف‌دار</span></div></div>
-   <div class="store-note">اطلاعات محصولات فعلاً در همین مرورگر ذخیره می‌شوند. برای نمایش یکسان به همه بازدیدکنندگان، پایگاه داده آنلاین لازم است.</div>
+   <div class="store-note">محصولات فقط در همین مرورگر و روی همین دستگاه ذخیره می‌شوند.</div>
    <form id="storeProductForm">
     <input type="hidden" id="storeProductId">
     <div class="store-form-grid">
@@ -1953,7 +1953,7 @@ html{scroll-padding-top:105px}
     "محصول":"Products",
     "محصولی با این فیلتر پیدا نشد.":"No products match these filters.",
     "هنوز محصولی اضافه نشده است.":"No products have been added yet.",
-    "وضعیت لایک آنلاین: برای فعال‌شدن به اتصال سرویس آنلاین نیاز است.":"Online likes: A backend service connection is required.",
+    "اطلاعات فروشگاه فقط در همین مرورگر ذخیره می‌شود.":"Store data is saved only in this browser.",
     "باز کردن پنل مدیریت":"Open Admin Panel",
     "مدیریت فروشگاه":"Store Management",
     "بستن":"Close",
@@ -1964,7 +1964,7 @@ html{scroll-padding-top:105px}
     "محصولات":"Products",
     "موجود":"In Stock",
     "تخفیف‌دار":"On Sale",
-    "اطلاعات محصولات فعلاً در همین مرورگر ذخیره می‌شوند. برای نمایش یکسان به همه بازدیدکنندگان، پایگاه داده آنلاین لازم است.":"Products are currently saved in this browser only. An online database is required to share them with all visitors.",
+    "اطلاعات محصولات فعلاً در همین مرورگر ذخیره می‌شوند. برای نمایش یکسان به همه بازدیدکنندگان، پایگاه داده آنلاین لازم است.":"Products are saved only in this browser and on this device.",
     "نام محصول *":"Product Name *",
     "دسته‌بندی":"Category",
     "مثلاً اکانت، خدمات، آیتم":"e.g. Account, Service, Item",
@@ -1990,11 +1990,11 @@ html{scroll-padding-top:105px}
     "کد تخفیف را وارد کن":"Enter discount code",
     "اعمال کد":"Apply Code",
     "مبلغ نهایی":"Total",
-    "خرید آنلاین هنوز فعال نیست. این سبد فقط برای پیش‌نمایش است.":"Online checkout is not available yet. This cart is for preview only.",
+    "خرید از طریق سایت هنوز فعال نیست. این سبد فقط برای پیش‌نمایش است.":"Website checkout is not active yet. This cart is for preview only.",
     "افزودن به علاقه‌مندی‌ها":"Add to Favorites",
     "حذف از علاقه‌مندی‌ها":"Remove from Favorites",
-    "لایک آنلاین":"Online Like",
-    "برای فعال‌شدن لایک آنلاین باید API متصل شود":"Connect an API to enable online likes",
+    "پسند":"Like",
+    "ثبت پسند محلی":"Save local like",
     "ویژه":"Featured",
     "٪ تخفیف":"% OFF",
     "افزودن به سبد":"Add to Cart",
@@ -2013,7 +2013,7 @@ html{scroll-padding-top:105px}
     "موجودی بیشتری برای این محصول نداریم.":"There is no more stock available for this product.",
     "به سبد خرید اضافه شد.":"Added to cart.",
     "بیشتر از موجودی محصول نمی‌توان افزود.":"You cannot add more than the available stock.",
-    "اتصال لایک آنلاین ناموفق بود.":"Could not connect to online likes.",
+    
     "ایمیل یا رمز عبور اشتباه است. دوباره بررسی کن.":"Incorrect email or password. Please try again.",
     "فایل تصویر معتبر نیست.":"Invalid image file.",
     "خواندن تصویر ناموفق بود.":"Could not read the image.",
@@ -2030,8 +2030,8 @@ html{scroll-padding-top:105px}
     "فضای ذخیره‌سازی مرورگر کافی نیست. تصاویر کوچک‌تری انتخاب کن.":"Not enough browser storage. Choose smaller images.",
     "کد تخفیف معتبر نیست.":"Invalid discount code.",
     "٪ اعمال شد. (برای محصول مربوطه)":"% applied (to the matching product).",
-    "لایک آنلاین متصل است.":"Online likes connected.",
-    "لایک آنلاین هنوز به سرویس بک‌اند متصل نشده؛ برای جلوگیری از نمایش آمار ساختگی، دکمه لایک تا اتصال سرویس غیرفعال است.":"Online likes are not connected to a backend yet. The like button is disabled to avoid showing fake counts.",
+    
+    
     "افزودن به سبد خرید":"Add to Cart",
     "اعمال کد تخفیف":"Apply Discount Code",
     "موجودی: ":"Stock: ",
