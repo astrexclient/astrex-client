@@ -390,9 +390,8 @@ header.nav-bottom .brand{font-size:18px}
 .astrex-side-nav a:hover,.astrex-side-nav a:focus-visible,.astrex-side-nav a.active{color:#06101d;background:linear-gradient(100deg,#a1fff7,#35e5ef 60%,#159cf4);box-shadow:0 0 20px rgba(53,229,239,.25);transform:translateX(-2px);outline:none}
 .astrex-side-nav a:hover .astrex-nav-label,.astrex-side-nav a:focus-visible .astrex-nav-label{color:#03121b}
 .astrex-nav-brand{height:44px!important;min-height:44px!important;gap:10px!important}
-.astrex-brand-mark{width:28px;height:28px;min-width:28px;display:grid;place-items:center;border:1px solid rgba(104,244,255,.75);border-radius:9px;color:#9effff;font:900 17px Orbitron,sans-serif;text-shadow:0 0 12px #35e5ef;box-shadow:inset 0 0 12px rgba(53,229,239,.12),0 0 12px rgba(53,229,239,.12);transform:rotate(45deg);transition:transform .55s cubic-bezier(.16,1,.3,1),background .3s}
-.astrex-brand-mark::first-letter{transform:rotate(-45deg)}
-.astrex-side-nav:hover .astrex-brand-mark,.astrex-side-nav:focus-within .astrex-brand-mark{transform:rotate(0) scale(1.08);background:rgba(53,229,239,.12)}
+.astrex-brand-mark{width:30px;height:34px;min-width:30px;display:grid;place-items:center;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:1.65px #55f4f2;font:900 31px/1 Arial,sans-serif;letter-spacing:-3px;text-shadow:0 0 9px rgba(53,229,239,.35);filter:drop-shadow(0 0 4px rgba(53,229,239,.28));transition:color .38s ease,-webkit-text-fill-color .38s ease,-webkit-text-stroke .38s ease,text-shadow .38s ease,filter .38s ease,transform .45s cubic-bezier(.16,1,.3,1)}
+.astrex-side-nav:hover .astrex-brand-mark,.astrex-side-nav:focus-within .astrex-brand-mark{color:#65f9f2;-webkit-text-fill-color:#65f9f2;-webkit-text-stroke:1px #b5ffff;text-shadow:0 0 7px #35e5ef,0 0 18px rgba(53,229,239,.9);filter:drop-shadow(0 0 8px rgba(53,229,239,.8));transform:scale(1.1)}
 .astrex-brand-name{font:800 13px Orbitron,sans-serif;letter-spacing:2px;color:#eaffff;opacity:0;transform:translateX(10px);max-width:0;overflow:hidden;transition:opacity .28s,transform .42s,max-width .42s}
 .astrex-side-nav:hover .astrex-brand-name,.astrex-side-nav:focus-within .astrex-brand-name{opacity:1;transform:translateX(0);max-width:110px}
 .astrex-nav-line{height:1px;width:28px;align-self:center;background:linear-gradient(90deg,transparent,rgba(120,230,245,.5),transparent);margin:2px 0;transition:width .4s}
@@ -434,7 +433,7 @@ header{display:none!important}
 <div id="scrollProgress"></div>
 <nav class="astrex-side-nav" aria-label="منوی سریع ASTREX">
   <a class="astrex-nav-brand" href="#home" aria-label="ASTREX خانه">
-    <span class="astrex-brand-mark">A</span><span class="astrex-brand-name">ASTREX</span>
+    <span class="astrex-brand-mark" aria-hidden="true">X</span><span class="astrex-brand-name">ASTREX</span>
   </a>
   <div class="astrex-nav-line" aria-hidden="true"></div>
   <a href="#home" aria-label="خانه" title="خانه"><span class="astrex-nav-icon">⌂</span><span class="astrex-nav-label">خانه</span></a>
@@ -558,6 +557,23 @@ header{display:none!important}
 
   <div class="scroll-hint">SCROLL TO EXPLORE ↓</div>
 </section>
+<section class="section blackhole-section" id="blackhole" aria-label="سیاه‌چاله">
+  <div class="container">
+    <div class="blackhole-stage reveal" id="blackholeStage">
+      <div class="blackhole-stars" aria-hidden="true"></div>
+      <div class="blackhole-nebula" aria-hidden="true"></div>
+      <div class="blackhole-object" role="img" aria-label="شبیه‌سازی متحرک سیاه‌چاله">
+        <div class="bh-lens bh-lens-back"></div>
+        <div class="bh-disk bh-disk-back"></div>
+        <div class="bh-photon-ring"></div>
+        <div class="bh-horizon"></div>
+        <div class="bh-disk bh-disk-front"></div>
+        <div class="bh-corona"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="features">
   <div class="container">
 
@@ -1122,22 +1138,7 @@ header{display:none!important}
 </section>
 
 
-<section class="section blackhole-section" id="blackhole" aria-label="سیاه‌چاله">
-  <div class="container">
-    <div class="blackhole-stage reveal" id="blackholeStage">
-      <div class="blackhole-stars" aria-hidden="true"></div>
-      <div class="blackhole-nebula" aria-hidden="true"></div>
-      <div class="blackhole-object" role="img" aria-label="شبیه‌سازی متحرک سیاه‌چاله">
-        <div class="bh-lens bh-lens-back"></div>
-        <div class="bh-disk bh-disk-back"></div>
-        <div class="bh-photon-ring"></div>
-        <div class="bh-horizon"></div>
-        <div class="bh-disk bh-disk-front"></div>
-        <div class="bh-corona"></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 </main>
 
@@ -2485,17 +2486,18 @@ html{scroll-padding-top:105px}
 .blackhole-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 12% 21%,#d9f6ff 98%,transparent),radial-gradient(1px 1px at 79% 17%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 88% 69%,#a9dfff 98%,transparent),radial-gradient(1px 1px at 23% 78%,#fff 98%,transparent),radial-gradient(1px 1px at 67% 84%,#d8f6ff 98%,transparent),radial-gradient(1px 1px at 42% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 8% 57%,#9dcfff 98%,transparent),radial-gradient(1px 1px at 94% 43%,#fff 98%,transparent);background-size:380px 290px}
 .blackhole-nebula{position:absolute;width:72%;height:62%;border-radius:50%;background:radial-gradient(ellipse,rgba(18,115,153,.2),rgba(12,65,104,.08) 42%,transparent 72%);pointer-events:none;animation:bhNebulaPulse 9s ease-in-out infinite alternate}
 .blackhole-object{position:relative;width:min(690px,90vw);height:390px;display:grid;place-items:center;z-index:2;contain:layout paint;translate:0 -4px;animation:bhDrift 8s ease-in-out infinite alternate}
-.bh-disk{position:absolute;width:96%;height:54%;border-radius:50%;transform:rotateX(68deg);pointer-events:none;overflow:visible;background:radial-gradient(ellipse at center,transparent 0 37%,rgba(0,0,0,.96) 39% 43%,rgba(5,44,65,.2) 45%,rgba(22,180,205,.2) 47%,rgba(105,244,246,.95) 49%,#24c9df 51%,rgba(17,119,164,.8) 54%,rgba(7,47,83,.28) 61%,transparent 69%)}
-.bh-disk:after{content:"";position:absolute;inset:9% 4%;border-radius:50%;pointer-events:none;background:conic-gradient(from 10deg,transparent 0 17%,rgba(53,229,239,.08) 23%,rgba(160,250,255,.72) 29%,rgba(21,156,244,.08) 35%,transparent 43% 61%,rgba(53,229,239,.1) 68%,rgba(53,229,239,.55) 73%,transparent 80% 100%);-webkit-mask:radial-gradient(ellipse,transparent 0 36%,#000 42% 61%,transparent 69%);mask:radial-gradient(ellipse,transparent 0 36%,#000 42% 61%,transparent 69%);animation:bhDiskFlow 25s linear infinite}
+.bh-disk{position:absolute;width:96%;height:54%;border-radius:50%;transform:rotateX(68deg);pointer-events:none;overflow:visible;background:radial-gradient(ellipse at 48% 51%,transparent 0 34%,rgba(0,0,0,.98) 37% 42%,rgba(1,13,25,.86) 44%,rgba(5,44,65,.12) 46%,rgba(22,180,205,.2) 47%,rgba(105,244,246,.9) 49%,rgba(36,201,223,.94) 50.5%,rgba(17,119,164,.78) 53%,rgba(7,47,83,.26) 60%,transparent 68%)}
+.bh-disk:after{content:"";position:absolute;inset:5% 2%;border-radius:50%;pointer-events:none;background:conic-gradient(from 4deg,transparent 0 7%,rgba(53,229,239,.05) 12%,rgba(160,250,255,.12) 18%,rgba(160,250,255,.88) 23%,rgba(53,229,239,.28) 27%,transparent 34% 46%,rgba(21,156,244,.08) 53%,rgba(53,229,239,.52) 59%,rgba(180,252,255,.96) 63%,rgba(21,156,244,.12) 68%,transparent 75% 100%);-webkit-mask:radial-gradient(ellipse,transparent 0 34%,#000 41% 61%,transparent 68%);mask:radial-gradient(ellipse,transparent 0 34%,#000 41% 61%,transparent 68%);animation:bhDiskFlow 29s linear infinite}
+.bh-disk:before{content:"";position:absolute;inset:17% 12%;border-radius:50%;background:conic-gradient(from 155deg,transparent 0 20%,rgba(112,245,255,.3) 26%,rgba(15,126,185,.08) 32%,transparent 45% 100%);-webkit-mask:radial-gradient(ellipse,transparent 0 35%,#000 43% 60%,transparent 67%);mask:radial-gradient(ellipse,transparent 0 35%,#000 43% 60%,transparent 67%);filter:blur(3px);animation:bhDiskFlow 43s linear infinite reverse}
 .bh-disk-back{top:18%;z-index:1;opacity:.8}
 .bh-disk-back:after{animation-duration:31s;animation-direction:reverse;opacity:.72}
 .bh-disk-front{top:36%;z-index:5;height:43%;opacity:.94;clip-path:inset(48% 0 0 0)}
 .bh-disk-front:after{animation-duration:22s;opacity:.9}
 .bh-lens{position:absolute;width:48%;height:48%;border-radius:50%;border:8px solid transparent;pointer-events:none}
-.bh-lens-back{top:17%;border-top-color:rgba(91,232,245,.8);border-left-color:rgba(31,157,205,.35);border-right-color:rgba(63,205,226,.6);transform:scaleY(.62);z-index:3;box-shadow:0 -5px 18px rgba(38,204,226,.13);animation:bhLensFlow 34s linear infinite}
-.bh-photon-ring{position:absolute;width:39%;aspect-ratio:1;border-radius:50%;z-index:6;border:2px solid rgba(171,250,255,.72);box-shadow:0 0 7px 1px rgba(105,237,245,.55),0 0 24px 5px rgba(25,175,208,.2);pointer-events:none}
+.bh-lens-back{top:13%;border-top-color:rgba(125,244,255,.88);border-left-color:rgba(31,157,205,.16);border-right-color:rgba(63,205,226,.48);transform:scaleY(.68);z-index:3;box-shadow:0 -7px 22px rgba(38,204,226,.2);animation:bhLensFlow 46s linear infinite}
+.bh-photon-ring{position:absolute;width:39%;aspect-ratio:1;border-radius:50%;z-index:6;border:1px solid rgba(171,250,255,.58);box-shadow:0 0 8px 1px rgba(105,237,245,.5),0 0 27px 5px rgba(25,175,208,.24);pointer-events:none}
 .bh-photon-ring:before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 58%,rgba(180,250,255,.95) 66%,rgba(53,229,239,.15) 72%,transparent 79% 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:bhRingFlow 28s linear infinite}
-.bh-horizon{position:absolute;width:35%;aspect-ratio:1;border-radius:50%;z-index:7;background:radial-gradient(circle at 48% 46%,#000 0 64%,#010308 74%,rgba(0,0,0,.95) 79%,transparent 81%);box-shadow:0 0 25px 7px rgba(0,0,0,.9)}
+.bh-horizon{position:absolute;width:35%;aspect-ratio:1;border-radius:50%;z-index:7;background:radial-gradient(circle at 47% 45%,#000 0 68%,#010207 75%,rgba(0,0,0,.96) 80%,transparent 83%);box-shadow:0 0 32px 10px rgba(0,0,0,.96),0 0 7px 2px rgba(0,0,0,.8)}
 .bh-corona{position:absolute;width:52%;height:52%;border-radius:50%;z-index:4;border:1px solid rgba(73,198,226,.13);box-shadow:0 0 22px rgba(32,151,195,.09);pointer-events:none;animation:bhCoronaFlow 42s linear infinite}
 @keyframes bhDiskFlow{to{transform:rotate(360deg)}}
 @keyframes bhRingFlow{to{transform:rotate(360deg)}}
