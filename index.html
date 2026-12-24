@@ -232,6 +232,11 @@ header.nav-bottom .brand{font-size:18px}
 }
 
 /* ASTREX STORE */
+.store-admin-secret-wrap{display:flex;justify-content:center;align-items:center;margin:22px auto 0;height:12px}
+.store-admin-secret{position:relative;width:34px;height:8px;padding:0;border:0;background:transparent;cursor:pointer;opacity:.34;transition:opacity .25s,transform .25s}
+.store-admin-secret:before{content:"";position:absolute;left:0;right:0;top:3px;height:1px;background:rgba(53,229,239,.5);border-radius:2px}
+.store-admin-secret:after{content:"";position:absolute;left:50%;top:1px;width:4px;height:4px;transform:translateX(-50%);border-radius:50%;background:rgba(53,229,239,.85);box-shadow:0 0 5px rgba(53,229,239,.25)}
+.store-admin-secret:hover,.store-admin-secret:focus-visible{opacity:.9;outline:none;transform:scale(1.12)}
 .store-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
 .store-search{flex:1;min-width:210px;max-width:430px;padding:13px 17px;border-radius:13px;border:1px solid var(--line);outline:none;background:rgba(7,22,36,.88);color:var(--white);font:inherit;font-size:12px;transition:border-color .25s,box-shadow .25s}
 .store-search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,229,239,.09)}
@@ -779,10 +784,13 @@ header.nav-bottom .brand{font-size:18px}
     </div>
     <div class="store-toolbar">
       <input class="store-search" id="storeSearch" type="search" placeholder="جست‌وجوی محصول..." aria-label="جست‌وجوی محصول">
-      <button class="store-admin-open" id="storeAdminOpen" type="button" data-store-fa="✦ پنل مدیریت فروشگاه" data-store-en="✦ Store Admin Panel">✦ پنل مدیریت فروشگاه</button>
+      
     </div>
     <div class="store-grid" id="storeGrid" aria-live="polite">
       <div class="store-empty"><strong>ASTREX STORE</strong>هنوز محصولی اضافه نشده است.</div>
+    </div>
+    <div class="store-admin-secret-wrap" aria-label="دسترسی مدیریت">
+      <button class="store-admin-secret" id="storeAdminOpen" type="button" aria-label="باز کردن پنل مدیریت" title="مدیریت"></button>
     </div>
   </div>
 </section>
@@ -797,6 +805,10 @@ header.nav-bottom .brand{font-size:18px}
       <div class="store-field">
         <label for="storeAdminEmail">ایمیل مدیر</label>
         <input id="storeAdminEmail" type="email" autocomplete="username" placeholder="ایمیل مدیر را وارد کن">
+      </div>
+      <div class="store-field">
+        <label for="storeAdminPassword">رمز عبور</label>
+        <input id="storeAdminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور را وارد کن">
       </div>
       <button class="store-submit" id="storeAdminLogin" type="button">ورود به پنل</button>
       <div class="store-error" id="storeLoginError" role="status"></div>
@@ -2083,6 +2095,8 @@ html{scroll-padding-top:105px}
 /* ASTREX STORE - LOCAL PROTOTYPE (replace with authenticated server storage before public launch) */
 (()=>{
   const ADMIN_EMAIL="astrexclient@gmail.com";
+  // Temporary client-side gate only. Anyone can inspect public website source.
+  const ADMIN_PASSWORD="mk65xs";
   const STORAGE_KEY="astrex_store_products_v1";
   const grid=document.getElementById("storeGrid");
   if(!grid)return;
@@ -2095,8 +2109,8 @@ html{scroll-padding-top:105px}
   try{products=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");if(!Array.isArray(products))products=[];}catch(_){products=[];}
   const lang=()=>document.documentElement.lang==="en"?"en":"fa";
   const copy={
-    fa:{empty:"هنوز محصولی اضافه نشده است.",noResults:"محصولی با این عبارت پیدا نشد.",edit:"ویرایش",remove:"حذف",add:"افزودن محصول",save:"ذخیره تغییرات",name:"نام محصول",description:"توضیحات محصول",login:"ابتدا ایمیل مدیر را وارد کن.",badEmail:"این ایمیل در فهرست مدیر آزمایشی نیست.",imageRequired:"لطفاً تصویر محصول را انتخاب کن.",nameRequired:"نام محصول را وارد کن.",imageLarge:"تصویر انتخاب‌شده قابل پردازش نیست؛ یک تصویر دیگر انتخاب کن.",storageError:"ذخیره‌سازی مرورگر پر شده است؛ تصویر کوچک‌تری انتخاب کن.",confirm:"این محصول حذف شود؟",search:"جست‌وجوی محصول...",order:"جزئیات محصول",close:"بستن"},
-    en:{empty:"No products have been added yet.",noResults:"No products match your search.",edit:"Edit",remove:"Delete",add:"Add product",save:"Save changes",name:"Product name",description:"Product description",login:"Enter the admin email first.",badEmail:"This email is not on the prototype admin list.",imageRequired:"Please choose a product image.",nameRequired:"Please enter a product name.",imageLarge:"This image could not be processed. Try another image.",storageError:"Browser storage is full. Choose a smaller image.",confirm:"Delete this product?",search:"Search products...",order:"Product details",close:"Close"}
+    fa:{empty:"هنوز محصولی اضافه نشده است.",noResults:"محصولی با این عبارت پیدا نشد.",edit:"ویرایش",remove:"حذف",add:"افزودن محصول",save:"ذخیره تغییرات",name:"نام محصول",description:"توضیحات محصول",login:"ایمیل و رمز عبور را وارد کن.",badEmail:"ایمیل یا رمز عبور اشتباه است.",imageRequired:"لطفاً تصویر محصول را انتخاب کن.",nameRequired:"نام محصول را وارد کن.",imageLarge:"تصویر انتخاب‌شده قابل پردازش نیست؛ یک تصویر دیگر انتخاب کن.",storageError:"ذخیره‌سازی مرورگر پر شده است؛ تصویر کوچک‌تری انتخاب کن.",confirm:"این محصول حذف شود؟",search:"جست‌وجوی محصول...",order:"جزئیات محصول",close:"بستن"},
+    en:{empty:"No products have been added yet.",noResults:"No products match your search.",edit:"Edit",remove:"Delete",add:"Add product",save:"Save changes",name:"Product name",description:"Product description",login:"Enter the admin email and password.",badEmail:"The email or password is incorrect.",imageRequired:"Please choose a product image.",nameRequired:"Please enter a product name.",imageLarge:"This image could not be processed. Try another image.",storageError:"Browser storage is full. Choose a smaller image.",confirm:"Delete this product?",search:"Search products...",order:"Product details",close:"Close"}
   };
   const t=key=>copy[lang()][key]||key;
   const escapeText=value=>String(value??"");
@@ -2170,8 +2184,9 @@ html{scroll-padding-top:105px}
   });
   $("storeAdminLogin").addEventListener("click",()=>{
     const email=$("storeAdminEmail").value.trim().toLowerCase();
-    if(!email){$("storeLoginError").textContent=t("login");return;}
-    if(email!==ADMIN_EMAIL){$("storeLoginError").textContent=t("badEmail");return;}
+    const password=$("storeAdminPassword").value;
+    if(!email||!password){$("storeLoginError").textContent=t("login");return;}
+    if(email!==ADMIN_EMAIL||password!==ADMIN_PASSWORD){$("storeLoginError").textContent=t("badEmail");return;}
     adminUnlocked=true;$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;
     $("storeLoginError").textContent="";render();
   });
