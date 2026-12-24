@@ -230,6 +230,48 @@ header.nav-bottom .brand{font-size:18px}
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ASTREX STORE */
+.store-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.store-search{flex:1;min-width:210px;max-width:430px;padding:13px 17px;border-radius:13px;border:1px solid var(--line);outline:none;background:rgba(7,22,36,.88);color:var(--white);font:inherit;font-size:12px;transition:border-color .25s,box-shadow .25s}
+.store-search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,229,239,.09)}
+.store-admin-open{padding:12px 18px;border:1px solid rgba(53,229,239,.35);border-radius:13px;background:rgba(53,229,239,.08);color:var(--cyan);font:700 11px Estedad,sans-serif;cursor:pointer;transition:.25s}
+.store-admin-open:hover{background:rgba(53,229,239,.15);transform:translateY(-2px)}
+.store-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.store-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(15,35,51,.94),rgba(7,20,33,.94));transition:transform .35s,border-color .35s,box-shadow .35s;animation:storeCardIn .5s both}
+.store-card:hover{transform:translateY(-7px);border-color:rgba(53,229,239,.5);box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 25px rgba(53,229,239,.08)}
+.store-card-image{width:100%;aspect-ratio:4/3;display:block;object-fit:cover;background:linear-gradient(135deg,#102b40,#071321)}
+.store-card-body{padding:18px}
+.store-card h3{font-size:15px;margin-bottom:7px;overflow-wrap:anywhere}
+.store-card p{min-height:42px;color:var(--muted);font-size:11px;line-height:2;overflow-wrap:anywhere}
+.store-card-actions{display:flex;gap:8px;margin-top:15px}
+.store-card-actions button{flex:1;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(53,229,239,.07);color:var(--cyan);font:600 10px Estedad,sans-serif;cursor:pointer;transition:.2s}
+.store-card-actions button:hover{background:rgba(53,229,239,.16)}
+.store-empty{grid-column:1/-1;text-align:center;padding:45px 20px;border:1px dashed rgba(53,229,239,.25);border-radius:18px;background:rgba(7,22,36,.55);color:var(--muted);font-size:12px;line-height:2.3}
+.store-empty strong{display:block;color:var(--cyan);font:700 17px Orbitron,sans-serif;margin-bottom:9px}
+@keyframes storeCardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.store-modal{position:fixed;inset:0;z-index:250000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,5,13,.86);backdrop-filter:blur(15px)}
+.store-modal.open{display:flex;animation:lightboxIn .25s ease both}
+.store-modal-box{width:min(520px,100%);max-height:90vh;overflow:auto;padding:25px;border:1px solid rgba(53,229,239,.3);border-radius:20px;background:linear-gradient(145deg,#10283a,#071321);box-shadow:0 20px 70px rgba(0,0,0,.5),0 0 35px rgba(53,229,239,.08)}
+.store-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.store-modal-head h3{font-size:17px}
+.store-modal-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--cyan);font-size:22px;cursor:pointer}
+.store-field{display:grid;gap:7px;margin:13px 0}
+.store-field label{font-size:11px;color:#b8d0df}
+.store-field input,.store-field textarea{width:100%;padding:12px 13px;border-radius:11px;border:1px solid var(--line);outline:none;background:#071725;color:white;font:12px Estedad,sans-serif}
+.store-field input:focus,.store-field textarea:focus{border-color:var(--cyan)}
+.store-field textarea{min-height:82px;resize:vertical}
+.store-file{padding:10px!important}
+.store-preview{width:100%;max-height:190px;object-fit:contain;border-radius:12px;background:#06101d;margin-top:8px;display:none}
+.store-submit{width:100%;margin-top:12px;padding:13px;border:0;border-radius:12px;background:linear-gradient(110deg,#8bfff6,#12a8f4);color:#04111b;font:800 12px Estedad,sans-serif;cursor:pointer}
+.store-note{padding:11px 13px;border:1px solid rgba(255,190,90,.2);border-radius:10px;background:rgba(255,190,90,.06);color:#d8c49e;font-size:10px;line-height:2;margin:12px 0}
+.store-error{color:#ff9b9b;font-size:11px;min-height:18px;margin-top:8px}
+.store-admin-tools{display:none;gap:7px;margin-top:10px}
+.store-admin-tools button{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:rgba(53,229,239,.06);color:var(--cyan);font:10px Estedad,sans-serif;cursor:pointer}
+@media(max-width:900px){.store-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.store-grid{grid-template-columns:1fr}.store-toolbar{align-items:stretch}.store-search{max-width:none}.store-admin-open{width:100%}.store-modal-box{padding:19px}}
+@media(prefers-reduced-motion:reduce){.store-card{animation:none;transition:none}}
+
 </style>
 </head>
 
@@ -259,6 +301,7 @@ header.nav-bottom .brand{font-size:18px}
       <a href="#features">قابلیت‌ها</a>
       <a href="#requirements">سیستم موردنیاز</a>
       <a href="#about">درباره ASTREX</a>
+      <a href="#store">فروشگاه</a>
       <a href="#faq">سوالات متداول</a>
     </div>
 
@@ -726,6 +769,65 @@ header.nav-bottom .brand{font-size:18px}
     </div>
   </div>
 </section>
+
+<section class="section" id="store">
+  <div class="container">
+    <div class="section-heading reveal">
+      <div class="section-label">ASTREX STORE</div>
+      <h2 data-store-fa="فروشگاه <span>ASTREX</span>" data-store-en="ASTREX <span>STORE</span>">فروشگاه <span>ASTREX</span></h2>
+      <p data-store-fa="محصولات و آیتم‌های فروشگاه ASTREX را اینجا ببین." data-store-en="Explore ASTREX products and items here.">محصولات و آیتم‌های فروشگاه ASTREX را اینجا ببین.</p>
+    </div>
+    <div class="store-toolbar">
+      <input class="store-search" id="storeSearch" type="search" placeholder="جست‌وجوی محصول..." aria-label="جست‌وجوی محصول">
+      <button class="store-admin-open" id="storeAdminOpen" type="button" data-store-fa="✦ پنل مدیریت فروشگاه" data-store-en="✦ Store Admin Panel">✦ پنل مدیریت فروشگاه</button>
+    </div>
+    <div class="store-grid" id="storeGrid" aria-live="polite">
+      <div class="store-empty"><strong>ASTREX STORE</strong>هنوز محصولی اضافه نشده است.</div>
+    </div>
+  </div>
+</section>
+<div class="store-modal" id="storeAdminModal" aria-hidden="true">
+  <div class="store-modal-box" role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
+    <div class="store-modal-head">
+      <h3 id="storeModalTitle">مدیریت فروشگاه</h3>
+      <button class="store-modal-close" id="storeModalClose" type="button" aria-label="بستن">×</button>
+    </div>
+    <div id="storeLoginArea">
+      <div class="store-note">نسخهٔ آزمایشی: این قسمت فقط ایمیل واردشده را در مرورگر بررسی می‌کند و ورود امن نیست. برای محدودکردن واقعی دسترسی باید بعداً ورود گوگل و بررسی سمت سرور اضافه شود.</div>
+      <div class="store-field">
+        <label for="storeAdminEmail">ایمیل مدیر</label>
+        <input id="storeAdminEmail" type="email" autocomplete="username" placeholder="ایمیل مدیر را وارد کن">
+      </div>
+      <button class="store-submit" id="storeAdminLogin" type="button">ورود به پنل</button>
+      <div class="store-error" id="storeLoginError" role="status"></div>
+    </div>
+    <div id="storeEditorArea" hidden>
+      <div class="store-note">محصولات این نسخه فقط در همین مرورگر ذخیره می‌شوند و هنوز روی سایت عمومی برای همه نمایش داده نمی‌شوند.</div>
+      <form id="storeProductForm">
+        <input type="hidden" id="storeProductId">
+        <div class="store-field">
+          <label for="storeProductName">نام محصول *</label>
+          <input id="storeProductName" maxlength="70" required placeholder="نام محصول">
+        </div>
+        <div class="store-field">
+          <label for="storeProductDescription">توضیحات کوتاه (اختیاری)</label>
+          <textarea id="storeProductDescription" maxlength="220" placeholder="توضیح کوتاه محصول"></textarea>
+        </div>
+        <div class="store-field">
+          <label for="storeProductImage">تصویر محصول *</label>
+          <input class="store-file" id="storeProductImage" type="file" accept="image/*">
+          <img class="store-preview" id="storeImagePreview" alt="پیش‌نمایش تصویر محصول">
+        </div>
+        <button class="store-submit" id="storeSaveProduct" type="submit">افزودن محصول</button>
+        <div class="store-error" id="storeFormError" role="status"></div>
+      </form>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px">
+        <button class="store-admin-open" id="storeAdminLogout" type="button">خروج از پنل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <section class="section" id="faq">
   <div class="container">
 
@@ -1975,6 +2077,143 @@ html{scroll-padding-top:105px}
     else if(event.key==="ArrowRight"){activeImageIndex--;renderLightboxImage();}
   });
 })();
+</script>
+<script>
+
+/* ASTREX STORE - LOCAL PROTOTYPE (replace with authenticated server storage before public launch) */
+(()=>{
+  const ADMIN_EMAIL="astrexclient@gmail.com";
+  const STORAGE_KEY="astrex_store_products_v1";
+  const grid=document.getElementById("storeGrid");
+  if(!grid)return;
+  const $=id=>document.getElementById(id);
+  const modal=$("storeAdminModal");
+  const form=$("storeProductForm");
+  let adminUnlocked=false;
+  let pendingImage="";
+  let products=[];
+  try{products=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");if(!Array.isArray(products))products=[];}catch(_){products=[];}
+  const lang=()=>document.documentElement.lang==="en"?"en":"fa";
+  const copy={
+    fa:{empty:"هنوز محصولی اضافه نشده است.",noResults:"محصولی با این عبارت پیدا نشد.",edit:"ویرایش",remove:"حذف",add:"افزودن محصول",save:"ذخیره تغییرات",name:"نام محصول",description:"توضیحات محصول",login:"ابتدا ایمیل مدیر را وارد کن.",badEmail:"این ایمیل در فهرست مدیر آزمایشی نیست.",imageRequired:"لطفاً تصویر محصول را انتخاب کن.",nameRequired:"نام محصول را وارد کن.",imageLarge:"تصویر انتخاب‌شده قابل پردازش نیست؛ یک تصویر دیگر انتخاب کن.",storageError:"ذخیره‌سازی مرورگر پر شده است؛ تصویر کوچک‌تری انتخاب کن.",confirm:"این محصول حذف شود؟",search:"جست‌وجوی محصول...",order:"جزئیات محصول",close:"بستن"},
+    en:{empty:"No products have been added yet.",noResults:"No products match your search.",edit:"Edit",remove:"Delete",add:"Add product",save:"Save changes",name:"Product name",description:"Product description",login:"Enter the admin email first.",badEmail:"This email is not on the prototype admin list.",imageRequired:"Please choose a product image.",nameRequired:"Please enter a product name.",imageLarge:"This image could not be processed. Try another image.",storageError:"Browser storage is full. Choose a smaller image.",confirm:"Delete this product?",search:"Search products...",order:"Product details",close:"Close"}
+  };
+  const t=key=>copy[lang()][key]||key;
+  const escapeText=value=>String(value??"");
+  function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(products));}
+  function render(){
+    const query=$("storeSearch").value.trim().toLocaleLowerCase();
+    const visible=products.filter(p=>(p.name+" "+(p.description||"")).toLocaleLowerCase().includes(query));
+    grid.replaceChildren();
+    if(!visible.length){
+      const empty=document.createElement("div");empty.className="store-empty";
+      const strong=document.createElement("strong");strong.textContent="ASTREX STORE";
+      empty.append(strong,document.createTextNode(products.length?t("noResults"):t("empty")));
+      grid.append(empty);return;
+    }
+    visible.forEach((product,index)=>{
+      const card=document.createElement("article");card.className="store-card";card.style.animationDelay=Math.min(index*55,330)+"ms";
+      const img=document.createElement("img");img.className="store-card-image";img.src=product.image;img.alt=product.name;img.loading="lazy";
+      const body=document.createElement("div");body.className="store-card-body";
+      const title=document.createElement("h3");title.textContent=product.name;
+      const desc=document.createElement("p");desc.textContent=product.description||"ASTREX CLIENT";
+      body.append(title,desc);
+      if(adminUnlocked){
+        const actions=document.createElement("div");actions.className="store-card-actions";
+        const edit=document.createElement("button");edit.type="button";edit.textContent=t("edit");edit.addEventListener("click",()=>editProduct(product.id));
+        const remove=document.createElement("button");remove.type="button";remove.textContent=t("remove");remove.addEventListener("click",()=>deleteProduct(product.id));
+        actions.append(edit,remove);body.append(actions);
+      }
+      card.append(img,body);grid.append(card);
+    });
+  }
+  function openModal(){modal.classList.add("open");modal.setAttribute("aria-hidden","false");}
+  function closeModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
+  function resetForm(){
+    form.reset();$("storeProductId").value="";pendingImage="";$("storeImagePreview").removeAttribute("src");$("storeImagePreview").style.display="none";$("storeFormError").textContent="";$("storeSaveProduct").textContent=t("add");
+  }
+  function editProduct(id){
+    const product=products.find(p=>p.id===id);if(!product)return;
+    $("storeProductId").value=product.id;$("storeProductName").value=product.name;$("storeProductDescription").value=product.description||"";
+    pendingImage=product.image;$("storeImagePreview").src=product.image;$("storeImagePreview").style.display="block";$("storeSaveProduct").textContent=t("save");openModal();
+    $("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;
+  }
+  function deleteProduct(id){
+    if(!confirm(t("confirm")))return;
+    products=products.filter(p=>p.id!==id);
+    try{save();render();}catch(_){alert(t("storageError"));}
+  }
+  function compressImage(file){
+    return new Promise((resolve,reject)=>{
+      if(!file||!file.type.startsWith("image/")){reject(new Error(t("imageRequired")));return;}
+      const reader=new FileReader();
+      reader.onerror=()=>reject(new Error(t("imageLarge")));
+      reader.onload=()=>{
+        const img=new Image();
+        img.onerror=()=>reject(new Error(t("imageLarge")));
+        img.onload=()=>{
+          const scale=Math.min(1,1000/Math.max(img.width,img.height));
+          const canvas=document.createElement("canvas");
+          canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+          const ctx=canvas.getContext("2d");if(!ctx){reject(new Error(t("imageLarge")));return;}
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          resolve(canvas.toDataURL("image/webp",.76));
+        };
+        img.src=reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  $("storeAdminOpen").addEventListener("click",()=>{
+    $("storeLoginArea").hidden=adminUnlocked;$("storeEditorArea").hidden=!adminUnlocked;
+    $("storeLoginError").textContent="";resetForm();openModal();
+  });
+  $("storeAdminLogin").addEventListener("click",()=>{
+    const email=$("storeAdminEmail").value.trim().toLowerCase();
+    if(!email){$("storeLoginError").textContent=t("login");return;}
+    if(email!==ADMIN_EMAIL){$("storeLoginError").textContent=t("badEmail");return;}
+    adminUnlocked=true;$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;
+    $("storeLoginError").textContent="";render();
+  });
+  $("storeAdminLogout").addEventListener("click",()=>{
+    adminUnlocked=false;$("storeLoginArea").hidden=false;$("storeEditorArea").hidden=true;resetForm();render();closeModal();
+  });
+  $("storeModalClose").addEventListener("click",closeModal);
+  modal.addEventListener("click",event=>{if(event.target===modal)closeModal();});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape")closeModal();});
+  $("storeSearch").addEventListener("input",render);
+  $("storeProductImage").addEventListener("change",async event=>{
+    const file=event.target.files?.[0];if(!file)return;
+    $("storeFormError").textContent="";
+    try{pendingImage=await compressImage(file);$("storeImagePreview").src=pendingImage;$("storeImagePreview").style.display="block";}
+    catch(error){$("storeFormError").textContent=error.message;pendingImage="";}
+  });
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    if(!adminUnlocked)return;
+    const name=$("storeProductName").value.trim();
+    const description=$("storeProductDescription").value.trim();
+    if(!name){$("storeFormError").textContent=t("nameRequired");return;}
+    if(!pendingImage){$("storeFormError").textContent=t("imageRequired");return;}
+    const id=$("storeProductId").value;
+    const existing=products.find(p=>p.id===id);
+    const next={id:id||("p_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)),name,description,image:pendingImage};
+    if(existing)products=products.map(p=>p.id===id?next:p);else products.unshift(next);
+    try{save();render();resetForm();}
+    catch(_){$("storeFormError").textContent=t("storageError");}
+  });
+  $("storeSearch").placeholder=t("search");
+  $("languageBtn")?.addEventListener("click",()=>setTimeout(()=>{
+    const english=lang()==="en";
+    document.querySelectorAll("[data-store-fa][data-store-en]").forEach(el=>{
+      el.innerHTML=english?el.getAttribute("data-store-en"):el.getAttribute("data-store-fa");
+    });
+    $("storeSearch").placeholder=t("search");
+    render();
+  },0));
+  render();
+})();
+
 </script>
 </body>
 </html>
