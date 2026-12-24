@@ -2430,7 +2430,7 @@ html{scroll-padding-top:105px}
 
   // Pause expensive decorative motion when its section is far outside the viewport.
   if("IntersectionObserver" in window){
-    const motionTargets=document.querySelectorAll(".ambient,.support-panel:before");
+    const motionTargets=document.querySelectorAll(".ambient,.support-panel");
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
         entry.target.style.setProperty("--astrex-motion-state",entry.isIntersecting?"running":"paused");
