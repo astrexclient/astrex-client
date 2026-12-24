@@ -166,13 +166,13 @@ header.nav-bottom .nav{grid-template-columns:1fr 2fr 1fr}
 header.nav-bottom .nav-links{gap:20px}
 header.nav-bottom .brand{font-size:18px}
  /* LOADER SCREEN */
-#introLoader{position:fixed;inset:0;z-index:100000;background:#040b15;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;transition:opacity .8s,visibility .8s}
+#introLoader{position:fixed;inset:0;z-index:100000;background:#040b15;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:28px;transition:opacity .2s,visibility .2s}
 #introLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
 .loader-logo{position:relative;font:900 clamp(35px,8vw,65px) Orbitron,sans-serif;letter-spacing:5px;color:transparent;-webkit-text-stroke:1px rgba(53,229,239,.9);direction:ltr}
-.loader-logo:before{content:"ASTREX";position:absolute;inset:0;width:0;overflow:hidden;white-space:nowrap;color:#eaffff;-webkit-text-stroke:0;text-shadow:0 0 22px #35e5ef;animation:logoFill 4.7s cubic-bezier(.4,0,.2,1) forwards}
+.loader-logo:before{content:"ASTREX";position:absolute;inset:0;width:0;overflow:hidden;white-space:nowrap;color:#eaffff;-webkit-text-stroke:0;text-shadow:0 0 22px #35e5ef;animation:logoFill 1.8s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes logoFill{0%{width:0}100%{width:100%}}
 .loader-line{width:min(270px,65vw);height:3px;background:rgba(100,180,210,.15);border-radius:20px;overflow:hidden}
-.loader-line span{display:block;width:0;height:100%;background:linear-gradient(90deg,#159cf4,#35e5ef,#bfffff);box-shadow:0 0 15px #35e5ef;animation:loaderProgress 4.7s cubic-bezier(.4,0,.2,1) forwards}
+.loader-line span{display:block;width:0;height:100%;background:linear-gradient(90deg,#159cf4,#35e5ef,#bfffff);box-shadow:0 0 15px #35e5ef;animation:loaderProgress 1.8s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes loaderProgress{to{width:100%}}
 .loader-caption{font:500 9px Orbitron,sans-serif;letter-spacing:3px;color:#7f9aaf;animation:captionPulse 1.8s infinite}
 @keyframes captionPulse{50%{opacity:.35}}
@@ -1088,7 +1088,7 @@ const introLoader=document.getElementById("introLoader");
 window.addEventListener("load",()=>{
   setTimeout(()=>{
     introLoader.classList.add("hide");
-  },4800);
+  },1800);
 });
 
 /* DOWNLOAD NOTICE */
