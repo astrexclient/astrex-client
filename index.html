@@ -2366,7 +2366,7 @@ html{scroll-padding-top:105px}
  function updateStats(){$("adminProductCount").textContent=products.length;$("adminStockCount").textContent=products.filter(p=>p.stock>0).length;$("adminDiscountCount").textContent=products.filter(p=>discount(p)>0||p.codePercent>0).length;renderAdminProducts();}
  function compress(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith("image/"))return reject(Error("فایل تصویر معتبر نیست."));const rd=new FileReader();rd.onerror=()=>reject(Error("خواندن تصویر ناموفق بود."));rd.onload=()=>{const im=new Image();im.onerror=()=>reject(Error("تصویر قابل پردازش نیست."));im.onload=()=>{const scale=Math.min(1,1100/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const ctx=c.getContext("2d");ctx.drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/webp",.74));};im.src=rd.result;};rd.readAsDataURL(file);});}
  function renderPreview(){const strip=$("storeImagePreviewStrip");strip.replaceChildren();pendingImages.forEach(src=>{const im=document.createElement("img");im.src=src;strip.append(im);});}
- const adminTrigger=$("storeAdminOpen");adminTrigger.addEventListener("click",()=>{adminTrigger.blur();admin=true;$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;resetForm();updateStats();open("storeAdminModal");});
+ const adminTrigger=$("storeAdminOpen");adminTrigger.addEventListener("click",()=>{adminTrigger.blur();admin=true;$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;resetForm();updateStats();render();open("storeAdminModal");});
  $("storeAdminLogout").onclick=()=>{admin=false;$("storeLoginArea").hidden=false;$("storeEditorArea").hidden=true;resetForm();close("storeAdminModal");render();};
  $("storeModalClose").onclick=()=>close("storeAdminModal");
  $("storeAdminModal").addEventListener("click",e=>{if(e.target.id==="storeAdminModal")close("storeAdminModal");});
@@ -2388,6 +2388,7 @@ html{scroll-padding-top:105px}
 
 <style id="astrex-performance-optimizations">
 /* Keep the existing look while reducing continuous paint and layout work. */
+.grid-bg,.ambient,.support-panel:before{animation:none!important}
 @supports (content-visibility:auto){
   main>.section:not(#home),main>section.section:not(#home){
     content-visibility:auto;
