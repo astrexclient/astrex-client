@@ -979,7 +979,13 @@ header{display:none!important}
  <div class="store-modal-box" role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
   <div class="store-modal-head"><h3 id="storeModalTitle">مدیریت فروشگاه</h3><button class="store-modal-close" id="storeModalClose" type="button" aria-label="بستن">×</button></div>
   <div id="storeLoginArea">
-   <div class="store-note">مدیریت محلی؛ تغییرات فقط در همین مرورگر ذخیره می‌شوند و برای بازدیدکنندگان دیگر ارسال نمی‌شوند.</div>
+   <div class="store-note">برای ورود به مدیریت، اطلاعات مدیر را وارد کن.</div>
+   <form id="storeAdminLoginForm">
+    <div class="store-field"><label for="storeAdminEmail">ایمیل مدیر</label><input id="storeAdminEmail" type="email" autocomplete="username" required placeholder="ایمیل مدیر"></div>
+    <div class="store-field"><label for="storeAdminPassword">رمز عبور</label><input id="storeAdminPassword" type="password" autocomplete="current-password" required placeholder="رمز عبور"></div>
+    <button class="store-submit" type="submit">ورود به پنل</button>
+    <div class="store-error" id="storeLoginError" role="status" aria-live="polite"></div>
+   </form>
   </div>
   <div id="storeEditorArea" hidden>
    <div class="store-admin-stats"><div class="store-admin-stat"><strong id="adminProductCount">0</strong><span>محصول</span></div><div class="store-admin-stat"><strong id="adminStockCount">0</strong><span>موجود</span></div><div class="store-admin-stat"><strong id="adminDiscountCount">0</strong><span>تخفیف‌دار</span></div></div>
@@ -2398,8 +2404,9 @@ html{scroll-padding-top:105px}
  function updateStats(){$("adminProductCount").textContent=products.length;$("adminStockCount").textContent=products.filter(p=>p.stock>0).length;$("adminDiscountCount").textContent=products.filter(p=>discount(p)>0||p.codePercent>0).length;renderAdminProducts();}
  function compress(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith("image/"))return reject(Error("فایل تصویر معتبر نیست."));const rd=new FileReader();rd.onerror=()=>reject(Error("خواندن تصویر ناموفق بود."));rd.onload=()=>{const im=new Image();im.onerror=()=>reject(Error("تصویر قابل پردازش نیست."));im.onload=()=>{const scale=Math.min(1,1100/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const ctx=c.getContext("2d");ctx.drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/webp",.74));};im.src=rd.result;};rd.readAsDataURL(file);});}
  function renderPreview(){const strip=$("storeImagePreviewStrip");strip.replaceChildren();pendingImages.forEach(src=>{const im=document.createElement("img");im.src=src;strip.append(im);});}
- const adminTrigger=$("storeAdminOpen");adminTrigger.addEventListener("click",()=>{adminTrigger.blur();admin=true;$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;resetForm();updateStats();render();open("storeAdminModal");});
- $("storeAdminLogout").onclick=()=>{admin=false;$("storeLoginArea").hidden=false;$("storeEditorArea").hidden=true;resetForm();close("storeAdminModal");render();};
+  const adminTrigger=$("storeAdminOpen");adminTrigger.addEventListener("click",()=>{adminTrigger.blur();admin=false;$("storeLoginArea").hidden=false;$("storeEditorArea").hidden=true;$("storeLoginError").textContent="";$("storeAdminLoginForm").reset();open("storeAdminModal");});
+  $("storeAdminLoginForm").addEventListener("submit",async e=>{e.preventDefault();const email=$("storeAdminEmail").value.trim().toLowerCase(),password=$("storeAdminPassword").value;const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(email+"|"+password+"|astrex-admin-v1"));const actual=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,"0")).join("");if(actual==="cea5b9377c84370edca6966045c111ac5dbc0419ba25181f0537a493f5aba1e8"){admin=true;$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;$("storeAdminPassword").value="";resetForm();updateStats();render();}else{$("storeLoginError").textContent="ایمیل یا رمز عبور اشتباه است. دوباره بررسی کن.";$("storeAdminPassword").value="";}});
+  $("storeAdminLogout").onclick=()=>{admin=false;$("storeLoginArea").hidden=false;$("storeEditorArea").hidden=true;$("storeAdminLoginForm").reset();resetForm();close("storeAdminModal");render();};
  $("storeModalClose").onclick=()=>close("storeAdminModal");
  $("storeAdminModal").addEventListener("click",e=>{if(e.target.id==="storeAdminModal")close("storeAdminModal");});
  document.querySelectorAll("[data-close-shop]").forEach(b=>b.onclick=()=>close(b.dataset.closeShop));
