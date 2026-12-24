@@ -1165,10 +1165,16 @@ downloadNotice.addEventListener("click",event=>{
 /* SCROLL PROGRESS */
 const progressBar=document.getElementById("scrollProgress");
 
-window.addEventListener("scroll",()=>{
+let progressFrame=0;
+function updateScrollProgress(){
+  progressFrame=0;
   const scrollable=document.documentElement.scrollHeight-window.innerHeight;
   const progress=scrollable>0?(window.scrollY/scrollable)*100:0;
   progressBar.style.width=progress+"%";
+}
+window.addEventListener("scroll",()=>{
+  if(progressFrame)return;
+  progressFrame=requestAnimationFrame(updateScrollProgress);
 },{passive:true});
 
 /* REVEAL ANIMATIONS */
@@ -1199,39 +1205,7 @@ document.querySelectorAll(".faq-question").forEach(button=>{
   });
 });
 
-/* SMART NAVIGATION */
-const siteHeader=document.querySelector("header");
-
-let lastScrollY=window.scrollY;
-let navTick=false;
-
-function updateSmartNavigation(){
-  const current=window.scrollY;
-
-  if(current<90){
-    siteHeader.classList.remove("nav-bottom","nav-top-return");
-  }else if(current>lastScrollY+2){
-    siteHeader.classList.remove("nav-top-return");
-    siteHeader.classList.add("nav-bottom");
-  }else if(current<lastScrollY-2){
-    siteHeader.classList.remove("nav-bottom");
-    siteHeader.classList.add("nav-top-return");
-  }
-
-  lastScrollY=current;
-}
-
-window.addEventListener("scroll",()=>{
-  if(navTick)return;
-  navTick=true;
-
-  requestAnimationFrame(()=>{
-    updateSmartNavigation();
-    navTick=false;
-  });
-},{passive:true});
-
-updateSmartNavigation();
+/* Top navigation is intentionally disabled; the floating icon rail is used instead. */
 </script>
 <script>
 /* CUBE INTERACTION */
@@ -1477,16 +1451,7 @@ header.nav-top-return{
 </style>
 
 <script>
-/* REMOVE SMART NAVIGATION */
-const oldHeader = document.querySelector("header");
-if(oldHeader){
-  oldHeader.classList.remove("nav-bottom","nav-top-return");
-}
-window.addEventListener("scroll",()=>{
-  if(oldHeader){
-    oldHeader.classList.remove("nav-bottom","nav-top-return");
-  }
-},{passive:true});
+/* Top navigation is hidden; no scroll listener is needed for it. */
 
 /* ASTREX X STYLING */
 function outlineASTREX(){
@@ -2421,6 +2386,58 @@ html{scroll-padding-top:105px}
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){close("storeAdminModal");close("storeDetailModal");close("storeCartModal");}});
  $("storeOnlineStatus").textContent=LIKES_API?"لایک آنلاین متصل است.":"لایک آنلاین هنوز به سرویس بک‌اند متصل نشده؛ برای جلوگیری از نمایش آمار ساختگی، دکمه لایک تا اتصال سرویس غیرفعال است.";
  categories();render();updateStats();
+})();
+</script>
+
+
+<style id="astrex-performance-optimizations">
+/* Rendering optimizations: preserve the existing visual design. */
+@supports (content-visibility:auto){
+  main>.section:not(#home),main>section.section:not(#home){
+    content-visibility:auto;
+    contain-intrinsic-size:auto 780px;
+  }
+}
+.store-card{will-change:auto}
+.showcase-card,.showcase-card img{will-change:auto}
+@media(max-width:700px){
+  .ambient{animation:none}
+  .cube{animation-duration:26s}
+  .loader-orbit{animation-duration:20s}
+  .support-panel:before{animation-duration:20s}
+}
+@media(prefers-reduced-motion:no-preference){
+  .ambient,.support-panel:before,.cube,.mini-cube,.loader-orbit{
+    animation-play-state:var(--astrex-motion-state,running);
+  }
+}
+</style>
+<script id="astrex-runtime-optimizations">
+(()=>{
+  const setMotionState=()=>{
+    document.documentElement.style.setProperty("--astrex-motion-state",document.hidden?"paused":"running");
+  };
+  document.addEventListener("visibilitychange",setMotionState,{passive:true});
+  setMotionState();
+
+  // Decode images asynchronously; defer non-hero images until needed.
+  document.querySelectorAll("img").forEach((img,index)=>{
+    img.decoding="async";
+    const inHero=!!img.closest("#home,.hero");
+    if(!inHero && !img.closest("#introLoader")) img.loading="lazy";
+    if(index===0 && inHero) img.fetchPriority="high";
+  });
+
+  // Pause expensive decorative motion when its section is far outside the viewport.
+  if("IntersectionObserver" in window){
+    const motionTargets=document.querySelectorAll(".ambient,.support-panel:before");
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        entry.target.style.setProperty("--astrex-motion-state",entry.isIntersecting?"running":"paused");
+      });
+    },{rootMargin:"160px"});
+    motionTargets.forEach(el=>observer.observe(el));
+  }
 })();
 </script>
 
