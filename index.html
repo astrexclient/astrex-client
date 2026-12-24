@@ -233,10 +233,10 @@ header.nav-bottom .brand{font-size:18px}
 
 /* ASTREX STORE */
 .store-admin-secret-wrap{display:flex;justify-content:center;align-items:center;margin:22px auto 0;height:34px;width:100%;position:relative;z-index:5}
-.store-admin-secret{position:relative;display:block;width:min(180px,55%);height:30px;padding:0;border:0;background:transparent;cursor:pointer;opacity:.55;transition:opacity .25s,transform .25s;touch-action:manipulation}
+.store-admin-secret{position:relative;display:block;width:min(180px,55%);height:30px;padding:0;border:0;background:transparent;cursor:pointer;opacity:.55;transition:none;touch-action:manipulation;transform:none}
 .store-admin-secret:before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:rgba(53,229,239,.5);border-radius:2px}
-.store-admin-secret:after{content:"";position:absolute;left:50%;top:13px;width:4px;height:4px;transform:translateX(-50%);border-radius:50%;background:rgba(53,229,239,.85);box-shadow:0 0 5px rgba(53,229,239,.25)}
-.store-admin-secret:hover,.store-admin-secret:focus-visible{opacity:1;outline:none;transform:scale(1.04)}
+.store-admin-secret:after{content:"";position:absolute;left:50%;top:13px;width:4px;height:4px;transform:translateX(-50%);border-radius:50%;background:rgba(53,229,239,.85);box-shadow:none}
+.store-admin-secret:hover,.store-admin-secret:focus,.store-admin-secret:focus-visible{opacity:.55;outline:none;transform:none;box-shadow:none}
 .store-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}
 .store-search{flex:1;min-width:210px;max-width:430px;padding:13px 17px;border-radius:13px;border:1px solid var(--line);outline:none;background:rgba(7,22,36,.88);color:var(--white);font:inherit;font-size:12px;transition:border-color .25s,box-shadow .25s}
 .store-search:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(53,229,239,.09)}
