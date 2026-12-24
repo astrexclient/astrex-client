@@ -940,7 +940,7 @@ header{display:none!important}
    </div>
   </div>
   <div class="store-grid" id="storeGrid" aria-live="polite"><div class="store-empty"><strong>ASTREX STORE</strong>هنوز محصولی اضافه نشده است.</div></div>
-  <div class="store-status" id="storeOnlineStatus">وضعیت لایک آنلاین: برای فعال‌شدن به اتصال سرویس آنلاین نیاز است.</div>
+  <div class="store-status" id="storeOnlineStatus">اطلاعات فروشگاه فقط در همین مرورگر ذخیره می‌شود.</div>
   <div class="store-admin-secret-wrap" aria-label="دسترسی مدیریت">
    <button class="store-admin-secret" id="storeAdminOpen" type="button" aria-label="باز کردن پنل مدیریت" title="مدیریت"></button>
   </div>
@@ -950,10 +950,7 @@ header{display:none!important}
  <div class="store-modal-box" role="dialog" aria-modal="true" aria-labelledby="storeModalTitle">
   <div class="store-modal-head"><h3 id="storeModalTitle">مدیریت فروشگاه</h3><button class="store-modal-close" id="storeModalClose" type="button" aria-label="بستن">×</button></div>
   <div id="storeLoginArea">
-   <div class="store-note">ورود فعلی آزمایشی و سمت مرورگر است؛ برای انتشار عمومی باید احراز هویت امن سمت سرور فعال شود.</div>
-   <div class="store-field"><label for="storeAdminEmail">ایمیل مدیر</label><input id="storeAdminEmail" type="email" autocomplete="username" placeholder="ایمیل مدیر"></div>
-   <div class="store-field"><label for="storeAdminPassword">رمز عبور</label><input id="storeAdminPassword" type="password" autocomplete="current-password" placeholder="رمز عبور"></div>
-   <button class="store-submit" id="storeAdminLogin" type="button">ورود به پنل</button><div class="store-error" id="storeLoginError" role="status"></div>
+   <div class="store-note">مدیریت محلی؛ تغییرات فقط در همین مرورگر ذخیره می‌شوند و برای بازدیدکنندگان دیگر ارسال نمی‌شوند.</div>
   </div>
   <div id="storeEditorArea" hidden>
    <div class="store-admin-stats"><div class="store-admin-stat"><strong id="adminProductCount">0</strong><span>محصول</span></div><div class="store-admin-stat"><strong id="adminStockCount">0</strong><span>موجود</span></div><div class="store-admin-stat"><strong id="adminDiscountCount">0</strong><span>تخفیف‌دار</span></div></div>
@@ -2309,22 +2306,17 @@ html{scroll-padding-top:105px}
 (()=> {
  const $=id=>document.getElementById(id);
  const grid=$("storeGrid");if(!grid)return;
- const API_BASE="https://astrex-store-api.astrexclient.workers.dev";
- const TOKEN_KEY="astrex_admin_session";
- const LIKES_API="";
  const KEY="astrex_store_products_v2",FAV_KEY="astrex_store_favorites_v1",CART_KEY="astrex_store_cart_v1";
  const t=(fa,en)=>document.documentElement.lang==="en"?en:fa;
- let admin=false,adminToken=sessionStorage.getItem(TOKEN_KEY)||"",products=[],favorites=[],cart={},pendingImages=[],activeProduct=null,activeImage=0,appliedCoupon="",appliedProductCoupons={};
+ let admin=false,products=[],favorites=[],cart={},pendingImages=[],activeProduct=null,activeImage=0,appliedCoupon="",appliedProductCoupons={};
  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||JSON.stringify(fallback));}catch(_){return fallback;}};
  const cachedProducts=read(KEY,read("astrex_store_products_v1",[]));
  if(!Array.isArray(favorites=read(FAV_KEY,[])))favorites=[];
  cart=read(CART_KEY,{});
  if(!cart||typeof cart!=="object")cart={};
  const normalizeProducts=list=>(Array.isArray(list)?list:[]).map(p=>{const legacy=Number(p.oldPrice)>Number(p.price)&&Number(p.oldPrice)>0&&!Number.isFinite(Number(p.discountPercent));return {...p,images:Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]),price:legacy?Number(p.oldPrice):(Number(p.price)||0),oldPrice:0,discountPercent:Number.isFinite(Number(p.discountPercent))?Math.min(90,Math.max(0,Number(p.discountPercent))):(legacy?Math.round((1-Number(p.price)/Number(p.oldPrice))*100):0),stock:Number.isFinite(Number(p.stock))?Number(p.stock):1,category:p.category||"سایر",codePercent:Number(p.codePercent)||0,likes:Number(p.likes)||0};});
- let legacyProducts=normalizeProducts(cachedProducts),remoteLoaded=false,remoteIsEmpty=false;
- const apiRequest=async(path,options={})=>{const headers={...(options.headers||{})};if(options.body&&!headers["Content-Type"])headers["Content-Type"]="application/json";if(adminToken)headers.Authorization="Bearer "+adminToken;const response=await fetch(API_BASE+path,{...options,headers});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"ارتباط با سرور ناموفق بود.");return data;};
- const save=()=>localStorage.setItem(KEY,JSON.stringify(products));
- const loadRemoteProducts=async()=>{try{const data=await apiRequest("/api/products");products=normalizeProducts(data.products);remoteIsEmpty=products.length===0;remoteLoaded=true;if(!remoteIsEmpty)legacyProducts=[];save();}catch(error){products=legacyProducts.slice();remoteLoaded=false;console.warn("ASTREX online store unavailable:",error);notify("اتصال فروشگاه آنلاین برقرار نشد؛ اطلاعات ذخیره‌شده این مرورگر نمایش داده می‌شود.");}categories();render();updateStats();};
+ let legacyProducts=normalizeProducts(cachedProducts);
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(products));}catch(_){notify("فضای ذخیره‌سازی مرورگر کافی نیست؛ تصاویر کوچک‌تری انتخاب کن.");}};
  const money=n=>document.documentElement.lang==="en"?new Intl.NumberFormat("en-US").format(Math.max(0,Math.round(Number(n)||0)))+" Toman":new Intl.NumberFormat("fa-IR").format(Math.max(0,Math.round(Number(n)||0)))+" تومان";
  const safe=s=>String(s??"");
  const discount=p=>Math.min(90,Math.max(0,Number(p.discountPercent)||0));
@@ -2351,7 +2343,7 @@ html{scroll-padding-top:105px}
    const body=document.createElement("div");body.className="store-card-body";const title=document.createElement("h3");title.textContent=p.name;const desc=document.createElement("p");desc.textContent=p.description||p.category||"ASTREX CLIENT";body.append(title,desc);
    const price=document.createElement("div");price.className="store-price-line";const val=document.createElement("strong");val.className="store-price";val.textContent=money(salePrice(p));if(discount(p))val.classList.add("store-sale-price");price.append(val);if(discount(p)){const old=document.createElement("del");old.className="store-old-price";old.textContent=money(p.price);price.append(old);}body.append(price);
    const bottom=document.createElement("div");bottom.className="store-card-bottom";
-   const like=document.createElement("button");like.className="store-like";like.type="button";like.textContent="♥ "+(p.likes||0);like.disabled=!LIKES_API;like.title=LIKES_API?"لایک آنلاین":"برای فعال‌شدن لایک آنلاین باید API متصل شود";like.addEventListener("click",()=>onlineLike(p.id));bottom.append(like);
+    const like=document.createElement("button");like.className="store-like";like.type="button";like.textContent="♥ "+(p.likes||0);like.title="ثبت پسند در همین مرورگر";like.addEventListener("click",()=>localLike(p.id));bottom.append(like);
    const buy=document.createElement("button");buy.className="store-buy";buy.type="button";buy.textContent=p.stock>0?"خرید":"ناموجود";buy.addEventListener("click",()=>notify("هنوز قسمت خرید اضافه نشده است."));bottom.append(buy);const add=document.createElement("button");add.className="store-action-btn";add.type="button";add.textContent="افزودن به سبد";add.addEventListener("click",()=>addToCart(p.id));bottom.append(add);body.append(bottom);
    const details=document.createElement("button");details.className="store-details";details.type="button";details.textContent="مشاهده جزئیات";details.addEventListener("click",()=>showDetails(p.id));body.append(details);
    if(admin){const tools=document.createElement("div");tools.className="store-admin-tools";const edit=document.createElement("button");edit.textContent="ویرایش";edit.onclick=()=>editProduct(p.id);const del=document.createElement("button");del.textContent="حذف";del.onclick=()=>deleteProduct(p.id);tools.append(edit,del);body.append(tools);}
@@ -2359,7 +2351,7 @@ html{scroll-padding-top:105px}
   });
  }
  function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem(FAV_KEY,JSON.stringify(favorites));render();}
- async function onlineLike(id){if(!LIKES_API)return;try{const r=await fetch(LIKES_API.replace(/\/$/,"")+"/"+encodeURIComponent(id),{method:"POST"});if(!r.ok)throw 0;const d=await r.json();const p=products.find(x=>x.id===id);if(p&&Number.isFinite(d.likes))p.likes=d.likes;render();}catch(_){notify("اتصال لایک آنلاین ناموفق بود.");}}
+ function localLike(id){const p=products.find(x=>x.id===id);if(!p)return;p.likes=(p.likes||0)+1;save();render();}
  function showDetails(id){activeProduct=products.find(p=>p.id===id);if(!activeProduct)return;activeImage=0;renderDetails();open("storeDetailModal");}
  function renderDetails(){const p=activeProduct;if(!p)return;const box=$("storeDetailContent");box.replaceChildren();const layout=document.createElement("div");layout.className="store-detail-layout";const gallery=document.createElement("div");const main=document.createElement("img");main.className="store-detail-main";main.src=p.images[activeImage]||"";main.alt=p.name;main.addEventListener("click",()=>main.classList.toggle("store-zoomed"));gallery.append(main);const thumbs=document.createElement("div");thumbs.className="store-thumbs";p.images.forEach((src,i)=>{const im=document.createElement("img");im.src=src;im.className=i===activeImage?"active":"";im.onclick=()=>{activeImage=i;renderDetails();};thumbs.append(im);});gallery.append(thumbs);
  const info=document.createElement("div");info.className="store-detail-info";const cat=document.createElement("small");cat.textContent=p.category;const h=document.createElement("h2");h.textContent=p.name;const desc=document.createElement("p");desc.textContent=p.description||"توضیحی ثبت نشده است.";const price=document.createElement("div");price.className="store-price-line";const now=document.createElement("strong");now.className="store-price";const automaticPrice=salePrice(p),couponApplied=!!appliedProductCoupons[p.id]&&p.codePercent>0,finalPrice=couponApplied?Math.round(automaticPrice*(1-p.codePercent/100)):automaticPrice;now.textContent=money(finalPrice);if(discount(p)||couponApplied)now.classList.add("store-sale-price");price.append(now);if(discount(p)||couponApplied){const old=document.createElement("del");old.className="store-old-price";old.textContent=money(p.price);price.append(old);}if(discount(p)){const sale=document.createElement("span");sale.className="store-discount";sale.textContent=discount(p)+"٪ تخفیف";price.append(sale);}if(couponApplied){const codeSale=document.createElement("span");codeSale.className="store-discount";codeSale.textContent="کد تخفیف "+p.codePercent+"٪";price.append(codeSale);}const stock=document.createElement("p");stock.textContent=p.stock>0?"موجودی: "+p.stock:"ناموجود";const buy=document.createElement("button");buy.className="store-buy";buy.textContent="خرید";buy.onclick=()=>notify("هنوز قسمت خرید اضافه نشده است.");const add=document.createElement("button");add.className="store-action-btn";add.type="button";add.style.width="100%";add.style.marginTop="9px";add.textContent="افزودن به سبد خرید";add.onclick=()=>addToCart(p.id);const couponWrap=document.createElement("div");couponWrap.className="store-coupon";const couponInput=document.createElement("input");couponInput.placeholder="کد تخفیف این محصول";couponInput.setAttribute("aria-label","کد تخفیف محصول");const couponBtn=document.createElement("button");couponBtn.type="button";couponBtn.textContent="اعمال کد";const couponMsg=document.createElement("div");couponMsg.className="store-status";if(appliedProductCoupons[p.id])couponMsg.textContent="کد تخفیف "+p.codePercent+"٪ برای این محصول فعال است.";couponBtn.onclick=()=>{if(p.code&&couponInput.value.trim().toLocaleLowerCase()===p.code.toLocaleLowerCase()&&p.codePercent>0){appliedProductCoupons[p.id]=true;couponMsg.textContent="کد تخفیف "+p.codePercent+"٪ با موفقیت اعمال شد.";renderDetails();}else{delete appliedProductCoupons[p.id];couponMsg.textContent="کد تخفیف برای این محصول معتبر نیست.";} };couponWrap.append(couponInput,couponBtn);info.append(cat,h,desc,price,stock,couponWrap,couponMsg,buy,add);layout.append(gallery,info);box.append(layout);}
@@ -2369,14 +2361,13 @@ html{scroll-padding-top:105px}
  function changeQty(id,delta){const p=products.find(x=>x.id===id);const next=(cart[id]||0)+delta;if(next<=0)delete cart[id];else if(p&&next<=p.stock)cart[id]=next;else notify("بیشتر از موجودی محصول نمی‌توان افزود.");localStorage.setItem(CART_KEY,JSON.stringify(cart));renderCart();render();}
  function resetForm(){ $("storeProductForm").reset();$("storeProductId").value="";pendingImages=[];$("storeImagePreviewStrip").replaceChildren();$("storeProductStock").value=1;$("storeProductCodePercent").value=0;$("storeProductDiscountPercent").value=0;$("storeSaveProduct").textContent="افزودن محصول";$("storeFormError").textContent="";}
  function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$("storeProductId").value=p.id;$("storeProductName").value=p.name;$("storeProductCategory").value=p.category;$("storeProductPrice").value=p.price;$("storeProductDiscountPercent").value=discount(p)||0;$("storeProductStock").value=p.stock;$("storeProductCode").value=p.code||"";$("storeProductCodePercent").value=p.codePercent||0;$("storeProductDiscountPercent").value=discount(p)||0;$("storeProductDescription").value=p.description||"";$("storeProductFeatured").checked=!!p.featured;pendingImages=p.images.slice();renderPreview();$("storeSaveProduct").textContent="ذخیره تغییرات";open("storeAdminModal");$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;}
- async function deleteProduct(id){const p=products.find(x=>x.id===id);if(!p)return;if(!confirm(t("محصول «"+p.name+"» حذف شود؟ این کار قابل بازگشت نیست.","Delete product \""+p.name+"\"? This action cannot be undone.")))return;try{await apiRequest("/api/products?id="+encodeURIComponent(id),{method:"DELETE"});products=products.filter(x=>x.id!==id);delete cart[id];delete appliedProductCoupons[id];favorites=favorites.filter(x=>x!==id);save();localStorage.setItem(CART_KEY,JSON.stringify(cart));localStorage.setItem(FAV_KEY,JSON.stringify(favorites));categories();render();updateStats();notify("محصول حذف شد.");}catch(error){notify(error.message||"حذف محصول ناموفق بود.");}}
+ function deleteProduct(id){const p=products.find(x=>x.id===id);if(!p)return;if(!confirm(t("محصول «"+p.name+"» حذف شود؟ این کار قابل بازگشت نیست.","Delete product \""+p.name+"\"? This action cannot be undone.")))return;products=products.filter(x=>x.id!==id);delete cart[id];delete appliedProductCoupons[id];favorites=favorites.filter(x=>x!==id);save();localStorage.setItem(CART_KEY,JSON.stringify(cart));localStorage.setItem(FAV_KEY,JSON.stringify(favorites));categories();render();updateStats();notify("محصول حذف شد.");}
  function renderAdminProducts(){const host=$("storeAdminProductList");if(!host)return;host.replaceChildren();if(!products.length){const empty=document.createElement("div");empty.className="store-empty";empty.textContent="هنوز محصولی ثبت نکرده‌ای.";host.append(empty);return;}products.forEach(p=>{const row=document.createElement("div");row.className="store-admin-product-row";const info=document.createElement("div");info.className="store-admin-product-info";const name=document.createElement("strong");name.textContent=p.name;const meta=document.createElement("span");meta.textContent=money(salePrice(p))+" · موجودی: "+p.stock;info.append(name,meta);const actions=document.createElement("div");actions.className="store-admin-product-actions";const edit=document.createElement("button");edit.type="button";edit.textContent="ویرایش";edit.onclick=()=>editProduct(p.id);const del=document.createElement("button");del.type="button";del.className="store-admin-delete";del.textContent="حذف محصول";del.onclick=()=>deleteProduct(p.id);actions.append(edit,del);row.append(info,actions);host.append(row);});}
  function updateStats(){$("adminProductCount").textContent=products.length;$("adminStockCount").textContent=products.filter(p=>p.stock>0).length;$("adminDiscountCount").textContent=products.filter(p=>discount(p)>0||p.codePercent>0).length;renderAdminProducts();}
  function compress(file){return new Promise((resolve,reject)=>{if(!file.type.startsWith("image/"))return reject(Error("فایل تصویر معتبر نیست."));const rd=new FileReader();rd.onerror=()=>reject(Error("خواندن تصویر ناموفق بود."));rd.onload=()=>{const im=new Image();im.onerror=()=>reject(Error("تصویر قابل پردازش نیست."));im.onload=()=>{const scale=Math.min(1,1100/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));const ctx=c.getContext("2d");ctx.drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL("image/webp",.74));};im.src=rd.result;};rd.readAsDataURL(file);});}
  function renderPreview(){const strip=$("storeImagePreviewStrip");strip.replaceChildren();pendingImages.forEach(src=>{const im=document.createElement("img");im.src=src;strip.append(im);});}
- const adminTrigger=$("storeAdminOpen");adminTrigger.addEventListener("click",()=>{adminTrigger.blur();$("storeLoginArea").hidden=admin;$("storeEditorArea").hidden=!admin;$("storeLoginError").textContent="";$("storeAdminPassword").value="";resetForm();updateStats();open("storeAdminModal");if(!admin)setTimeout(()=>$("storeAdminEmail").focus(),120);});
- const login=async()=>{const email=$("storeAdminEmail").value.trim().toLowerCase(),password=$("storeAdminPassword").value;$("storeAdminLogin").disabled=true;try{const data=await apiRequest("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});adminToken=data.token;sessionStorage.setItem(TOKEN_KEY,adminToken);admin=true;$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;$("storeAdminPassword").value="";if(remoteLoaded&&remoteIsEmpty&&legacyProducts.length){for(const product of legacyProducts){await apiRequest("/api/products",{method:"POST",body:JSON.stringify(product)});}products=legacyProducts.slice();remoteIsEmpty=false;save();notify("محصولات قبلی این مرورگر به فروشگاه آنلاین منتقل شدند.");}updateStats();render();}catch(error){$("storeLoginError").textContent=error.message||"ورود ناموفق بود.";adminToken="";sessionStorage.removeItem(TOKEN_KEY);$("storeAdminPassword").value="";$("storeAdminPassword").focus();}finally{$("storeAdminLogin").disabled=false;}};$("storeAdminLogin").addEventListener("click",login);["storeAdminEmail","storeAdminPassword"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();login();}}));
- $("storeAdminLogout").onclick=()=>{admin=false;adminToken="";sessionStorage.removeItem(TOKEN_KEY);resetForm();close("storeAdminModal");render();};
+ const adminTrigger=$("storeAdminOpen");adminTrigger.addEventListener("click",()=>{adminTrigger.blur();admin=true;$("storeLoginArea").hidden=true;$("storeEditorArea").hidden=false;resetForm();updateStats();open("storeAdminModal");});
+ $("storeAdminLogout").onclick=()=>{admin=false;$("storeLoginArea").hidden=false;$("storeEditorArea").hidden=true;resetForm();close("storeAdminModal");render();};
  $("storeModalClose").onclick=()=>close("storeAdminModal");
  $("storeAdminModal").addEventListener("click",e=>{if(e.target.id==="storeAdminModal")close("storeAdminModal");});
  document.querySelectorAll("[data-close-shop]").forEach(b=>b.onclick=()=>close(b.dataset.closeShop));
@@ -2385,37 +2376,44 @@ html{scroll-padding-top:105px}
  $("storeFavoritesBtn").onclick=()=>{$("storeView").value="favorites";render();$("store").scrollIntoView({behavior:"smooth"});};
  $("storeCartBtn").onclick=()=>{renderCart();open("storeCartModal");};
  $("storeProductImage").addEventListener("change",async e=>{const files=[...e.target.files||[]].slice(0,8);if(!files.length)return;$("storeFormError").textContent="در حال آماده‌سازی تصاویر...";try{const imgs=await Promise.all(files.map(compress));pendingImages.push(...imgs);pendingImages=pendingImages.slice(0,8);renderPreview();$("storeFormError").textContent="";}catch(err){$("storeFormError").textContent=err.message;}});
- $("storeProductForm").addEventListener("submit",async e=>{e.preventDefault();if(!admin)return;const name=$("storeProductName").value.trim();if(!name){$("storeFormError").textContent="نام محصول را وارد کن.";return;}const id=$("storeProductId").value,old=products.find(p=>p.id===id);const p={id:id||("p_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)),name,category:$("storeProductCategory").value.trim()||"سایر",price:Number($("storeProductPrice").value)||0,oldPrice:0,discountPercent:Math.min(90,Math.max(0,Number($("storeProductDiscountPercent").value)||0)),stock:Number($("storeProductStock").value)||0,code:$("storeProductCode").value.trim(),codePercent:Math.min(90,Math.max(0,Number($("storeProductCodePercent").value)||0)),description:$("storeProductDescription").value.trim(),featured:$("storeProductFeatured").checked,images:pendingImages.length?pendingImages:(old?.images||[]),likes:old?.likes||0,createdAt:old?.createdAt||Date.now()};if(!p.images.length){$("storeFormError").textContent="حداقل یک تصویر انتخاب کن.";return;}const saveButton=$("storeSaveProduct");saveButton.disabled=true;saveButton.textContent="در حال ذخیره...";try{await apiRequest("/api/products",{method:old?"PUT":"POST",body:JSON.stringify(p)});if(old)products=products.map(x=>x.id===id?p:x);else products.unshift(p);save();categories();render();updateStats();resetForm();notify("محصول در فروشگاه آنلاین ذخیره شد.");}catch(error){$("storeFormError").textContent=error.message||"ذخیره محصول ناموفق بود. حجم تصاویر را کمتر کن.";}finally{saveButton.disabled=false;if($("storeProductId").value)saveButton.textContent="ذخیره تغییرات";else saveButton.textContent="افزودن محصول";}});
+ $("storeProductForm").addEventListener("submit",e=>{e.preventDefault();if(!admin)return;const name=$("storeProductName").value.trim();if(!name){$("storeFormError").textContent="نام محصول را وارد کن.";return;}const id=$("storeProductId").value,old=products.find(p=>p.id===id);const p={id:id||("p_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7)),name,category:$("storeProductCategory").value.trim()||"سایر",price:Number($("storeProductPrice").value)||0,oldPrice:0,discountPercent:Math.min(90,Math.max(0,Number($("storeProductDiscountPercent").value)||0)),stock:Number($("storeProductStock").value)||0,code:$("storeProductCode").value.trim(),codePercent:Math.min(90,Math.max(0,Number($("storeProductCodePercent").value)||0)),description:$("storeProductDescription").value.trim(),featured:$("storeProductFeatured").checked,images:pendingImages.length?pendingImages:(old?.images||[]),likes:old?.likes||0,createdAt:old?.createdAt||Date.now()};if(!p.images.length){$("storeFormError").textContent="حداقل یک تصویر انتخاب کن.";return;}if(old)products=products.map(x=>x.id===id?p:x);else products.unshift(p);save();categories();render();updateStats();resetForm();notify("محصول در همین مرورگر ذخیره شد.");});
  $("storeCouponApply").onclick=()=>{const code=$("storeCouponInput").value.trim().toUpperCase();const p=products.find(x=>x.code&&x.code.toUpperCase()===code&&x.codePercent>0);if(!p){appliedCoupon="";$("storeCouponStatus").textContent="کد تخفیف معتبر نیست.";renderCart();return;}appliedCoupon=code;$("storeCouponStatus").textContent="کد تخفیف "+p.codePercent+"٪ اعمال شد. (برای محصول مربوطه)";renderCart();};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){close("storeAdminModal");close("storeDetailModal");close("storeCartModal");}});
- $("storeOnlineStatus").textContent=LIKES_API?"لایک آنلاین متصل است.":"لایک آنلاین هنوز به سرویس بک‌اند متصل نشده؛ برای جلوگیری از نمایش آمار ساختگی، دکمه لایک تا اتصال سرویس غیرفعال است.";
+ $("storeOnlineStatus").textContent="اطلاعات فروشگاه فقط در همین مرورگر ذخیره می‌شود.";
  products=legacyProducts.slice();
  categories();render();updateStats();
- loadRemoteProducts();
 })();
 </script>
 
 
 <style id="astrex-performance-optimizations">
-/* Rendering optimizations: preserve the existing visual design. */
+/* Keep the existing look while reducing continuous paint and layout work. */
 @supports (content-visibility:auto){
   main>.section:not(#home),main>section.section:not(#home){
     content-visibility:auto;
     contain-intrinsic-size:auto 780px;
   }
 }
-.store-card{will-change:auto}
-.showcase-card,.showcase-card img{will-change:auto}
+.store-card,.showcase-card,.showcase-card img,.astrex-lightbox-image{will-change:auto}
 @media(max-width:700px){
-  .ambient{animation:none}
-  .cube{animation-duration:26s}
-  .loader-orbit{animation-duration:20s}
-  .support-panel:before{animation-duration:20s}
+  .grid-bg{animation:none;opacity:.55}
+  .ambient{animation:none;filter:blur(72px);opacity:.07}
+  .cube{animation-duration:32s}
+  .mini-cube{animation:none}
+  .loader-orbit{animation-duration:24s}
+  .support-panel:before{animation:none}
+  header{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+  .showcase-item:nth-child(even){transform:none}
+  .showcase-card,.showcase-card img{transition:none!important}
+  .store-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .store-search{grid-column:1/-1}
 }
-@media(prefers-reduced-motion:no-preference){
-  .ambient,.support-panel:before,.cube,.mini-cube,.loader-orbit{
-    animation-play-state:var(--astrex-motion-state,running);
-  }
+@media(hover:none){
+  .card:hover,.loader-card:hover,.tag:hover,.requirement:hover,.showcase-card:hover{transform:none;box-shadow:none}
+  .showcase-card:hover img,.store-card:hover .store-card-image{transform:none;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
 <script id="astrex-runtime-optimizations">
