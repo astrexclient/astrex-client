@@ -371,43 +371,53 @@ header.nav-bottom .brand{font-size:18px}
 .store-admin-product-manager{margin-top:22px;padding-top:18px;border-top:1px solid #35e5ef30}.store-admin-product-manager h3{margin:0 0 8px;font-size:1rem}.store-admin-product-list{display:grid;gap:9px;margin-top:12px}.store-admin-product-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #35e5ef26;border-radius:13px;background:#07152299}.store-admin-product-info{display:grid;gap:5px;min-width:0}.store-admin-product-info strong{overflow-wrap:anywhere}.store-admin-product-info span{font-size:.82rem;color:var(--muted,#a9bdc9)}.store-admin-product-actions{display:flex;gap:7px;flex-shrink:0}.store-admin-product-actions button{border:1px solid #35e5ef55;border-radius:9px;padding:8px 11px;background:#0d2634;color:inherit;cursor:pointer}.store-admin-product-actions .store-admin-delete{border-color:#ff526b88;color:#ff7184;background:#3a101b66}.store-admin-product-actions button:hover{filter:brightness(1.2);transform:translateY(-1px)}@media(max-width:520px){.store-admin-product-row{align-items:flex-start;flex-direction:column}.store-admin-product-actions{width:100%}.store-admin-product-actions button{flex:1}}
 
 
-/* ASTREX floating icon navigation — adapted from the Gulf Home menu */
+/* ASTREX hover-expand side navigation */
 .astrex-side-nav{
-  position:fixed;z-index:1200;right:14px;top:50%;transform:translateY(-50%);
-  width:50px;padding:9px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;
-  background:linear-gradient(160deg,rgba(13,34,52,.94),rgba(5,16,29,.94));
-  border:1px solid rgba(83,220,239,.28);border-radius:19px;
-  box-shadow:0 10px 32px rgba(0,0,0,.32),0 0 22px rgba(53,229,239,.08);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+ position:fixed;z-index:1200;right:14px;top:50%;transform:translateY(-50%);
+ width:54px;padding:10px 7px;display:flex;flex-direction:column;align-items:stretch;gap:7px;
+ background:linear-gradient(155deg,rgba(12,34,53,.96),rgba(4,14,26,.97));
+ border:1px solid rgba(83,220,239,.32);border-radius:20px;
+ box-shadow:0 12px 38px rgba(0,0,0,.38),0 0 25px rgba(53,229,239,.1);
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ transition:width .48s cubic-bezier(.16,1,.3,1),padding .48s,border-color .35s,box-shadow .35s;
+ overflow:hidden;
 }
-.astrex-side-nav a{
-  width:36px;height:37px;border-radius:12px;display:grid;place-items:center;
-  color:#9bb7c8;font-size:17px;line-height:1;transition:background .22s,color .22s,transform .22s;
-}
-.astrex-side-nav a:hover,.astrex-side-nav a:focus-visible,.astrex-side-nav a.active{
-  color:#06101d;background:linear-gradient(135deg,#a1fff7,#35e5ef);
-  box-shadow:0 0 16px rgba(53,229,239,.25);transform:translateY(-1px);outline:none;
-}
-.astrex-side-nav .astrex-nav-line{height:1px;width:23px;background:rgba(120,210,230,.2);margin:1px 0}
+.astrex-side-nav:hover,.astrex-side-nav:focus-within{width:194px;padding:11px 9px;border-color:rgba(83,220,239,.62);box-shadow:0 14px 45px rgba(0,0,0,.46),0 0 34px rgba(53,229,239,.18)}
+.astrex-side-nav a{position:relative;width:100%;height:39px;min-height:39px;padding:0 8px;display:flex;align-items:center;gap:13px;border-radius:12px;color:#a8c0d0;font-size:15px;line-height:1;white-space:nowrap;transition:background .3s,color .3s,transform .3s,box-shadow .3s}
+.astrex-nav-icon{width:28px;min-width:28px;display:grid;place-items:center;font-size:18px}
+.astrex-nav-label{opacity:0;transform:translateX(12px);max-width:0;overflow:hidden;color:#e8faff;font-size:12px;font-weight:650;transition:opacity .28s,transform .42s cubic-bezier(.16,1,.3,1),max-width .42s}
+.astrex-side-nav:hover .astrex-nav-label,.astrex-side-nav:focus-within .astrex-nav-label{opacity:1;transform:translateX(0);max-width:125px}
+.astrex-side-nav a:hover,.astrex-side-nav a:focus-visible,.astrex-side-nav a.active{color:#06101d;background:linear-gradient(100deg,#a1fff7,#35e5ef 60%,#159cf4);box-shadow:0 0 20px rgba(53,229,239,.25);transform:translateX(-2px);outline:none}
+.astrex-side-nav a:hover .astrex-nav-label,.astrex-side-nav a:focus-visible .astrex-nav-label{color:#03121b}
+.astrex-nav-brand{height:44px!important;min-height:44px!important;gap:10px!important}
+.astrex-brand-mark{width:28px;height:28px;min-width:28px;display:grid;place-items:center;border:1px solid rgba(104,244,255,.75);border-radius:9px;color:#9effff;font:900 17px Orbitron,sans-serif;text-shadow:0 0 12px #35e5ef;box-shadow:inset 0 0 12px rgba(53,229,239,.12),0 0 12px rgba(53,229,239,.12);transform:rotate(45deg);transition:transform .55s cubic-bezier(.16,1,.3,1),background .3s}
+.astrex-brand-mark::first-letter{transform:rotate(-45deg)}
+.astrex-side-nav:hover .astrex-brand-mark,.astrex-side-nav:focus-within .astrex-brand-mark{transform:rotate(0) scale(1.08);background:rgba(53,229,239,.12)}
+.astrex-brand-name{font:800 13px Orbitron,sans-serif;letter-spacing:2px;color:#eaffff;opacity:0;transform:translateX(10px);max-width:0;overflow:hidden;transition:opacity .28s,transform .42s,max-width .42s}
+.astrex-side-nav:hover .astrex-brand-name,.astrex-side-nav:focus-within .astrex-brand-name{opacity:1;transform:translateX(0);max-width:110px}
+.astrex-nav-line{height:1px;width:28px;align-self:center;background:linear-gradient(90deg,transparent,rgba(120,230,245,.5),transparent);margin:2px 0;transition:width .4s}
+.astrex-side-nav:hover .astrex-nav-line,.astrex-side-nav:focus-within .astrex-nav-line{width:100%}
 main{padding-right:62px}
 header{padding-right:calc(7% + 55px)}
 footer{padding-right:calc(8% + 55px)}
 @media(max-width:700px){
-  .astrex-side-nav{right:7px;width:40px;padding:6px 4px;gap:3px;border-radius:14px;background:rgba(7,22,37,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-  .astrex-side-nav a{width:30px;height:31px;border-radius:9px;font-size:15px}
-  .astrex-side-nav .astrex-nav-line{width:19px}
-  main{padding-right:47px}
-  header{padding-right:calc(4% + 43px)!important}
-  footer{padding-right:calc(6% + 43px)}
+ .astrex-side-nav{right:7px;width:43px;padding:7px 5px;gap:4px;border-radius:15px;background:rgba(7,22,37,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .astrex-side-nav:hover,.astrex-side-nav:focus-within{width:174px}
+ .astrex-side-nav a{height:34px;min-height:34px;padding:0 5px;gap:10px}
+ .astrex-nav-icon,.astrex-brand-mark{width:25px;min-width:25px}
+ .astrex-nav-label{font-size:11px}
+ .astrex-nav-brand{height:39px!important;min-height:39px!important}
+ main{padding-right:50px}
+ header{padding-right:calc(4% + 43px)!important}
+ footer{padding-right:calc(6% + 43px)}
 }
 @media(max-width:390px){
-  .astrex-side-nav{right:5px;width:37px;padding:5px 3px;gap:2px}
-  .astrex-side-nav a{width:29px;height:29px;font-size:14px}
-  main{padding-right:43px}
-  header{padding-right:calc(3% + 40px)!important}
+ .astrex-side-nav{right:5px;width:40px;padding:6px 4px;gap:3px}
+ .astrex-side-nav:hover,.astrex-side-nav:focus-within{width:160px}
+ .astrex-side-nav a{height:32px;min-height:32px;font-size:14px}
+ main{padding-right:46px}
+ header{padding-right:calc(3% + 40px)!important}
 }
-
-
 /* Remove the old top navigation; the floating icon rail replaces it. */
 header{display:none!important}
 </style>
@@ -423,14 +433,17 @@ header{display:none!important}
 
 <div id="scrollProgress"></div>
 <nav class="astrex-side-nav" aria-label="منوی سریع ASTREX">
-  <a href="#home" aria-label="خانه" title="خانه">⌂</a>
+  <a class="astrex-nav-brand" href="#home" aria-label="ASTREX خانه">
+    <span class="astrex-brand-mark">A</span><span class="astrex-brand-name">ASTREX</span>
+  </a>
   <div class="astrex-nav-line" aria-hidden="true"></div>
-  <a href="#features" aria-label="قابلیت‌ها" title="قابلیت‌ها">▦</a>
-  <a href="#gallery" aria-label="گالری" title="گالری">◇</a>
-  <a href="#store" aria-label="فروشگاه" title="فروشگاه">▣</a>
-  <a href="#faq" aria-label="سوالات متداول" title="سوالات متداول">✧</a>
+  <a href="#home" aria-label="خانه" title="خانه"><span class="astrex-nav-icon">⌂</span><span class="astrex-nav-label">خانه</span></a>
+  <a href="#features" aria-label="قابلیت‌ها" title="قابلیت‌ها"><span class="astrex-nav-icon">▦</span><span class="astrex-nav-label">قابلیت‌ها</span></a>
+  <a href="#gallery" aria-label="گالری" title="گالری"><span class="astrex-nav-icon">◇</span><span class="astrex-nav-label">گالری</span></a>
+  <a href="#store" aria-label="فروشگاه" title="فروشگاه"><span class="astrex-nav-icon">▣</span><span class="astrex-nav-label">فروشگاه</span></a>
+  <a href="#faq" aria-label="سوالات متداول" title="سوالات متداول"><span class="astrex-nav-icon">✧</span><span class="astrex-nav-label">سؤالات متداول</span></a>
   <div class="astrex-nav-line" aria-hidden="true"></div>
-  <a href="#support" aria-label="پشتیبانی" title="پشتیبانی">☎</a>
+  <a href="#support" aria-label="پشتیبانی" title="پشتیبانی"><span class="astrex-nav-icon">☎</span><span class="astrex-nav-label">پشتیبانی</span></a>
 </nav>
 
 <div id="introLoader">
@@ -1111,9 +1124,6 @@ header{display:none!important}
 
 <section class="section blackhole-section" id="blackhole" aria-label="سیاه‌چاله">
   <div class="container">
-    <div class="section-heading reveal">
-      <h2>سیاه‌چاله</h2>
-    </div>
     <div class="blackhole-stage reveal" id="blackholeStage">
       <div class="blackhole-stars" aria-hidden="true"></div>
       <div class="blackhole-nebula" aria-hidden="true"></div>
@@ -2469,23 +2479,32 @@ html{scroll-padding-top:105px}
 
 
 <style id="astrex-blackhole">
-.blackhole-section{padding:62px 0 82px;overflow:hidden}
-.blackhole-section .section-heading{margin-bottom:24px;text-align:center}
+.blackhole-section{padding:42px 0 82px;overflow:hidden}
 .blackhole-stage{position:relative;isolation:isolate;min-height:510px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(65,205,225,.13);border-radius:24px;background:radial-gradient(ellipse at 50% 48%,#0b1c2b 0%,#06111e 48%,#02070e 100%);contain:layout paint;box-shadow:inset 0 0 55px rgba(0,0,0,.58)}
-.blackhole-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(1,5,12,.48) 100%);z-index:5}
+.blackhole-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(1,5,12,.48) 100%);z-index:8}
 .blackhole-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 12% 21%,#d9f6ff 98%,transparent),radial-gradient(1px 1px at 79% 17%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 88% 69%,#a9dfff 98%,transparent),radial-gradient(1px 1px at 23% 78%,#fff 98%,transparent),radial-gradient(1px 1px at 67% 84%,#d8f6ff 98%,transparent),radial-gradient(1px 1px at 42% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 8% 57%,#9dcfff 98%,transparent),radial-gradient(1px 1px at 94% 43%,#fff 98%,transparent);background-size:380px 290px}
-.blackhole-nebula{position:absolute;width:72%;height:62%;border-radius:50%;background:radial-gradient(ellipse,rgba(18,115,153,.16),rgba(12,65,104,.07) 42%,transparent 72%);pointer-events:none}
-.blackhole-object{position:relative;width:min(690px,90vw);height:390px;display:grid;place-items:center;transform:translateY(-5px);z-index:2;contain:layout paint}
-.bh-disk{position:absolute;width:96%;height:54%;border-radius:50%;transform:rotateX(68deg);pointer-events:none;background:radial-gradient(ellipse at center,transparent 0 37%,rgba(0,0,0,.96) 39% 43%,rgba(5,44,65,.2) 45%,rgba(22,180,205,.2) 47%,rgba(105,244,246,.95) 49%,#24c9df 51%,rgba(17,119,164,.8) 54%,rgba(7,47,83,.28) 61%,transparent 69%)}
+.blackhole-nebula{position:absolute;width:72%;height:62%;border-radius:50%;background:radial-gradient(ellipse,rgba(18,115,153,.2),rgba(12,65,104,.08) 42%,transparent 72%);pointer-events:none;animation:bhNebulaPulse 9s ease-in-out infinite alternate}
+.blackhole-object{position:relative;width:min(690px,90vw);height:390px;display:grid;place-items:center;z-index:2;contain:layout paint;translate:0 -4px;animation:bhDrift 8s ease-in-out infinite alternate}
+.bh-disk{position:absolute;width:96%;height:54%;border-radius:50%;transform:rotateX(68deg);pointer-events:none;overflow:visible;background:radial-gradient(ellipse at center,transparent 0 37%,rgba(0,0,0,.96) 39% 43%,rgba(5,44,65,.2) 45%,rgba(22,180,205,.2) 47%,rgba(105,244,246,.95) 49%,#24c9df 51%,rgba(17,119,164,.8) 54%,rgba(7,47,83,.28) 61%,transparent 69%)}
+.bh-disk:after{content:"";position:absolute;inset:9% 4%;border-radius:50%;pointer-events:none;background:conic-gradient(from 10deg,transparent 0 17%,rgba(53,229,239,.08) 23%,rgba(160,250,255,.72) 29%,rgba(21,156,244,.08) 35%,transparent 43% 61%,rgba(53,229,239,.1) 68%,rgba(53,229,239,.55) 73%,transparent 80% 100%);-webkit-mask:radial-gradient(ellipse,transparent 0 36%,#000 42% 61%,transparent 69%);mask:radial-gradient(ellipse,transparent 0 36%,#000 42% 61%,transparent 69%);animation:bhDiskFlow 25s linear infinite}
 .bh-disk-back{top:18%;z-index:1;opacity:.8}
+.bh-disk-back:after{animation-duration:31s;animation-direction:reverse;opacity:.72}
 .bh-disk-front{top:36%;z-index:5;height:43%;opacity:.94;clip-path:inset(48% 0 0 0)}
+.bh-disk-front:after{animation-duration:22s;opacity:.9}
 .bh-lens{position:absolute;width:48%;height:48%;border-radius:50%;border:8px solid transparent;pointer-events:none}
-.bh-lens-back{top:17%;border-top-color:rgba(91,232,245,.8);border-left-color:rgba(31,157,205,.35);border-right-color:rgba(63,205,226,.6);transform:scaleY(.62);z-index:3;box-shadow:0 -5px 18px rgba(38,204,226,.13)}
-.bh-photon-ring{position:absolute;width:39%;aspect-ratio:1;border-radius:50%;z-index:6;border:2px solid rgba(171,250,255,.9);box-shadow:0 0 7px 1px rgba(105,237,245,.55),0 0 24px 5px rgba(25,175,208,.2);pointer-events:none}
+.bh-lens-back{top:17%;border-top-color:rgba(91,232,245,.8);border-left-color:rgba(31,157,205,.35);border-right-color:rgba(63,205,226,.6);transform:scaleY(.62);z-index:3;box-shadow:0 -5px 18px rgba(38,204,226,.13);animation:bhLensFlow 34s linear infinite}
+.bh-photon-ring{position:absolute;width:39%;aspect-ratio:1;border-radius:50%;z-index:6;border:2px solid rgba(171,250,255,.72);box-shadow:0 0 7px 1px rgba(105,237,245,.55),0 0 24px 5px rgba(25,175,208,.2);pointer-events:none}
+.bh-photon-ring:before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 58%,rgba(180,250,255,.95) 66%,rgba(53,229,239,.15) 72%,transparent 79% 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:bhRingFlow 28s linear infinite}
 .bh-horizon{position:absolute;width:35%;aspect-ratio:1;border-radius:50%;z-index:7;background:radial-gradient(circle at 48% 46%,#000 0 64%,#010308 74%,rgba(0,0,0,.95) 79%,transparent 81%);box-shadow:0 0 25px 7px rgba(0,0,0,.9)}
-.bh-corona{position:absolute;width:52%;height:52%;border-radius:50%;z-index:4;border:1px solid rgba(73,198,226,.13);box-shadow:0 0 22px rgba(32,151,195,.09);pointer-events:none}
-@media(max-width:700px){.blackhole-section{padding:48px 5% 62px}.blackhole-stage{min-height:380px;border-radius:17px}.blackhole-object{width:112%;height:290px;transform:translateY(-7px) scale(.92)}.bh-disk{width:100%}.bh-lens-back{border-width:6px}}
-@media(prefers-reduced-motion:reduce){.blackhole-object{transition:none}}
+.bh-corona{position:absolute;width:52%;height:52%;border-radius:50%;z-index:4;border:1px solid rgba(73,198,226,.13);box-shadow:0 0 22px rgba(32,151,195,.09);pointer-events:none;animation:bhCoronaFlow 42s linear infinite}
+@keyframes bhDiskFlow{to{transform:rotate(360deg)}}
+@keyframes bhRingFlow{to{transform:rotate(360deg)}}
+@keyframes bhLensFlow{to{rotate:360deg}}
+@keyframes bhCoronaFlow{to{rotate:-360deg}}
+@keyframes bhDrift{from{translate:0 -5px}to{translate:0 5px}}
+@keyframes bhNebulaPulse{from{opacity:.55;scale:.96}to{opacity:.9;scale:1.04}}
+@media(max-width:700px){.blackhole-section{padding:35px 5% 62px}.blackhole-stage{min-height:380px;border-radius:17px}.blackhole-object{width:112%;height:290px;translate:0 -3px;scale:.92}.bh-disk{width:100%}.bh-lens-back{border-width:6px}}
+@media(prefers-reduced-motion:reduce){.blackhole-object,.blackhole-nebula,.bh-disk:after,.bh-lens-back,.bh-photon-ring:before,.bh-corona{animation:none!important}}
 </style>
 
 </body>
