@@ -2389,6 +2389,8 @@ html{scroll-padding-top:105px}
  $("storeCouponApply").onclick=()=>{const code=$("storeCouponInput").value.trim().toUpperCase();const p=products.find(x=>x.code&&x.code.toUpperCase()===code&&x.codePercent>0);if(!p){appliedCoupon="";$("storeCouponStatus").textContent="کد تخفیف معتبر نیست.";renderCart();return;}appliedCoupon=code;$("storeCouponStatus").textContent="کد تخفیف "+p.codePercent+"٪ اعمال شد. (برای محصول مربوطه)";renderCart();};
  document.addEventListener("keydown",e=>{if(e.key==="Escape"){close("storeAdminModal");close("storeDetailModal");close("storeCartModal");}});
  $("storeOnlineStatus").textContent=LIKES_API?"لایک آنلاین متصل است.":"لایک آنلاین هنوز به سرویس بک‌اند متصل نشده؛ برای جلوگیری از نمایش آمار ساختگی، دکمه لایک تا اتصال سرویس غیرفعال است.";
+ products=legacyProducts.slice();
+ categories();render();updateStats();
  loadRemoteProducts();
 })();
 </script>
