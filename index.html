@@ -1109,17 +1109,15 @@ header{display:none!important}
 </section>
 
 
-<section class="section blackhole-section" id="blackhole" aria-labelledby="blackhole-title">
+<section class="section blackhole-section" id="blackhole" aria-label="سیاه‌چاله">
   <div class="container">
     <div class="section-heading reveal">
-      <div class="section-label">DEEP SPACE / 01</div>
-      <h2 id="blackhole-title">ورود به <span>افق رویداد</span></h2>
-      <p>یک شبیه‌سازی فضایی مستقل؛ با قرص برافزایشی چرخان، سایه‌ی مرکزی و نور خمیده در اطراف سیاه‌چاله.</p>
+      <h2>سیاه‌چاله</h2>
     </div>
     <div class="blackhole-stage reveal" id="blackholeStage">
       <div class="blackhole-stars" aria-hidden="true"></div>
       <div class="blackhole-nebula" aria-hidden="true"></div>
-      <div class="blackhole-object" role="img" aria-label="شبیه‌سازی متحرک یک سیاه‌چاله با قرص برافزایشی درخشان">
+      <div class="blackhole-object" role="img" aria-label="شبیه‌سازی متحرک سیاه‌چاله">
         <div class="bh-lens bh-lens-back"></div>
         <div class="bh-disk bh-disk-back"></div>
         <div class="bh-photon-ring"></div>
@@ -1127,17 +1125,6 @@ header{display:none!important}
         <div class="bh-disk bh-disk-front"></div>
         <div class="bh-corona"></div>
       </div>
-      <div class="blackhole-caption">
-        <span class="bh-caption-kicker">GRAVITATIONAL LENSING</span>
-        <strong>BEYOND THE EVENT HORIZON</strong>
-        <span>نور در اطراف گرانش شدید، خمیده دیده می‌شود.</span>
-      </div>
-      <div class="blackhole-coordinate bh-coordinate-one">M87* · Virgo A</div>
-      <div class="blackhole-coordinate bh-coordinate-two">SINGULARITY // 01</div>
-    </div>
-    <div class="blackhole-foot reveal">
-      <span><i></i> شبیه‌سازی بصری · نه تصویر زنده‌ی تلسکوپی</span>
-      <span>ASTREX SPACE EXPERIENCE</span>
     </div>
   </div>
 </section>
@@ -2482,34 +2469,23 @@ html{scroll-padding-top:105px}
 
 
 <style id="astrex-blackhole">
-.blackhole-section{padding-top:76px;padding-bottom:100px;overflow:hidden}
-.blackhole-stage{position:relative;isolation:isolate;min-height:570px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(88,190,224,.16);border-radius:26px;background:radial-gradient(ellipse at 50% 48%,#101b2c 0%,#07111f 42%,#030812 78%);box-shadow:inset 0 0 90px rgba(0,0,0,.72),0 25px 80px rgba(0,0,0,.22)}
-.blackhole-stage:before,.blackhole-stage:after{content:"";position:absolute;inset:0;pointer-events:none}
-.blackhole-stage:before{z-index:-1;background:repeating-radial-gradient(ellipse at 50% 48%,transparent 0 54px,rgba(102,164,203,.035) 55px 56px,transparent 57px 105px);opacity:.65}
-.blackhole-stage:after{z-index:4;background:linear-gradient(180deg,rgba(2,7,15,.08),transparent 25% 72%,rgba(2,7,15,.6))}
-.blackhole-stars{position:absolute;inset:0;opacity:.62;background-image:radial-gradient(1px 1px at 12% 21%,#d9f6ff 98%,transparent),radial-gradient(1px 1px at 79% 17%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 88% 69%,#a9dfff 98%,transparent),radial-gradient(1px 1px at 23% 78%,#fff 98%,transparent),radial-gradient(1px 1px at 67% 84%,#d8f6ff 98%,transparent),radial-gradient(1px 1px at 42% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 8% 57%,#9dcfff 98%,transparent),radial-gradient(1px 1px at 94% 43%,#fff 98%,transparent);background-size:380px 290px;animation:bhStars 80s linear infinite}
-@keyframes bhStars{to{background-position:380px 290px}}
-.blackhole-nebula{position:absolute;width:75%;height:65%;border-radius:50%;background:radial-gradient(ellipse,rgba(27,93,145,.18),rgba(22,51,93,.09) 38%,transparent 72%);filter:blur(24px)}
-.blackhole-object{position:relative;width:min(690px,90vw);height:390px;display:grid;place-items:center;transform:translateY(-8px);transform-style:preserve-3d;transition:transform .35s ease;z-index:2}
-.bh-disk{position:absolute;width:96%;height:48%;border-radius:50%;transform:rotateX(67deg);transform-style:preserve-3d;pointer-events:none}
-.bh-disk-back{top:15%;z-index:1;background:conic-gradient(from 10deg,transparent 0 8%,rgba(37,111,255,.1) 12%,#f7d9a1 17%,#fff1c8 19%,#e9873c 22%,rgba(117,53,255,.28) 29%,transparent 38% 53%,rgba(27,125,255,.25) 60%,#ffb35d 68%,#fff1c9 72%,rgba(245,117,43,.2) 78%,transparent 87%);filter:blur(7px);animation:bhDiskSpin 24s linear infinite}
-.bh-disk-front{top:38%;z-index:5;height:38%;background:conic-gradient(from 190deg,transparent 0 7%,rgba(28,92,255,.18) 12%,#e98a46 18%,#fff0c1 22%,#fff 24%,#f7a14f 28%,rgba(100,50,255,.18) 36%,transparent 43% 58%,rgba(34,125,255,.12) 65%,#f5a14f 72%,#fff0c1 76%,#e16e32 80%,transparent 88%);filter:blur(5px);animation:bhDiskSpin 17s linear infinite reverse}
-@keyframes bhDiskSpin{to{transform:rotateX(67deg) rotateZ(360deg)}}
-.bh-lens{position:absolute;width:48%;height:48%;border-radius:50%;border:10px solid transparent;filter:blur(3px);pointer-events:none}
-.bh-lens-back{top:16%;border-top-color:rgba(255,215,154,.8);border-left-color:rgba(87,152,255,.45);border-right-color:rgba(245,157,86,.65);transform:scaleY(.62);z-index:3;box-shadow:0 -8px 26px rgba(255,180,105,.24)}
-.bh-photon-ring{position:absolute;width:39%;aspect-ratio:1;border-radius:50%;z-index:6;border:2px solid rgba(255,236,196,.95);box-shadow:0 0 7px 2px rgba(255,218,156,.85),0 0 25px 8px rgba(238,132,67,.4),0 0 60px 18px rgba(77,127,255,.13);transform:scaleY(.97);pointer-events:none}
-.bh-horizon{position:absolute;width:35%;aspect-ratio:1;border-radius:50%;z-index:7;background:radial-gradient(circle at 48% 46%,#000 0 61%,#020308 69%,rgba(0,0,0,.95) 76%,transparent 79%);box-shadow:0 0 28px 8px rgba(0,0,0,.95),0 0 70px 18px rgba(0,0,0,.72)}
-.bh-corona{position:absolute;width:52%;height:52%;border-radius:50%;z-index:4;border:1px solid rgba(99,166,255,.17);box-shadow:0 0 35px rgba(58,125,255,.12),inset 0 0 24px rgba(255,157,76,.08);pointer-events:none}
-.blackhole-caption{position:absolute;bottom:28px;z-index:8;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;padding:0 16px}
-.bh-caption-kicker{font:700 9px Orbitron,sans-serif;letter-spacing:3px;color:#7bdff5}
-.blackhole-caption strong{font:800 clamp(13px,2vw,18px) Orbitron,sans-serif;letter-spacing:2px;color:#eaf8ff;text-shadow:0 0 18px rgba(103,186,255,.35);direction:ltr}
-.blackhole-caption>span:last-child{font-size:10px;color:#8da7bd}
-.blackhole-coordinate{position:absolute;z-index:8;color:rgba(155,197,225,.55);font:9px Orbitron,sans-serif;letter-spacing:1.5px;direction:ltr}
-.bh-coordinate-one{top:26px;left:28px}.bh-coordinate-two{top:26px;right:28px}
-.blackhole-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:15px;color:#718da3;font-size:9px}
-.blackhole-foot i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#56d8e9;box-shadow:0 0 10px #56d8e9;margin-left:7px}
-@media(max-width:700px){.blackhole-section{padding:55px 5% 70px}.blackhole-stage{min-height:410px;border-radius:18px}.blackhole-object{width:112%;height:300px;transform:translateY(-14px) scale(.92)}.bh-disk{width:100%}.blackhole-caption{bottom:19px}.bh-coordinate-one{top:17px;left:14px}.bh-coordinate-two{top:17px;right:14px}.blackhole-foot{font-size:8px}.bh-disk-back,.bh-disk-front{filter:blur(6px)}}
-@media(prefers-reduced-motion:reduce){.blackhole-stars,.bh-disk-back,.bh-disk-front{animation:none!important}}
+.blackhole-section{padding:62px 0 82px;overflow:hidden}
+.blackhole-section .section-heading{margin-bottom:24px;text-align:center}
+.blackhole-stage{position:relative;isolation:isolate;min-height:510px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(65,205,225,.13);border-radius:24px;background:radial-gradient(ellipse at 50% 48%,#0b1c2b 0%,#06111e 48%,#02070e 100%);contain:layout paint;box-shadow:inset 0 0 55px rgba(0,0,0,.58)}
+.blackhole-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 30%,rgba(1,5,12,.48) 100%);z-index:5}
+.blackhole-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 12% 21%,#d9f6ff 98%,transparent),radial-gradient(1px 1px at 79% 17%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 88% 69%,#a9dfff 98%,transparent),radial-gradient(1px 1px at 23% 78%,#fff 98%,transparent),radial-gradient(1px 1px at 67% 84%,#d8f6ff 98%,transparent),radial-gradient(1px 1px at 42% 13%,#fff 98%,transparent),radial-gradient(1px 1px at 8% 57%,#9dcfff 98%,transparent),radial-gradient(1px 1px at 94% 43%,#fff 98%,transparent);background-size:380px 290px}
+.blackhole-nebula{position:absolute;width:72%;height:62%;border-radius:50%;background:radial-gradient(ellipse,rgba(18,115,153,.16),rgba(12,65,104,.07) 42%,transparent 72%);pointer-events:none}
+.blackhole-object{position:relative;width:min(690px,90vw);height:390px;display:grid;place-items:center;transform:translateY(-5px);z-index:2;contain:layout paint}
+.bh-disk{position:absolute;width:96%;height:54%;border-radius:50%;transform:rotateX(68deg);pointer-events:none;background:radial-gradient(ellipse at center,transparent 0 37%,rgba(0,0,0,.96) 39% 43%,rgba(5,44,65,.2) 45%,rgba(22,180,205,.2) 47%,rgba(105,244,246,.95) 49%,#24c9df 51%,rgba(17,119,164,.8) 54%,rgba(7,47,83,.28) 61%,transparent 69%)}
+.bh-disk-back{top:18%;z-index:1;opacity:.8}
+.bh-disk-front{top:36%;z-index:5;height:43%;opacity:.94;clip-path:inset(48% 0 0 0)}
+.bh-lens{position:absolute;width:48%;height:48%;border-radius:50%;border:8px solid transparent;pointer-events:none}
+.bh-lens-back{top:17%;border-top-color:rgba(91,232,245,.8);border-left-color:rgba(31,157,205,.35);border-right-color:rgba(63,205,226,.6);transform:scaleY(.62);z-index:3;box-shadow:0 -5px 18px rgba(38,204,226,.13)}
+.bh-photon-ring{position:absolute;width:39%;aspect-ratio:1;border-radius:50%;z-index:6;border:2px solid rgba(171,250,255,.9);box-shadow:0 0 7px 1px rgba(105,237,245,.55),0 0 24px 5px rgba(25,175,208,.2);pointer-events:none}
+.bh-horizon{position:absolute;width:35%;aspect-ratio:1;border-radius:50%;z-index:7;background:radial-gradient(circle at 48% 46%,#000 0 64%,#010308 74%,rgba(0,0,0,.95) 79%,transparent 81%);box-shadow:0 0 25px 7px rgba(0,0,0,.9)}
+.bh-corona{position:absolute;width:52%;height:52%;border-radius:50%;z-index:4;border:1px solid rgba(73,198,226,.13);box-shadow:0 0 22px rgba(32,151,195,.09);pointer-events:none}
+@media(max-width:700px){.blackhole-section{padding:48px 5% 62px}.blackhole-stage{min-height:380px;border-radius:17px}.blackhole-object{width:112%;height:290px;transform:translateY(-7px) scale(.92)}.bh-disk{width:100%}.bh-lens-back{border-width:6px}}
+@media(prefers-reduced-motion:reduce){.blackhole-object{transition:none}}
 </style>
 
 </body>
